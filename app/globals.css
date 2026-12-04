@@ -1,0 +1,374 @@
+/* ============================================================
+   Adam Rendo — golden-hour redesign
+   Tokens lifted from artboard 1a of "Adam Rendo brand redesign"
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* palette */
+  --paper: #f8f0e3;
+  --ink: #2b231c;
+  --ink-soft: #4a3c30;
+  --ink-deep: #3a2f26;
+  --muted: #5c4c3e;
+  --muted-2: #6b5a45;
+  --muted-3: #6b5a49;
+  --accent: #ce7959;
+  --accent-soft: #e1a689;
+  --cream: #fdf6ea;
+  --eyebrow: #5a421f;
+  --frame-gold-hi: #f1d27a;
+  --frame-gold-lo: #a67413;
+  --brand-sub: #8a7360;
+
+  /* opaque surfaces that sit over the backdrop */
+  --card-face: #ffffff;
+  --card-band: #f3e7d6;
+  /* warm paper chip behind a contain-fit project logo (Authorlytica mark) */
+  --logo-mat: #f3ede9;
+
+  /* white "lift" fills for pill buttons layered on glass */
+  --veil-weak: rgba(255, 255, 255, 0.5);
+  --veil-mid: rgba(255, 255, 255, 0.55);
+  --veil-strong: rgba(255, 255, 255, 0.8);
+
+  /* shadow colours as bare rgb triplets so each rule keeps its own alpha:
+     rgba(var(--shadow-warm-rgb), 0.5) */
+  --shadow-warm-rgb: 122, 74, 28;
+  --shadow-ink-rgb: 43, 35, 28;
+  /* deep-pink glow under a lifted drawing (DrawingWaft) */
+  --waft-lift-rgb: 207, 177, 172;
+
+  /* warm hairline dividers (footer baseline, Now/Then entry nav) */
+  --hairline: rgba(122, 74, 28, 0.18);
+  /* heavier hairline — ghost-button hover borders */
+  --hairline-strong: rgba(43, 35, 28, 0.4);
+  /* warm ember gradient pooled at the bottom of the page (Footer) */
+  --footer-glow: linear-gradient(180deg, rgba(255, 238, 214, 0), rgba(255, 225, 186, 0.7));
+  /* wash laid over the sepia drawings */
+  --art-tint: linear-gradient(180deg, rgba(255, 196, 120, 0.08), rgba(120, 60, 20, 0.16));
+
+  /* glass — thin translucent tint so the blurred sky reads through; the
+     backdrop scrolls with the page so each panel frosts a different slice */
+  --glass-bg: linear-gradient(150deg, rgba(255, 252, 246, 0.4), rgba(255, 235, 220, 0.24));
+  --glass-bg-solid: rgba(255, 250, 242, 0.88);
+  /* subtle warm hairline, not a shiny glass edge */
+  --glass-border: 1px solid rgba(255, 249, 238, 0.4);
+  --glass-brightness: 1.03;
+  --glass-shadow: 0 34px 70px -40px rgba(122, 74, 28, 0.55),
+    0 2px 12px -4px rgba(122, 74, 28, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+
+  /* radii */
+  --r-pill: 999px;
+  --r-panel: 26px;
+  --r-hero: 18px;
+  --r-thumb: 16px;
+
+  /* rhythm */
+  --page-max: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+  --section-gap: clamp(4.5rem, 10vw, 7.5rem);
+
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+}
+
+/* ============================================================
+   Dusk / dark theme — set by the inline <head> script and the
+   header toggle via <html data-theme="dark">. Light is the
+   default for every first visit; this block only ever overrides.
+   ============================================================ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* cool indigo dusk — tuned to the night.webp backdrop
+     (03122c / 262038 / 8c9ec1 / 60577b / 051838) */
+  --paper: #121826;
+  --ink: #eceef5;
+  --ink-soft: #c4cadd;
+  --ink-deep: #f4f6fc;
+  --muted: #9aa4c0;
+  --muted-2: #828ca9;
+  --muted-3: #8b95b0;
+  /* lavender — picks up the backdrop's violet (60577b) and lifts it bright
+     enough to read as an accent against the indigo, no warm clash */
+  --accent: #c6acf7;
+  --accent-soft: #ddd0fb;
+  --cream: #121826;
+  --eyebrow: #a6b0cd;
+  --brand-sub: #8b95b0;
+
+  --card-face: #1b2233;
+  --card-band: #222a3d;
+
+  --veil-weak: rgba(226, 232, 250, 0.07);
+  --veil-mid: rgba(226, 232, 250, 0.1);
+  --veil-strong: rgba(226, 232, 250, 0.16);
+
+  --shadow-warm-rgb: 6, 8, 18;
+  --shadow-ink-rgb: 0, 0, 0;
+  --waft-lift-rgb: 150, 166, 200;
+
+  --hairline: rgba(200, 212, 245, 0.12);
+  --hairline-strong: rgba(200, 212, 245, 0.3);
+  --footer-glow: linear-gradient(180deg, rgba(38, 32, 56, 0), rgba(38, 32, 56, 0.42));
+  --art-tint: linear-gradient(180deg, rgba(40, 44, 68, 0.1), rgba(8, 10, 22, 0.38));
+
+  --glass-bg: linear-gradient(150deg, rgba(42, 52, 82, 0.44), rgba(20, 26, 44, 0.3));
+  --glass-bg-solid: rgba(20, 26, 42, 0.9);
+  --glass-border: 1px solid rgba(210, 222, 255, 0.14);
+  --glass-brightness: 0.9;
+  --glass-shadow: 0 34px 70px -40px rgba(0, 0, 0, 0.7),
+    0 2px 12px -4px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  position: relative;
+  /* transparent so the <Atmosphere/> layer (z-index:-1) shows through */
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* keep the footer pinned to the bottom on short pages so the backdrop
+     never runs out below it */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* landing on /#work (from another page) leaves the section heading a little
+   below the top of the viewport rather than flush against it */
+#work {
+  scroll-margin-top: 96px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* shared eyebrow / metadata label */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+/* ---------- glass surface ---------- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(1.7) brightness(var(--glass-brightness));
+  -webkit-backdrop-filter: blur(16px) saturate(1.7) brightness(var(--glass-brightness));
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--r-panel);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass-bg-solid);
+  }
+}
+
+/* ---------- edge vignette (drawing cards) ----------
+   radial alpha mask: fully opaque centre, ~95% by half the radius, ~70% at
+   the rim. Hovering the card ramps every stop to fully opaque. */
+@property --vig-mid {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.95;
+}
+
+@property --vig-edge {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.7;
+}
+
+.vignette {
+  --vig-mid: 0.95;
+  --vig-edge: 0.7;
+  transition: --vig-mid 0.4s ease, --vig-edge 0.4s ease;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%,
+      #000 0%,
+      rgba(0, 0, 0, var(--vig-mid)) 50%,
+      rgba(0, 0, 0, var(--vig-edge)) 100%);
+  mask-image: radial-gradient(circle at 50% 50%,
+      #000 0%,
+      rgba(0, 0, 0, var(--vig-mid)) 50%,
+      rgba(0, 0, 0, var(--vig-edge)) 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.vignette:hover {
+  --vig-mid: 1;
+  --vig-edge: 1;
+}
+
+/* ---------- atmosphere keyframes ---------- */
+@keyframes drift {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-3%, 2%, 0) scale(1.08);
+  }
+}
+
+@keyframes drift2 {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1);
+  }
+}
+
+@keyframes breathe {
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* reveal-on-scroll (driven by lib/hooks/useReveal) */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-reveal].is-revealed {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+
+  [data-reveal],
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* inline arrows (lib/components/icons.tsx) — size with the text, inherit its
+   colour, sit on the baseline. `display` is set here because a bare <svg> is
+   `inline`; FontAwesome's own stylesheet used to supply this. */
+.fa-inline {
+  display: inline-block;
+  width: 0.82em;
+  height: 0.82em;
+  margin-left: 0.4em;
+  vertical-align: -0.01em;
+}
+
+.fa-inline.fa-inline-left {
+  margin-left: 0;
+  margin-right: 0.4em;
+}
+
+.fa-inline.fa-external {
+  width: 0.76em;
+  height: 0.76em;
+}

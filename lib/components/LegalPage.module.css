@@ -1,0 +1,72 @@
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 3.75rem) var(--gutter) 0;
+}
+
+.back {
+  margin: 0 0 24px;
+  font-size: 14px;
+}
+
+.head {
+  margin-bottom: 28px;
+}
+
+.title {
+  margin-top: -6px;
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+.updated {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted-2);
+}
+
+.body {
+  padding: clamp(1.75rem, 5vw, 2.75rem);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-deep);
+}
+
+.body> :first-child {
+  margin-top: 0;
+}
+
+.body> :last-child {
+  margin-bottom: 0;
+}
+
+.body h2 {
+  font-size: 1.4rem;
+  margin: 2em 0 0.6em;
+}
+
+.body h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin: 1.5em 0 0.5em;
+}
+
+.body p {
+  margin: 0 0 1.1em;
+}
+
+.body ul {
+  margin: 0 0 1.1em;
+  padding-left: 1.2em;
+}
+
+.body li {
+  margin: 0 0 0.5em;
+}
+
+.body a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

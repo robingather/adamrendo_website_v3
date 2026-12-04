@@ -1,0 +1,405 @@
+/* ---------- layout scaffold ---------- */
+.hero,
+.section {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  gap: clamp(2rem, 6vw, 3.75rem);
+  align-items: center;
+  padding-top: clamp(3.5rem, 9vw, 4.75rem);
+}
+
+.section {
+  margin-top: var(--section-gap);
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 26px;
+}
+
+.sectionHead h2 {
+  font-size: clamp(1.6rem, 4vw, 1.875rem);
+}
+
+.moreLink {
+  font-size: 15px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ---------- hero ---------- */
+.headline {
+  margin: 22px 0 0;
+  font-weight: 500;
+  font-size: clamp(2.6rem, 7vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.headline em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.intro {
+  margin: 30px 0 0;
+  max-width: 520px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.heroPortrait {
+  position: relative;
+}
+
+.portraitGlow {
+  position: absolute;
+  inset: -22px;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 30% 20%,
+      rgba(255, 220, 164, 0.8),
+      rgba(255, 214, 150, 0) 70%);
+  filter: blur(24px);
+}
+
+/* dusk: swap the warm gold bloom for a muted warm tan sampled from pf_real, so
+   the highlight reads as shadow-lit, not sunlit */
+:root[data-theme="dark"] .portraitGlow {
+  background: radial-gradient(ellipse at 30% 20%,
+      rgba(120, 98, 72, 0.8),
+      rgba(120, 98, 72, 0) 70%);
+}
+
+/* portrait = faded, grained ghost of the full photo with the cut-out subject
+   floating in front at full strength */
+.heroPortrait {
+  aspect-ratio: 1 / 1;
+}
+
+/* ghost, grain and subject are the exact same box — identical position, size
+   and fit — so the cut-out lands pixel-for-pixel over its faded self */
+.portraitGhost,
+.portraitSubject,
+.portraitGrain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-hero);
+}
+
+/* faded, softened copy of the full photo — a glass-bordered card the crisp
+   subject sits on */
+.portraitGhost {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.42;
+  filter: blur(2px) saturate(0.82) contrast(0.96);
+  border: 2px solid var(--veil-strong);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* sits between the ghost and the subject, so it textures only the faded
+   background layer — the cut-out subject on top stays crisp */
+.portraitGrain {
+  opacity: 0.9;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 110px 110px;
+}
+
+:root[data-theme="dark"] .portraitGrain {
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+
+/* rose-tinted ghost (pf_real_peach) in light, neutral warm ghost (pf_real) in
+   dark — both are in the DOM, CSS picks one per data-theme */
+.portraitGhostDark {
+  display: none;
+}
+
+:root[data-theme="dark"] .portraitGhostLight {
+  display: none;
+}
+
+:root[data-theme="dark"] .portraitGhostDark {
+  display: block;
+}
+
+/* dusk: sink the faded full photo further back and cut the white edging */
+:root[data-theme="dark"] .portraitGhost {
+  opacity: 0.24;
+  border-color: rgba(255, 244, 228, 0.14);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.portraitSubject {
+  object-fit: cover;
+  object-position: center;
+  filter: drop-shadow(0 30px 46px rgba(var(--shadow-warm-rgb), 0.45)) drop-shadow(0 8px 16px rgba(var(--shadow-warm-rgb), 0.3));
+}
+
+/* deeper, blacker cast under the cut-out so it still detaches on the dark ground */
+:root[data-theme="dark"] .portraitSubject {
+  filter: drop-shadow(0 34px 52px rgba(0, 0, 0, 0.72)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+}
+
+/* signature sits in the hero text column now; the asset is black, so it reads
+   as-is on the light paper and gets inverted to ink-white on the dusk ground */
+.signature {
+  display: block;
+  margin-top: 16px;
+  width: clamp(170px, 22vw, 215px);
+  height: auto;
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 10px rgba(var(--shadow-ink-rgb), 0.3));
+}
+
+:root[data-theme="dark"] .signature {
+  filter: invert(1) drop-shadow(0 2px 10px rgba(var(--shadow-ink-rgb), 0.55));
+}
+
+.seat {
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  /* project-card .glass fill, plus a faint flat wash under it so the label
+     reads a touch more solid over the busy portrait */
+  background: linear-gradient(rgba(255, 250, 242, 0.16), rgba(255, 250, 242, 0.16)),
+    var(--glass-bg);
+}
+
+:root[data-theme="dark"] .seat {
+  background: linear-gradient(rgba(24, 20, 32, 0.22), rgba(24, 20, 32, 0.22)),
+    var(--glass-bg);
+}
+
+/* ---------- work ---------- */
+.projectStack {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* ---------- now + latest drawing ---------- */
+.twoUp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  align-items: stretch;
+}
+
+.nowCard {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 4vw, 2.125rem);
+}
+
+.nowCardHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+}
+
+.nowMini {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 2rem;
+  padding-right: 0.5rem;
+  padding-bottom: 48px;
+  font-size: 20px;
+  line-height: 1.7;
+  height: 100%;
+  color: var(--ink-soft);
+}
+
+.nowMini li {
+  margin: 4px 0;
+}
+
+.nowLink {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 14px;
+}
+
+.latestDrawing {
+  position: relative;
+  border-radius: var(--r-panel);
+  overflow: hidden;
+  min-height: 320px;
+  box-shadow: 0 30px 64px -42px rgba(var(--shadow-warm-rgb), 0.7);
+}
+
+.latestImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 26%;
+  display: block;
+  filter: sepia(0.22) contrast(1.03);
+}
+
+.latestTint {
+  position: absolute;
+  inset: 0;
+  background: var(--art-tint);
+}
+
+/* same eyebrow as "August 2026" — plain text, inset to match the Now card's
+   padding */
+.latestLabel {
+  position: absolute;
+  top: clamp(1.4rem, 3.4vw, 1.8rem);
+  right: clamp(1.4rem, 3.4vw, 1.8rem);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+
+/* ---------- drawings ---------- */
+.drawingGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.dItem {
+  position: relative;
+}
+
+.drawingThumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-thumb);
+  overflow: hidden;
+  will-change: transform;
+  /* glassy border — translucent, not a solid white line */
+  border: 2px solid rgba(255, 250, 242, 0.38);
+  box-shadow: 0 24px 50px -34px rgba(var(--shadow-warm-rgb), 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.drawingThumbImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.22) contrast(1.03);
+}
+
+/* warm wash, same as the "latest drawing" tile */
+.drawingThumbTint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--art-tint);
+}
+
+/* ---------- stories ---------- */
+.storyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.storyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  color: var(--ink);
+}
+
+.storyCard:hover {
+  text-decoration: none;
+}
+
+.storyCard .storyRead {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.storyTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.5vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.storyBlurb {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.storyRead {
+  font-size: 14px;
+  color: var(--accent);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .heroPortrait {
+    order: -1;
+    max-width: 420px;
+  }
+
+  .storyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .twoUp {
+    grid-template-columns: 1fr;
+  }
+
+  .latestDrawing {
+    height: 300px;
+  }
+
+  .drawingGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .drawingGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .drawingThumb {
+    height: 300px;
+  }
+
+  .seat {
+    right: 0;
+  }
+}

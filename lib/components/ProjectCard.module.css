@@ -1,0 +1,287 @@
+.card {
+  display: grid;
+  gap: 34px;
+  align-items: center;
+  /* wider side gutters than top/bottom, so the text column and the graphics
+     both sit further in from the glass edge */
+  padding: clamp(1.5rem, 3.5vw, 2.125rem) clamp(1.75rem, 4.5vw, 3.25rem);
+}
+
+/* Both variants split the same way: text 60, graphics 40. The classes stay
+   separate so a variant can diverge again without rewiring the component. */
+.primary,
+.secondary {
+  grid-template-columns: 3fr 2fr;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 10px 24px -12px rgba(var(--shadow-ink-rgb), 0.6);
+  flex: none;
+}
+
+.logoContain {
+  object-fit: contain;
+  background: var(--logo-mat);
+  padding: 7px;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.6875rem);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: -8px;
+}
+
+.tagline {
+  margin: 20px 0 0;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.linkPrimary,
+.linkGhost {
+  padding: 12px 22px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+}
+
+.linkPrimary {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.linkPrimary:hover {
+  text-decoration: none;
+  background: var(--ink-deep);
+}
+
+.linkGhost {
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+
+.linkGhost:hover {
+  text-decoration: none;
+  border-color: var(--hairline-strong);
+}
+
+/* fallback media panel — only used when a project has no `composition` */
+.media {
+  border-radius: var(--r-hero);
+  overflow: hidden;
+  background: var(--card-band);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- overlapping-image composition ---------- */
+.composition {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  /* let rotated corners and fanned cards spill past the column edge */
+  overflow: visible;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.stackCard,
+.scatterCard {
+  position: absolute;
+  height: auto;
+  display: block;
+}
+
+/* Celestial Sounds — three large cards zig-zagging down: right, left, right,
+   over the icon backdrop. Square like the scatter, so both cards give their
+   graphics the same box; the cascade is spread to fill it. */
+.composition.stack {
+  aspect-ratio: 1 / 1;
+}
+
+.stackCard {
+  width: 60%;
+  filter: drop-shadow(0 16px 30px rgba(var(--shadow-ink-rgb), 0.32));
+}
+
+.stack .stackCard:nth-child(2) {
+  left: 30%;
+  top: -5%;
+}
+
+.stack .stackCard:nth-child(3) {
+  left: 5%;
+  top: 20%;
+}
+
+.stack .stackCard:nth-child(4) {
+  left: 30%;
+  top: 45%;
+}
+
+/* Authorlytica — loose scatter, slight rotation, like photos on a desk */
+.scatterCard {
+  border-radius: var(--r-thumb);
+  box-shadow: 0 10px 24px -12px rgba(var(--shadow-ink-rgb), 0.6);
+  border: 1px solid var(--hairline);
+  background: var(--card-face);
+}
+
+/* progress line (1) + streak calendar (2) stacked on the left,
+   portrait rewind (3) stood up on the right */
+.scatter .scatterCard:nth-child(1) {
+  width: 55%;
+  left: 40%;
+  top: 70%;
+  transform: rotate(-5deg);
+}
+
+.scatter .scatterCard:nth-child(2) {
+  width: 40%;
+  left: 5%;
+  top: 5%;
+  transform: rotate(-5deg);
+}
+
+.scatter .scatterCard:nth-child(3) {
+  width: 60%;
+  left: 20%;
+  top: 10%;
+  transform: rotate(9deg);
+}
+
+/* Museum timer — pixel-art sprites (tall candelabra, moon, framed portrait)
+   scaled far past their native size, so edges stay crisp instead of smoothed */
+.relic {
+  position: absolute;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* paint order: moon, then candelabra over it, then the portrait over the stand */
+.relics .relic:nth-child(1) {
+  width: 26%;
+  left: 25%;
+  top: 12%;
+  z-index: 2;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 14px 22px rgba(var(--shadow-ink-rgb), 0.4));
+}
+
+.relics .relic:nth-child(2) {
+  width: 30%;
+  left: 48%;
+  top: 5%;
+  z-index: 1;
+  filter: drop-shadow(0 10px 18px rgba(var(--shadow-ink-rgb), 0.3));
+}
+
+.relics .relic:nth-child(3) {
+  width: 32%;
+  left: 45%;
+  top: 42%;
+  z-index: 3;
+  border: 6px solid;
+  border-image: linear-gradient(135deg,
+      var(--frame-gold-hi),
+      var(--frame-gold-lo) 45%,
+      var(--frame-gold-hi) 70%,
+      var(--frame-gold-lo)) 1;
+  box-shadow: 0 12px 24px -10px rgba(var(--shadow-ink-rgb), 0.6);
+  transform: rotate(4deg);
+}
+
+@media (max-width: 780px) {
+
+  .primary,
+  .secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .media,
+  .composition {
+    order: -1;
+  }
+
+  .image {
+    height: auto;
+  }
+
+  /* tighten both compositions so they stay inside the card on narrow screens */
+  .scatter .scatterCard,
+  .stack .stackCard,
+  .relics .relic {
+    transform: none;
+  }
+
+  .scatter .scatterCard:nth-child(1) {
+    width: 62%;
+    left: 0;
+    top: 2%;
+  }
+
+  .scatter .scatterCard:nth-child(2) {
+    width: 60%;
+    left: 0;
+    top: 38%;
+  }
+
+  .scatter .scatterCard:nth-child(3) {
+    width: 44%;
+    left: 54%;
+    top: 12%;
+  }
+
+  .stack .stackCard:nth-child(2) {
+    left: 16%;
+    top: 0%;
+  }
+
+  .stack .stackCard:nth-child(3) {
+    left: 0%;
+    top: 34%;
+  }
+
+  .stack .stackCard:nth-child(4) {
+    left: 16%;
+    top: 68%;
+  }
+}

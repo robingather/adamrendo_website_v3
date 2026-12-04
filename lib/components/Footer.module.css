@@ -1,0 +1,152 @@
+.footer {
+  position: relative;
+  margin-top: var(--section-gap);
+  padding: 44px var(--gutter);
+  background: var(--footer-glow);
+}
+
+.inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 560px;
+}
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 12px 28px -14px rgba(var(--shadow-ink-rgb), 0.8);
+  flex: none;
+}
+
+.studio {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 20px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.blurb {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted-3);
+}
+
+.links {
+  display: flex;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 3px;
+  text-align: right;
+  font-size: 14px;
+}
+
+.links a {
+  color: var(--muted);
+}
+
+.links a:first-child {
+  color: var(--ink);
+}
+
+.baseline {
+  max-width: var(--page-max);
+  margin: 34px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* the two side items get equal width, so the middle flourish lands on the
+   exact centre of the footer regardless of what either side contains */
+.baseline>span:first-child,
+.baseline>span:last-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.baseline>span:last-child {
+  text-align: right;
+}
+
+.legal a {
+  color: var(--muted-2);
+}
+
+.legal a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.flourish {
+  flex: 0 0 auto;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--muted-2);
+}
+
+@media (max-width: 720px) {
+  .inner {
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .links {
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .links a:not(:first-child)::before {
+    content: "·";
+    margin-right: 10px;
+    color: var(--muted-2);
+  }
+
+  /* row 1: copyright left, "a joy forever" right; row 2: legal links centred */
+  .baseline {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .baseline>span:first-child {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+
+  .baseline>.flourish {
+    flex: 1 1 auto;
+    text-align: right;
+  }
+
+  .baseline>span:last-child {
+    flex: 0 0 100%;
+    margin-top: 6px;
+    text-align: center;
+  }
+}

@@ -1,0 +1,79 @@
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 4.25rem) var(--gutter) 0;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  font-weight: 300;
+  font-size: clamp(2.75rem, 8vw, 4rem);
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 14px 0 38px;
+  font-size: 16.5px;
+  color: var(--muted-3);
+}
+
+.foot {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hairline);
+}
+
+.prev {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.prev:hover {
+  text-decoration: none;
+}
+
+.archiveLink {
+  margin: 20px 0 0;
+  font-size: 14px;
+}
+
+/* the "previous month" pill moves under the title on mobile only */
+.headPrev {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .head {
+    flex-wrap: wrap;
+  }
+
+  .headPrev {
+    display: inline-flex;
+    flex-basis: 100%;
+    max-width: max-content;
+    margin-top: 4px;
+  }
+
+  .footPrev {
+    display: none;
+  }
+
+  .foot {
+    justify-content: flex-end;
+  }
+}

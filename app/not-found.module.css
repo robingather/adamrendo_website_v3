@@ -1,0 +1,23 @@
+.wrap {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: clamp(4rem, 12vw, 7rem) var(--gutter);
+  text-align: center;
+}
+
+.title {
+  margin: 14px 0 0;
+  font-weight: 300;
+  font-size: clamp(2.5rem, 8vw, 3.75rem);
+}
+
+.text {
+  margin: 20px 0 28px;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.link {
+  font-size: 15px;
+}

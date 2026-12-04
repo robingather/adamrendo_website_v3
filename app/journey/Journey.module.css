@@ -1,0 +1,393 @@
+/* Page frame — same rhythm as app/then/Then.module.css, widened so two
+   columns plus the centre spine breathe. */
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 4.25rem) var(--gutter) 0;
+}
+
+.back {
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+.back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+}
+
+.back a:hover {
+  text-decoration: none;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pageTitle {
+  font-weight: 300;
+  font-size: clamp(2.75rem, 8vw, 4rem);
+  letter-spacing: -0.02em;
+  margin-top: 4px;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-3);
+  white-space: nowrap;
+  padding-bottom: 10px;
+}
+
+.lede {
+  margin: 16px 0 8px;
+  max-width: 46ch;
+  font-size: 16.5px;
+  color: var(--muted-3);
+}
+
+/* ---- the spine ---------------------------------------------------------- */
+
+.list {
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+  position: relative;
+}
+
+/* the vertical line, centred, fading out at both ends so it never butts
+   into the header or the closing links */
+.list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-0.5px);
+  background: linear-gradient(
+    180deg,
+    transparent 0,
+    var(--hairline) 56px,
+    var(--hairline) calc(100% - 80px),
+    transparent 100%
+  );
+}
+
+/* ---- a milestone / release / stat node -------------------------------- */
+
+.node {
+  display: grid;
+  grid-template-columns: 1fr 56px 1fr;
+  align-items: start;
+  padding: 22px 0;
+}
+
+/* left/right is set explicitly from the node's index among non-era nodes
+   (JourneyNode.tsx), not by :nth-child — era bands are also <li> children and
+   would otherwise shift the parity of every node after them. */
+.node .card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.left .card {
+  grid-column: 1;
+  justify-self: end;
+}
+
+.right .card {
+  grid-column: 3;
+  justify-self: start;
+}
+
+.marker {
+  grid-column: 2;
+  justify-self: center;
+  margin-top: 30px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  /* punch the spine out from behind the dot */
+  box-shadow: 0 0 0 5px var(--paper);
+}
+
+.card {
+  padding: 22px 24px;
+  border-radius: var(--r-panel);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--eyebrow);
+  background: var(--veil-mid);
+  border-radius: var(--r-pill);
+  padding: 3px 9px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+
+.body {
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.body:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- stat node ------------------------------------------------------- */
+
+.statValue {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3rem, 9vw, 4.5rem);
+  line-height: 1;
+  color: var(--accent);
+  margin: 2px 0 8px;
+}
+
+.statUnit {
+  margin: 0 0 12px;
+  color: var(--eyebrow);
+}
+
+/* ---- attached screenshot ------------------------------------------------ */
+
+.figure {
+  margin: 16px 0 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-thumb);
+  border: 1px solid var(--hairline);
+  cursor: zoom-in;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+/* nudge on hover; the click-to-zoom (JourneyZoom.tsx) takes over from here.
+   JourneyZoom writes an inline transform that outranks this while a piece is
+   open, and clears it on close. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .figure:hover .image {
+    transform: scale(1.02);
+    box-shadow: 0 24px 50px -30px rgba(var(--shadow-warm-rgb), 0.5);
+  }
+}
+
+.caption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted-3);
+}
+
+/* ---- era band -------------------------------------------------------- */
+
+/* a plain block <li>: it is not a grid item (only .node sets display:grid), so
+   it spans the full list width on its own and the spine passes behind it. */
+.era {
+  text-align: center;
+  padding: 46px 0 30px;
+}
+
+.eraLabel {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 4vw, 1.7rem);
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+  /* sit the label on a paper chip so the spine reads as passing behind it */
+  display: inline-block;
+  background: var(--paper);
+  padding: 0 16px;
+  margin: 0;
+}
+
+.eraNote {
+  max-width: 40ch;
+  margin: 10px auto 0;
+  font-size: 14px;
+  color: var(--muted-3);
+}
+
+/* ---- reveal ---------------------------------------------------------- */
+
+/* the global rise (app/globals.css) only moves on Y. Here a left-side node
+   slides in from the left of the spine and a right-side node from the right. */
+.node[data-reveal] {
+  opacity: 0;
+  transform: translate3d(-16px, 14px, 0);
+}
+
+.right[data-reveal] {
+  transform: translate3d(16px, 14px, 0);
+}
+
+.node[data-reveal]:global(.is-revealed) {
+  animation: journeyRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes journeyRise {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---- closing buttons --------------------------------------------------- */
+
+.close {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+  padding: 64px 0 0;
+}
+
+.closePrimary,
+.closeSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--r-pill);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* solid ink fill: high contrast in both themes, calmer than an accent pill */
+.closePrimary {
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--paper);
+}
+
+.closePrimary:hover {
+  background: var(--ink-deep);
+  border-color: var(--ink-deep);
+  text-decoration: none;
+}
+
+/* same veil-fill pill as the nav CTA */
+.closeSecondary {
+  background: var(--veil-mid);
+  border: 1px solid var(--veil-strong);
+  color: var(--ink);
+}
+
+.closeSecondary:hover {
+  background: var(--veil-strong);
+  text-decoration: none;
+}
+
+/* ---- mobile: one left spine, every card on the same side ------------- */
+
+@media (max-width: 760px) {
+  .list {
+    margin-top: 40px;
+  }
+
+  .list::before {
+    left: 17px;
+    background: linear-gradient(
+      180deg,
+      transparent 0,
+      var(--hairline) 30px,
+      var(--hairline) calc(100% - 60px),
+      transparent 100%
+    );
+  }
+
+  .node {
+    grid-template-columns: 34px 1fr;
+    padding: 16px 0;
+  }
+
+  .left .card,
+  .right .card {
+    grid-column: 2;
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .marker {
+    grid-column: 1;
+    justify-self: center;
+    margin-top: 26px;
+  }
+
+  .node[data-reveal],
+  .right[data-reveal] {
+    transform: translate3d(0, 14px, 0);
+  }
+
+  .era {
+    text-align: left;
+    padding: 34px 0 22px;
+  }
+
+  .eraLabel {
+    background: none;
+    padding: 0;
+  }
+
+  .eraNote {
+    margin-left: 0;
+  }
+
+  .close {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .closePrimary,
+  .closeSecondary {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* the module's own selectors outrank the global reduced-motion reset,
+     so undo the transforms here too */
+  .node[data-reveal],
+  .right[data-reveal],
+  .node[data-reveal]:global(.is-revealed) {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

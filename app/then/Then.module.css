@@ -1,0 +1,134 @@
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 4.25rem) var(--gutter) 0;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  font-weight: 300;
+  font-size: clamp(2.75rem, 8vw, 4rem);
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 14px 0 38px;
+  font-size: 16.5px;
+  color: var(--muted-3);
+}
+
+/* link back to the archive index, in the header corner — same look as the
+   home page's "Dig up the past" link (.moreLink) */
+.pastLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.pastLink:hover {
+  text-decoration: none;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  align-items: baseline;
+  gap: 18px;
+  padding: 20px 24px;
+  color: var(--ink);
+}
+
+.row:hover {
+  text-decoration: none;
+}
+
+.rowLabel {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.rowFirst {
+  font-size: 14.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowArrow {
+  color: var(--accent);
+}
+
+/* wraps the swappable entry in the client reader; replays on each step */
+.swap {
+  animation: thenSwap 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes thenSwap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swap {
+    animation: none;
+  }
+}
+
+.entryNav {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hairline);
+}
+
+.navBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.navBtn:hover {
+  text-decoration: none;
+}
+
+@media (max-width: 620px) {
+  .row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .rowFirst {
+    display: none;
+  }
+}

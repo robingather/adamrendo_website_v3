@@ -1,0 +1,123 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import NowEntryView from './NowEntryView';
+import { ArrowRight, ArrowLeft } from './icons';
+import { ENTRIES, entryByPeriod } from '@/content/now';
+import styles from '@/app/then/Then.module.css';
+
+const LIVE = ENTRIES[0].period;
+
+function periodFromPath(path: string): string | null {
+  const m = path.match(/\/then\/(\d{6})/);
+  return m ? m[1] : null;
+}
+
+/** Warm the browser cache for a figure so a step shows its image immediately. */
+function preloadImage(src: string | undefined) {
+  if (!src || typeof window === 'undefined') return;
+  const img = new window.Image();
+  img.src = src;
+}
+
+/**
+ * Client-side reader for the Now archive. The static /then/[period] pages still
+ * exist for deep links and crawlers; once this hydrates, the prev/next controls
+ * swap the entry in place (no route re-mount, no reveal gate) and keep the URL,
+ * title, and back/forward history in sync.
+ */
+export default function ThenReader({ initialPeriod }: { initialPeriod: string }) {
+  const router = useRouter();
+  const [period, setPeriod] = useState(initialPeriod);
+
+  const entry = entryByPeriod(period) ?? ENTRIES[0];
+  const idx = ENTRIES.findIndex((e) => e.period === entry.period);
+  const newer = ENTRIES[idx - 1]; // more recent month
+  const older = ENTRIES[idx + 1]; // further back
+
+  // Preload the figures on either side of the current entry.
+  useEffect(() => {
+    preloadImage(newer?.figure?.src);
+    preloadImage(older?.figure?.src);
+  }, [newer?.figure?.src, older?.figure?.src]);
+
+  // Keep the tab title current across in-place steps.
+  useEffect(() => {
+    document.title = `Then — ${entry.label} | Adam Rendo`;
+  }, [entry.label]);
+
+  // Follow browser back/forward between visited months.
+  useEffect(() => {
+    const onPop = () => {
+      const p = periodFromPath(window.location.pathname);
+      if (p && p !== LIVE && entryByPeriod(p)) setPeriod(p);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  const go = useCallback(
+    (next: string | undefined) => {
+      if (!next) return;
+      if (next === LIVE) {
+        router.push('/now');
+        return;
+      }
+      setPeriod(next);
+      window.history.pushState(null, '', `/then/${next}/`);
+      window.scrollTo({ top: 0 });
+    },
+    [router]
+  );
+
+  return (
+    <div className={styles.wrap}>
+      <header className={styles.head}>
+        <h1 className={styles.title}>{entry.label}</h1>
+        <Link href="/then" className={styles.pastLink}>
+          Explore the past <ArrowRight />
+        </Link>
+      </header>
+      <p className={styles.lede}>What I've done in the past, that month.</p>
+
+      <div key={entry.period} className={styles.swap}>
+        <NowEntryView entry={entry} reveal={false} />
+      </div>
+
+      <nav className={styles.entryNav}>
+        {older ? (
+          <a
+            className={`${styles.navBtn} glass`}
+            href={`/then/${older.period}/`}
+            onClick={(e) => {
+              e.preventDefault();
+              go(older.period);
+            }}
+          >
+            <ArrowLeft />
+            {older.label}
+          </a>
+        ) : (
+          <span />
+        )}
+
+        {newer ? (
+          <a
+            className={`${styles.navBtn} glass`}
+            href={idx - 1 === 0 ? '/now/' : `/then/${newer.period}/`}
+            onClick={(e) => {
+              e.preventDefault();
+              go(newer.period);
+            }}
+          >
+            {idx - 1 === 0 ? 'Now' : newer.label} <ArrowRight />
+          </a>
+        ) : (
+          <span />
+        )}
+      </nav>
+    </div>
+  );
+}

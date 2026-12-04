@@ -1,0 +1,265 @@
+.wrap {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 4.25rem) var(--gutter) 0;
+}
+
+.head {
+  max-width: 620px;
+}
+
+.title {
+  font-weight: 300;
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 14px 0 0;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.masonry {
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px 22px;
+}
+
+.mat {
+  margin: 0;
+  position: relative;
+}
+
+.frame {
+  position: relative;
+  border-radius: var(--r-thumb);
+  overflow: hidden;
+  will-change: transform;
+  /* glassy border — translucent, not a solid white line */
+  border: 2px solid rgba(255, 250, 242, 0.38);
+  box-shadow: 0 26px 54px -34px rgba(var(--shadow-warm-rgb), 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* keep the edge vignette fully open for any hover inside the frame — the flip
+   button sits over the .face, so hovering it would otherwise un-hover the face
+   and let the mask fade the drawing's edges back down */
+.frame:hover :global(.vignette) {
+  --vig-mid: 1;
+  --vig-edge: 1;
+}
+
+/*
+ * Only the tiles that have a work-in-progress side turn over.
+ *
+ * The frame drops its own `overflow: hidden` here and each face clips itself
+ * instead. A preserve-3d subtree under a clipping, rounded ancestor puts Chrome
+ * on a slow path where it re-rasterises both full-size faces every frame of the
+ * turn — with the waft's rAF transforms on the same element that is enough to
+ * lock the renderer up. Clipping per face keeps the flip on the compositor.
+ */
+.frameFlip {
+  overflow: visible;
+  perspective: 1400px;
+  /* the rim belongs to the card, not to the hole it sits in: a border left on
+     the frame stays square while the drawing turns behind it. Rim and drop
+     shadow both move onto each face below. */
+  border-width: 0;
+  /* no shadow on the frame: it does not turn, so a drop shadow left here hangs
+     in place as a rectangular recess while the drawing is edge-on. The cast
+     shadow moves onto each face, so it foreshortens away through the turn. */
+  box-shadow: none;
+}
+
+.flipper {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.flipper[data-flipped] {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: relative;
+  border-radius: var(--r-thumb);
+  overflow: hidden;
+  /* glassy rim as an inset (costs no layout), plus the drop shadow the frame
+     used to carry — on the face it turns with the card and foreshortens away
+     mid-flip instead of sitting behind it as a hole */
+  box-shadow: inset 0 0 0 2px rgba(255, 250, 242, 0.38),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.12),
+    0 26px 54px -34px rgba(var(--shadow-warm-rgb), 0.75);
+  backface-visibility: hidden;
+  /* Safari still wants the prefix to hide a turned-away face */
+  -webkit-backface-visibility: hidden;
+}
+
+/* the two faces stack; the front keeps the frame's height */
+.back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* Painting order for when the subtree gets flattened.
+ *
+ * Inside a live preserve-3d context these are ignored: children are sorted by
+ * 3D position, not z-index, so the turn itself is unaffected. They only take
+ * effect once something flattens the subtree — which click-to-zoom does, since
+ * it puts a transform on .frameFlip — and then they keep whichever face you are
+ * looking at on top.
+ *
+ * Without them a flattened .back stops honouring backface-visibility and, being
+ * absolutely positioned and later in the DOM, paints straight over the front:
+ * zooming "Wilt" or "Nostalgia" showed the work-in-progress shot instead of the
+ * finished drawing.
+ *
+ * Equal specificity throughout, so source order decides: .back wins over .face
+ * for the same element, and the [data-flipped] pair below wins over both.
+ */
+.face {
+  z-index: 2;
+}
+
+.back {
+  z-index: 1;
+}
+
+.flipper[data-flipped] .face {
+  z-index: 1;
+}
+
+.flipper[data-flipped] .back {
+  z-index: 2;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  filter: sepia(0.22) contrast(1.03);
+}
+
+.flipBtn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  /* deliberately not .glass: a backdrop-filter here sits inside the waft's
+     rAF-driven 3D transform and costs a re-blur every frame */
+  background: var(--veil-strong);
+  color: var(--ink-soft);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+}
+
+/* stays out of the way until the piece is under the cursor, or focused */
+.frame:hover .flipBtn,
+.flipBtn:focus-visible,
+.flipper[data-flipped] ~ .flipBtn {
+  opacity: 1;
+  transform: none;
+}
+
+.flipBtn:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.flipIcon {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flipper[data-flipped] ~ .flipBtn .flipIcon {
+  transform: rotate(180deg);
+}
+
+.wipTag {
+  color: var(--muted-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipper,
+  .flipBtn,
+  .flipIcon {
+    transition: none;
+  }
+
+  /* no hover reveal to miss when there is no motion to notice */
+  .flipBtn {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* touch: no hover, so the button is always there */
+@media (hover: none) {
+  .flipBtn {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* warm wash, same as the home "latest drawing" tile */
+.tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--art-tint);
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.captionTitle {
+  min-width: 0;
+}
+
+/* no opacity here: a value < 1 makes this a stacking context, which paints it
+   ON TOP of the positioned .frame while the plain .captionTitle stays behind.
+   Use a dimmer flat colour instead so both halves stack the same way. */
+.captionYear {
+  flex: none;
+  color: var(--muted-3);
+}
+
+@media (max-width: 900px) {
+  .masonry {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .masonry {
+    grid-template-columns: 1fr;
+  }
+}

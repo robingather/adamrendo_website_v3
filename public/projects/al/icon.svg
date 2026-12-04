@@ -1,0 +1,41 @@
+<svg width="148" height="214" viewBox="0 0 148 214" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M47.5016 188.894C47.5016 187.237 48.8447 185.894 50.5016 185.894H92.7451C94.4019 185.894 95.7451 187.237 95.7451 188.894V208.825C95.7451 211.586 93.5065 213.825 90.7451 213.825H52.5016C49.7402 213.825 47.5016 211.586 47.5016 208.825V188.894Z" fill="#E9B053"/>
+<path d="M88.974 3.5H95.2919C95.7934 3.5 96.2172 3.85994 96.293 4.35575C97.0681 9.42177 101.642 36.0277 115.212 58.5145C128.671 80.8179 141.139 92.3885 143.647 94.6041C143.885 94.8145 143.874 95.1837 143.628 95.3848C142.181 96.5664 137.682 100.35 133.409 105.065C129.7 109.158 122.829 117.338 122.829 117.338C122.829 117.338 104.229 94.7806 97.0146 76.2884C87.1765 51.0719 88.974 3.5 88.974 3.5Z" fill="url(#paint0_linear_104_92)" stroke="url(#paint1_linear_104_92)" stroke-width="7"/>
+<path d="M80.5871 3.5H88.5509C88.5509 3.5 85.4985 68.8275 96.1683 87.2913C106.531 105.223 120.29 120.723 120.29 120.723C120.29 120.723 111.403 133.842 103.786 149.5C97.4083 162.609 94.887 171.862 94.2352 174.527C94.1226 174.987 93.7129 175.314 93.2392 175.314H80.1871C80.1319 175.314 80.0871 175.27 80.0871 175.214V120.723C80.0871 120.723 90.2436 117.761 90.2436 105.488C90.2436 93.216 80.0871 90.2536 80.0871 90.2536V4C80.0871 3.72386 80.311 3.5 80.5871 3.5Z" fill="url(#paint2_linear_104_92)" stroke="url(#paint3_linear_104_92)" stroke-width="7"/>
+<path d="M66.9683 120.723V160.08L54.2726 168.543L30.1509 93.6391L59.3509 3.5H66.4683C66.7444 3.5 66.9683 3.72386 66.9683 4V90.2536C66.9683 90.2536 56.8117 94.0623 56.8117 105.912C56.8117 117.761 66.9683 120.723 66.9683 120.723Z" fill="url(#paint4_linear_104_92)" stroke="url(#paint5_linear_104_92)" stroke-width="7"/>
+<path d="M66.9683 157.541V175.214C66.9683 175.27 66.9235 175.314 66.8683 175.314H49.9678C49.5123 175.314 49.1174 175.02 48.9978 174.581C47.9499 170.73 42.7986 152.565 35.6523 140.19C20.4122 113.798 6.83358 97.7474 3.75562 94.233C3.39527 93.8215 3.41883 93.2017 3.80828 92.8177C6.89744 89.7714 19.6455 76.6681 31.8436 56.3986C44.0985 36.0346 50.4618 9.20679 51.5607 4.29091C51.664 3.82883 52.0727 3.5 52.5462 3.5H57.6581C57.6581 3.5 54.3169 30.0104 50.4639 51.3203C46.0692 75.6266 31.6164 97.0662 36.9219 119.454C41.7786 139.947 66.9683 157.541 66.9683 157.541Z" fill="url(#paint6_linear_104_92)" stroke="url(#paint7_linear_104_92)" stroke-width="7"/>
+<defs>
+<linearGradient id="paint0_linear_104_92" x1="117.475" y1="3.5" x2="117.475" y2="117.338" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A98CF8"/>
+<stop offset="1" stop-color="#F2BD67"/>
+</linearGradient>
+<linearGradient id="paint1_linear_104_92" x1="117.475" y1="3.5" x2="117.475" y2="117.338" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A98CF8"/>
+<stop offset="1" stop-color="#F2BD67"/>
+</linearGradient>
+<linearGradient id="paint2_linear_104_92" x1="100.189" y1="3.5" x2="100.189" y2="175.314" gradientUnits="userSpaceOnUse">
+<stop stop-color="#856CD0"/>
+<stop offset="1" stop-color="#E9B053"/>
+</linearGradient>
+<linearGradient id="paint3_linear_104_92" x1="100.189" y1="3.5" x2="100.189" y2="175.314" gradientUnits="userSpaceOnUse">
+<stop stop-color="#856CD0"/>
+<stop offset="1" stop-color="#E9B053"/>
+</linearGradient>
+<linearGradient id="paint4_linear_104_92" x1="48.5596" y1="3.5" x2="48.5596" y2="168.543" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A98CF8"/>
+<stop offset="1" stop-color="#F2BD67"/>
+</linearGradient>
+<linearGradient id="paint5_linear_104_92" x1="48.5596" y1="3.5" x2="48.5596" y2="168.543" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A98CF8"/>
+<stop offset="1" stop-color="#F2BD67"/>
+</linearGradient>
+<linearGradient id="paint6_linear_104_92" x1="33.5364" y1="3.5" x2="33.5364" y2="175.314" gradientUnits="userSpaceOnUse">
+<stop stop-color="#856CD0"/>
+<stop offset="1" stop-color="#E9B053"/>
+</linearGradient>
+<linearGradient id="paint7_linear_104_92" x1="33.5364" y1="3.5" x2="33.5364" y2="175.314" gradientUnits="userSpaceOnUse">
+<stop stop-color="#856CD0"/>
+<stop offset="1" stop-color="#E9B053"/>
+</linearGradient>
+</defs>
+</svg>
