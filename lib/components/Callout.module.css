@@ -1,0 +1,42 @@
+/* two cells square, so it spans exactly two grid rows */
+.callout {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  color: var(--ink);
+  text-align: center;
+}
+
+/* the split, on the grid line through the middle */
+.callout::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.n {
+  align-self: end;
+  padding-bottom: 2px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.sheet {
+  align-self: start;
+  padding-top: 5px;
+  font-size: 8.5px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--muted);
+}

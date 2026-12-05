@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import ThemeToggle from './ThemeToggle';
 import { ArrowRight } from './icons';
+import { sheetFor } from '@/lib/sheets';
 import styles from './Nav.module.css';
 
 const LINKS = [
@@ -30,10 +31,16 @@ export default function Nav() {
 
   return (
     <header className={styles.wrap}>
-      <nav className={`${styles.pill} glass`} aria-label="Primary">
+      <nav className={`${styles.pill} panel`} aria-label="Primary">
         <div className={styles.brandGroup}>
-          <Link href="/" className={styles.brand} onClick={() => setOpen(false)}>
-            <span className={styles.brandStudio}>Studio</span> Adam Rendo
+          <Link
+            href="/"
+            className={styles.brand}
+            onClick={() => setOpen(false)}
+          >
+            <span className={styles.brandName}>
+              <span className={styles.brandStudio}>Studio </span>Adam Rendo
+            </span>
           </Link>
           <ThemeToggle />
         </div>
@@ -44,11 +51,13 @@ export default function Nav() {
               key={l.href}
               href={l.href}
               className={styles.link}
+              data-snap-w
             >
+              <span className={styles.linkNo} aria-hidden="true">{sheetFor(l.href).no}</span>
               {l.label}
             </Link>
           ))}
-          <Link href={JOURNEY_LINK.href} className={styles.cta}>
+          <Link href={JOURNEY_LINK.href} className={styles.cta} data-snap-w>
             {JOURNEY_LINK.label}
             <ArrowRight />
           </Link>
@@ -57,6 +66,7 @@ export default function Nav() {
         <button
           type="button"
           className={styles.menuBtn}
+          data-snap-w
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -66,7 +76,7 @@ export default function Nav() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className={`${styles.sheet} glass`}>
+        <div id="mobile-menu" className={`${styles.sheet} panel`}>
           {[JOURNEY_LINK, ...LINKS].map((l) => (
             <Link
               key={l.href}
@@ -74,6 +84,7 @@ export default function Nav() {
               className={styles.sheetLink}
               onClick={() => setOpen(false)}
             >
+              <span className={styles.linkNo} aria-hidden="true">{sheetFor(l.href).no}</span>
               {l.label}
             </Link>
           ))}

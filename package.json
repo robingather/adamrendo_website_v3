@@ -1,5 +1,5 @@
 {
-  "name": "adamrendo-website-v2",
+  "name": "adamrendo-website-v3",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -17,7 +17,8 @@
   "dependencies": {
     "next": "~15.4.6",
     "react": "~19.1.1",
-    "react-dom": "~19.1.1"
+    "react-dom": "~19.1.1",
+    "tegaki": "^1.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",

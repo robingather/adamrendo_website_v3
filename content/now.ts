@@ -33,7 +33,8 @@ export const ENTRIES: NowEntry[] = [
       ['Running running running'],
     ],
     figure: {
-      src: '/now/thebear.webp',
+      src: '/now/thebear-cut.webp',
+      cut: true,
       alt: 'Jeremy Allan White as Carmy in the Bear (2022)',
       caption: 'Jeremy Allan White as Carmy in the Bear (2022)',
       width: 1200,
@@ -57,7 +58,8 @@ export const ENTRIES: NowEntry[] = [
       ['Let go of the past'],
     ],
     figure: {
-      src: '/now/brutalist.webp',
+      src: '/now/brutalist-cut.webp',
+      cut: true,
       alt: 'Adrien Brody in the Brutalist (2024)',
       caption: 'Adrien Brody in the Brutalist (2024)',
       width: 1200,
@@ -89,7 +91,7 @@ export const ENTRIES: NowEntry[] = [
       ['Traveled to Luxembourg City'],
     ],
     figure: {
-      src: '/now/stranding.webp',
+      src: '/now/stranding-gray.webp',
       alt: 'Still from Death Stranding (2019)',
       caption: 'Still from Death Stranding (2019)',
       width: 1200,
@@ -112,7 +114,7 @@ export const ENTRIES: NowEntry[] = [
       ],
     ],
     figure: {
-      src: '/now/spirited.webp',
+      src: '/now/spirited-gray.webp',
       alt: 'Still from Spirited Away (2001)',
       caption: 'Still from Spirited Away (2001)',
       width: 1200,
@@ -136,7 +138,8 @@ export const ENTRIES: NowEntry[] = [
       ['Traveled to France'],
     ],
     figure: {
-      src: '/now/obsession.webp',
+      src: '/now/obsession-cut.webp',
+      cut: true,
       alt: 'Inde Navarrette in Obsession (2026)',
       caption: 'Inde Navarrette in Obsession (2026)',
       width: 1200,
@@ -160,7 +163,8 @@ export const ENTRIES: NowEntry[] = [
       ['Learned Portuguese'],
     ],
     figure: {
-      src: '/now/conclave.webp',
+      src: '/now/conclave-cut.webp',
+      cut: true,
       alt: 'Ralph Fiennes as Cardinal Lawrence in Conclave (2024)',
       caption: 'Ralph Fiennes as Cardinal Lawrence in Conclave (2024)',
       width: 1200,
@@ -190,7 +194,8 @@ export const ENTRIES: NowEntry[] = [
       ['Met new people'],
     ],
     figure: {
-      src: '/now/napoleon.webp',
+      src: '/now/napoleon-cut.webp',
+      cut: true,
       alt: 'Joaquin Phoenix as Napoleon in Napoleon (2023)',
       caption: 'Joaquin Phoenix as Napoleon in Napoleon (2023)',
       width: 1200,
@@ -215,7 +220,8 @@ export const ENTRIES: NowEntry[] = [
       ['Watched Meet Joe Black (1998)'],
     ],
     figure: {
-      src: '/now/joeblack.webp',
+      src: '/now/joeblack-cut.webp',
+      cut: true,
       alt: 'Brad Pitt as Joe Black in Meet Joe Black (1998)',
       caption: 'Brad Pitt as Joe Black in Meet Joe Black (1998)',
       width: 1200,
@@ -244,7 +250,8 @@ export const ENTRIES: NowEntry[] = [
       ['Played The Witcher 3'],
     ],
     figure: {
-      src: '/now/madmen.webp',
+      src: '/now/madmen-cut.webp',
+      cut: true,
       alt: 'Jon Hamm as Don Draper in Mad Men (2007)',
       caption: 'Jon Hamm as Don Draper in Mad Men (2007)',
       width: 1200,
@@ -273,7 +280,8 @@ export const ENTRIES: NowEntry[] = [
       ['Survived the most depressing month of the year'],
     ],
     figure: {
-      src: '/now/secretary.webp',
+      src: '/now/secretary-cut.webp',
+      cut: true,
       alt: 'Maggie Gyllenhaal as Lee Holloway in Secretary (2002)',
       caption: 'Maggie Gyllenhaal as Lee Holloway in Secretary (2002)',
       width: 1200,
@@ -311,7 +319,7 @@ export const ENTRIES: NowEntry[] = [
       ['Tried not to freeze to death'],
     ],
     figure: {
-      src: '/now/succession.webp',
+      src: '/now/succession-gray.webp',
       alt: 'Kendall Roy and his dad in Succession',
       caption: 'Kendall Roy and his dad in Succession',
       width: 1920,
@@ -343,7 +351,8 @@ export const ENTRIES: NowEntry[] = [
       ['Hung out with new people'],
     ],
     figure: {
-      src: '/now/conjuring.webp',
+      src: '/now/conjuring-cut.webp',
+      cut: true,
       alt: 'Mia Tomlinson in The Conjuring: Last Rites (2025)',
       caption: 'Mia Tomlinson in The Conjuring: Last Rites (2025)',
       width: 1920,
@@ -376,7 +385,7 @@ export const ENTRIES: NowEntry[] = [
       ['Tracked my time'],
     ],
     figure: {
-      src: '/now/lost_in_translation.webp',
+      src: '/now/lost_in_translation-gray.webp',
       alt: 'Sofia Coppola and Bill Murray shooting Lost in Translation (2003)',
       caption: 'Sofia Coppola and Bill Murray, Lost in Translation (2003)',
       width: 1920,
@@ -408,7 +417,8 @@ export const ENTRIES: NowEntry[] = [
       ['Deleted Instagram again'],
     ],
     figure: {
-      src: '/now/detachment.webp',
+      src: '/now/detachment-cut.webp',
+      cut: true,
       alt: 'Adrien Brody in Detachment (2011)',
       caption: 'Adrien Brody, Detachment (2011)',
       width: 1920,
@@ -451,7 +461,8 @@ export const ENTRIES: NowEntry[] = [
       ],
     ],
     figure: {
-      src: '/now/possession.webp',
+      src: '/now/possession-cut.webp',
+      cut: true,
       alt: 'Isabelle Adjani in Possession (1981)',
       caption: 'Isabelle Adjani, Possession (1981)',
       width: 1200,

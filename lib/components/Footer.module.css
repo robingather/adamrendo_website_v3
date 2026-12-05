@@ -1,70 +1,128 @@
 .footer {
   position: relative;
   margin-top: var(--section-gap);
-  padding: 44px var(--gutter);
-  background: var(--footer-glow);
+  padding-bottom: 48px;
 }
 
-.inner {
-  max-width: var(--page-max);
+/* the title block: an ink-framed grid of ruled cells, every track a whole
+   number of cells.
+   desktop: identity | index | sheet / rev
+                            | drawn / date        (two 72px rows) */
+.block {
+  width: var(--col-wide);
   margin: 0 auto;
+  display: grid;
+  /* fallback for browsers without CSS round() */
+  grid-template-columns: 2.4fr 1fr 1.2fr 0.8fr;
+  grid-template-columns:
+    round(down, 44%, 24px)
+    round(down, 19%, 24px)
+    round(down, 23%, 24px)
+    1fr;
+  grid-template-rows: 72px 72px;
+  box-shadow: var(--edge-ink);
+  background: var(--panel);
+}
+
+/* each cell rules its own top and left from inside, so shared edges are drawn
+   once and sit on the grid line between cells */
+.cell {
   display: flex;
-  justify-content: flex-end;
-  justify-content: space-between;
-  gap: 40px;
+  flex-direction: column;
+  padding: 0 24px;
+  box-shadow: inset 1px 1px 0 var(--line);
+  min-width: 0;
 }
 
 .identity {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  max-width: 560px;
+  grid-row: 1 / span 2;
+  box-shadow: none;
 }
 
-.avatar {
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 12px 28px -14px rgba(var(--shadow-ink-rgb), 0.8);
-  flex: none;
+.index {
+  grid-row: 1 / span 2;
+  box-shadow: inset 1px 0 0 var(--line);
+}
+
+/* first row of the right-hand pair: left rule only, the frame is its top */
+.sheetCell,
+.sheetCell + .cell {
+  box-shadow: inset 1px 0 0 var(--line);
+}
+
+.label,
+.value,
+.index a,
+.studio {
+  position: relative;
+  top: var(--nudge);
+  line-height: 24px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.value strong {
+  font-weight: 500;
+  color: var(--accent);
 }
 
 .studio {
-  display: inline-block;
+  --k: 0.335;
   font-family: var(--font-display);
+  font-weight: 600;
   font-size: 20px;
-  margin: 0;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   color: var(--ink);
+}
+
+.studio:hover {
+  text-decoration: none;
+}
+
+/* the AR monogram before the name, one cell square, its box centred on the
+   capitals */
+.studioMark {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 12px;
+  vertical-align: -5px;
 }
 
 .blurb {
-  margin: 0;
+  max-width: 52ch;
   font-size: 14px;
-  line-height: 1.4;
   color: var(--muted-3);
 }
 
-.links {
-  display: flex;
-  justify-content: flex-end;
-  flex-direction: column;
-  gap: 3px;
-  text-align: right;
+.index a {
   font-size: 14px;
-}
-
-.links a {
   color: var(--muted);
 }
 
-.links a:first-child {
+.index a:hover {
   color: var(--ink);
 }
 
+/* one line, one cell below the block */
 .baseline {
-  max-width: var(--page-max);
-  margin: 34px auto 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--hairline);
+  width: var(--col-wide);
+  margin: 24px auto 0;
   display: flex;
   align-items: baseline;
   gap: 16px;
@@ -75,15 +133,21 @@
   color: var(--muted-2);
 }
 
+.baseline > span {
+  position: relative;
+  top: var(--nudge);
+  line-height: 24px;
+}
+
 /* the two side items get equal width, so the middle flourish lands on the
    exact centre of the footer regardless of what either side contains */
-.baseline>span:first-child,
-.baseline>span:last-child {
+.baseline > span:first-child,
+.baseline > span:last-child {
   flex: 1 1 0;
   min-width: 0;
 }
 
-.baseline>span:last-child {
+.baseline > span:last-child {
   text-align: right;
 }
 
@@ -96,57 +160,81 @@
   text-decoration: none;
 }
 
-.flourish {
+.baseline > .flourish {
+  --k: 0.335;
   flex: 0 0 auto;
   text-align: center;
   white-space: nowrap;
   font-family: var(--font-display);
   font-style: italic;
   font-size: 14px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: none;
   color: var(--muted-2);
 }
 
-@media (max-width: 720px) {
-  .inner {
-    flex-direction: column;
-    gap: 26px;
+@media (max-width: 860px) {
+  /* identity across the top, then index, then two rows of two */
+  .block {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
   }
 
-  .links {
+  .identity {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding-bottom: 24px;
+  }
+
+  .index {
+    grid-row: auto;
+    grid-column: 1 / -1;
     flex-direction: row;
-    justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 10px;
-    text-align: left;
+    column-gap: 24px;
+    padding-bottom: 24px;
+    box-shadow: inset 0 1px 0 var(--line);
   }
 
-  .links a:not(:first-child)::before {
-    content: "·";
-    margin-right: 10px;
-    color: var(--muted-2);
+  .index .label {
+    flex-basis: 100%;
   }
 
+  .cell:not(.identity):not(.index) {
+    min-height: 72px;
+  }
+
+  .sheetCell,
+  .sheetCell + .cell {
+    box-shadow: inset 1px 1px 0 var(--line);
+  }
+
+  .block > .cell:nth-child(3),
+  .block > .cell:nth-child(5) {
+    box-shadow: inset 0 1px 0 var(--line);
+  }
+}
+
+@media (max-width: 720px) {
   /* row 1: copyright left, "a joy forever" right; row 2: legal links centred */
   .baseline {
     flex-wrap: wrap;
-    gap: 6px 12px;
+    gap: 0 12px;
   }
 
-  .baseline>span:first-child {
+  .baseline > span:first-child {
     flex: 1 1 auto;
     text-align: left;
   }
 
-  .baseline>.flourish {
+  .baseline > .flourish {
     flex: 1 1 auto;
     text-align: right;
   }
 
-  .baseline>span:last-child {
+  .baseline > span:last-child {
     flex: 0 0 100%;
-    margin-top: 6px;
     text-align: center;
   }
 }

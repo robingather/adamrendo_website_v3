@@ -1,129 +1,217 @@
 /* ============================================================
-   Adam Rendo — golden-hour redesign
-   Tokens lifted from artboard 1a of "Adam Rendo brand redesign"
+   Adam Rendo, v3: the drawing set
+   Light = drafting vellum (graphite + blue pencil on off-white).
+   Dark  = blueprint (white line on Prussian blue).
+   Every colour routes through a token in the two :root blocks.
    ============================================================ */
 
 :root {
   color-scheme: light;
 
-  /* palette */
-  --paper: #f8f0e3;
-  --ink: #2b231c;
-  --ink-soft: #4a3c30;
-  --ink-deep: #3a2f26;
-  --muted: #5c4c3e;
-  --muted-2: #6b5a45;
-  --muted-3: #6b5a49;
-  --accent: #ce7959;
-  --accent-soft: #e1a689;
-  --cream: #fdf6ea;
-  --eyebrow: #5a421f;
+  /* palette: vellum */
+  --paper: #f3f2ec;
+  /* the blue sheet tag (hero WIP portal): blue in both themes */
+  --tag-bg: #2b5797;
+  --tag-ink: #ffffff;
+  /* ink-link hover swipe: on the page, and on the project sheets */
+  --link-marker: #2b5797;
+  --link-marker-ink: #ffffff;
+  --sheet-link-marker: #4f86d4;
+  --sheet-link-marker-ink: #ffffff;
+  --ink: #1f242c;
+  --ink-soft: #3a414c;
+  --ink-deep: #15191f;
+  --muted: #4f5763;
+  --muted-2: #5c6470;
+  --muted-3: #616975;
+  /* blue pencil */
+  --accent: #2b5797;
+  --accent-soft: #7f9fcf;
+  /* text colour that sits on an --ink fill */
+  --cream: #f7f6f1;
+  --eyebrow: #355f9a;
   --frame-gold-hi: #f1d27a;
   --frame-gold-lo: #a67413;
-  --brand-sub: #8a7360;
+  --brand-sub: #6a7280;
 
-  /* opaque surfaces that sit over the backdrop */
+  /* surfaces. --panel is a touch translucent on purpose: vellum lets the grid
+     below show through faintly */
+  --panel: rgba(250, 250, 246, 0.5);
   --card-face: #ffffff;
-  --card-band: #f3e7d6;
-  /* warm paper chip behind a contain-fit project logo (Authorlytica mark) */
-  --logo-mat: #f3ede9;
+  --card-band: #e9e8e1;
+  --logo-mat: #ecebe5;
+  /* plate mat behind a drawing */
+  --mat: #fbfaf6;
 
-  /* white "lift" fills for pill buttons layered on glass */
-  --veil-weak: rgba(255, 255, 255, 0.5);
-  --veil-mid: rgba(255, 255, 255, 0.55);
-  --veil-strong: rgba(255, 255, 255, 0.8);
+  /* faint fills for buttons and hover states */
+  --veil-weak: rgba(31, 36, 44, 0.04);
+  --veil-mid: rgba(31, 36, 44, 0.06);
+  --veil-strong: rgba(31, 36, 44, 0.1);
 
-  /* shadow colours as bare rgb triplets so each rule keeps its own alpha:
-     rgba(var(--shadow-warm-rgb), 0.5) */
-  --shadow-warm-rgb: 122, 74, 28;
-  --shadow-ink-rgb: 43, 35, 28;
-  /* deep-pink glow under a lifted drawing (DrawingWaft) */
-  --waft-lift-rgb: 207, 177, 172;
+  /* shadow colours as bare rgb triplets so each rule keeps its own alpha */
+  --shadow-warm-rgb: 31, 36, 44;
+  --shadow-ink-rgb: 31, 36, 44;
+  --waft-lift-rgb: 31, 36, 44;
+  /* folded-out project sheets (ProjectCard): blueprint paper on the vellum */
+  --sheet-bg: #1d4b80;
+  --sheet-back: #183f6c;
+  --sheet-ink: #eef3fa;
+  --sheet-ink-soft: rgba(244, 248, 253, 0.94);
+  --sheet-accent: #ffd27a;
+  --sheet-grid: rgba(255, 255, 255, 0.09);
+  --sheet-facet-lit: rgba(255, 255, 255, 0.05);
+  --sheet-facet-shade: rgba(0, 0, 0, 0.07);
+  --sheet-crease-hi: rgba(255, 255, 255, 0.16);
+  --sheet-crease-lo: rgba(0, 0, 0, 0.24);
+  --sheet-shadow: rgba(31, 36, 44, 0.28);
+  /* text selection: a highlighter, the same in both themes */
+  --marker: rgba(255, 214, 92, 0.85);
+  --marker-ink: #1b2431;
+  --sheet-art-filter: grayscale(1) contrast(1.4) invert(1);
+  --sheet-art-blend: screen;
 
-  /* warm hairline dividers (footer baseline, Now/Then entry nav) */
-  --hairline: rgba(122, 74, 28, 0.18);
-  /* heavier hairline — ghost-button hover borders */
-  --hairline-strong: rgba(43, 35, 28, 0.4);
-  /* warm ember gradient pooled at the bottom of the page (Footer) */
-  --footer-glow: linear-gradient(180deg, rgba(255, 238, 214, 0), rgba(255, 225, 186, 0.7));
-  /* wash laid over the sepia drawings */
-  --art-tint: linear-gradient(180deg, rgba(255, 196, 120, 0.08), rgba(120, 60, 20, 0.16));
+  /* linework: --line is a drawn edge, --hairline a construction line */
+  --line: rgba(31, 36, 44, 0.62);
+  --hairline: rgba(31, 36, 44, 0.16);
+  --hairline-strong: rgba(31, 36, 44, 0.45);
 
-  /* glass — thin translucent tint so the blurred sky reads through; the
-     backdrop scrolls with the page so each panel frosts a different slice */
-  --glass-bg: linear-gradient(150deg, rgba(255, 252, 246, 0.4), rgba(255, 235, 220, 0.24));
-  --glass-bg-solid: rgba(255, 250, 242, 0.88);
-  /* subtle warm hairline, not a shiny glass edge */
-  --glass-border: 1px solid rgba(255, 249, 238, 0.4);
-  --glass-brightness: 1.03;
-  --glass-shadow: 0 34px 70px -40px rgba(122, 74, 28, 0.55),
-    0 2px 12px -4px rgba(122, 74, 28, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  /* the sheet: blue-pencil grid, 24px minor, 120px major */
+  --grid-minor: rgba(43, 87, 151, 0.065);
+  --grid-major: rgba(43, 87, 151, 0.13);
+  --sheet-wash: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  /* paper tooth: blend of the noise layer on <body> */
+  --tooth-blend: soft-light;
 
-  /* radii */
-  --r-pill: 999px;
-  --r-panel: 26px;
-  --r-hero: 18px;
-  --r-thumb: 16px;
+  /* drawings on vellum read as they are */
+  --art-filter: grayscale(0.15) contrast(1.04);
+  --art-tint: transparent;
+  --art-blend: normal;
+  --portrait-filter: grayscale(1) contrast(1.06);
 
-  /* rhythm */
-  --page-max: 1180px;
-  --gutter: clamp(1.25rem, 4vw, 2.75rem);
-  --section-gap: clamp(4.5rem, 10vw, 7.5rem);
+  /* radii: a drawing set has square corners */
+  --r-pill: 2px;
+  --r-panel: 0;
+  --r-hero: 0;
+  --r-thumb: 0;
 
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  /* ---- the grid ----
+     One cell (--u) is 24px. Every box edge, gap and line of text sits on a
+     multiple of it. The grid is centred on <body>, and every column width is
+     an even number of cells, so a centred column's edges land on grid lines.
+     Box edges are drawn with box-shadow (--edge), never border, so a rule
+     adds no height and sits exactly on the grid line under it. */
+  --u: 24px;
+  --gutter: clamp(20px, 6vw, 72px);
+  --section-gap: 120px;
+  /* column widths: whole even cells, capped. Fallback without round(): the
+     cap or the viewport less gutters (centred, edges may miss the lines) */
+  --col-wide: min(1200px, calc(100% - 2 * var(--gutter)));
+  --col-journey: min(1056px, calc(100% - 2 * var(--gutter)));
+  --col-mid: min(864px, calc(100% - 2 * var(--gutter)));
+  --col-text: min(768px, calc(100% - 2 * var(--gutter)));
+  --col-narrow: min(624px, calc(100% - 2 * var(--gutter)));
+
+  /* drawn edges. A 1px rule covers top+left from inside and right+bottom from
+     outside, so all four lie on the grid lines the box spans. */
+  --edge: inset 1px 1px 0 var(--line), 1px 1px 0 var(--line);
+  --edge-ink: inset 2px 2px 0 var(--ink), 2px 2px 0 var(--ink);
+  /* table rules: cells that share edges each draw all four sides, so the
+     colour must be opaque or a shared rule would print twice as dark */
+  --line-solid: color-mix(in srgb, var(--ink) 55%, var(--paper));
+  --edge-cell: inset 1px 1px 0 var(--line-solid), 1px 1px 0 var(--line-solid);
+
+  /* text on the lines: a line box is --lh tall; --nudge drops the text so its
+     baseline rests just above the grid line at the bottom of the box.
+     --k = (ascent - descent) / 2 per font, measured: Plex 0.375, Archivo 0.335 */
+  --k: 0.375;
+  --nudge: calc(var(--lh, 24px) / 2 - 2px - var(--k) * 1em);
+
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-body: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
 }
 
+@supports (width: round(down, 100px, 48px)) {
+  :root {
+    --col-wide: min(1200px, round(down, 100% - 2 * var(--gutter), 48px));
+    --col-journey: min(1056px, round(down, 100% - 2 * var(--gutter), 48px));
+    --col-mid: min(864px, round(down, 100% - 2 * var(--gutter), 48px));
+    --col-text: min(768px, round(down, 100% - 2 * var(--gutter), 48px));
+    --col-narrow: min(624px, round(down, 100% - 2 * var(--gutter), 48px));
+  }
+}
+
 /* ============================================================
-   Dusk / dark theme — set by the inline <head> script and the
+   Blueprint / dark theme: set by the inline <head> script and the
    header toggle via <html data-theme="dark">. Light is the
    default for every first visit; this block only ever overrides.
    ============================================================ */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* cool indigo dusk — tuned to the night.webp backdrop
-     (03122c / 262038 / 8c9ec1 / 60577b / 051838) */
-  --paper: #121826;
-  --ink: #eceef5;
-  --ink-soft: #c4cadd;
-  --ink-deep: #f4f6fc;
-  --muted: #9aa4c0;
-  --muted-2: #828ca9;
-  --muted-3: #8b95b0;
-  /* lavender — picks up the backdrop's violet (60577b) and lifts it bright
-     enough to read as an accent against the indigo, no warm clash */
-  --accent: #c6acf7;
-  --accent-soft: #ddd0fb;
-  --cream: #121826;
-  --eyebrow: #a6b0cd;
-  --brand-sub: #8b95b0;
+  --paper: #15406f;
+  --tag-bg: #4f86d4;
+  --tag-ink: #ffffff;
+  --link-marker: #4f86d4;
+  --link-marker-ink: #ffffff;
+  --sheet-link-marker: #2b5797;
+  --sheet-link-marker-ink: #ffffff;
+  --ink: #f2f6fc;
+  --ink-soft: #d3e0f2;
+  --ink-deep: #ffffff;
+  --muted: #b4c8e3;
+  --muted-2: #a5bcdb;
+  --muted-3: #a7bcd9;
+  /* yellow pencil: the one warm mark on the print */
+  --accent: #ffd27a;
+  --accent-soft: #ffe3a6;
+  --cream: #15406f;
+  --eyebrow: #bfd4ef;
+  --brand-sub: #9fb6d6;
 
-  --card-face: #1b2233;
-  --card-band: #222a3d;
+  --panel: rgba(19, 58, 102, 0.45);
+  --card-face: #1b4a80;
+  --card-band: #1d4d84;
+  --logo-mat: #e9eef6;
+  --mat: #123a66;
 
-  --veil-weak: rgba(226, 232, 250, 0.07);
-  --veil-mid: rgba(226, 232, 250, 0.1);
-  --veil-strong: rgba(226, 232, 250, 0.16);
+  --veil-weak: rgba(255, 255, 255, 0.05);
+  --veil-mid: rgba(255, 255, 255, 0.08);
+  --veil-strong: rgba(255, 255, 255, 0.14);
 
-  --shadow-warm-rgb: 6, 8, 18;
-  --shadow-ink-rgb: 0, 0, 0;
-  --waft-lift-rgb: 150, 166, 200;
+  --shadow-warm-rgb: 3, 14, 30;
+  --shadow-ink-rgb: 0, 8, 20;
+  --waft-lift-rgb: 2, 12, 28;
+  /* on the blueprint page the folded sheets are vellum, inked dark */
+  --sheet-bg: #ecebe3;
+  --sheet-back: #dddbd0;
+  --sheet-ink: #1c2633;
+  --sheet-ink-soft: rgba(20, 28, 40, 0.92);
+  --sheet-accent: #2b5797;
+  --sheet-grid: rgba(43, 87, 151, 0.12);
+  --sheet-facet-lit: rgba(255, 255, 255, 0.35);
+  --sheet-facet-shade: rgba(0, 0, 0, 0.05);
+  --sheet-crease-hi: rgba(255, 255, 255, 0.7);
+  --sheet-crease-lo: rgba(0, 0, 0, 0.14);
+  --sheet-shadow: rgba(0, 6, 18, 0.5);
+  --sheet-art-filter: grayscale(1) contrast(1.3);
+  --sheet-art-blend: multiply;
 
-  --hairline: rgba(200, 212, 245, 0.12);
-  --hairline-strong: rgba(200, 212, 245, 0.3);
-  --footer-glow: linear-gradient(180deg, rgba(38, 32, 56, 0), rgba(38, 32, 56, 0.42));
-  --art-tint: linear-gradient(180deg, rgba(40, 44, 68, 0.1), rgba(8, 10, 22, 0.38));
+  --line: rgba(242, 246, 252, 0.66);
+  --hairline: rgba(242, 246, 252, 0.2);
+  --hairline-strong: rgba(242, 246, 252, 0.5);
 
-  --glass-bg: linear-gradient(150deg, rgba(42, 52, 82, 0.44), rgba(20, 26, 44, 0.3));
-  --glass-bg-solid: rgba(20, 26, 42, 0.9);
-  --glass-border: 1px solid rgba(210, 222, 255, 0.14);
-  --glass-brightness: 0.9;
-  --glass-shadow: 0 34px 70px -40px rgba(0, 0, 0, 0.7),
-    0 2px 12px -4px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --grid-minor: rgba(255, 255, 255, 0.055);
+  --grid-major: rgba(255, 255, 255, 0.11);
+  --sheet-wash: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(120, 170, 230, 0.22), rgba(120, 170, 230, 0));
+  --tooth-blend: soft-light;
+
+  /* a charcoal drawing, printed as a blueprint: invert to white line on
+     black, then a screen-blended blue lifts the black to the print colour */
+  --art-filter: grayscale(1) contrast(1.35) brightness(1.08) invert(1);
+  --art-tint: #15406f;
+  --art-blend: screen;
+  --portrait-filter: grayscale(1) contrast(1.1) brightness(1.05);
 }
 
 *,
@@ -137,47 +225,94 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* The sheet lives on <body>, whose width is rounded to whole pixels pairs so
+   its centre (the grid origin) is never on a half pixel. Grid lines run
+   through the centre: the 24px tile is offset half a tile so its line, drawn
+   at the tile's left edge, lands on 50%. Vertically the lines start at the
+   top of the page. GridSnap rounds the body height to whole cells. */
 body {
   margin: 0;
   padding: 0;
   position: relative;
-  /* transparent so the <Atmosphere/> layer (z-index:-1) shows through */
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.6;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  /* keep the footer pinned to the bottom on short pages so the backdrop
-     never runs out below it */
+  width: 100%;
+  width: round(down, 100%, 2px);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E"),
+    var(--sheet-wash),
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 140px 140px, 100% 900px, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-repeat: repeat, no-repeat, repeat, repeat, repeat, repeat;
+  background-position:
+    0 0,
+    0 0,
+    calc(50% + 60px) 0,
+    calc(50% + 60px) 0,
+    calc(50% + 12px) 0,
+    calc(50% + 12px) 0;
+  background-blend-mode: var(--tooth-blend), normal, normal, normal, normal, normal;
 }
 
 main {
   flex: 1 0 auto;
 }
 
-/* landing on /#work (from another page) leaves the section heading a little
-   below the top of the viewport rather than flush against it */
+/* landing on /#work leaves the section heading two cells below the top */
 #work {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 48px;
+}
+
+/* text on the lines. Block text sets --lh (a multiple of 24px) instead of
+   line-height and is dropped by --nudge so each baseline sits on a line.
+   Relative offset: it moves the ink, not the layout. Do not nest these
+   (an li holding a p would drop twice). */
+p,
+li,
+h1,
+h2,
+h3,
+h4,
+figcaption,
+.eyebrow {
+  position: relative;
+  top: var(--nudge);
+  line-height: var(--lh, 24px);
+}
+
+/* On phones a display title shrinks below 48px, where three cells of line
+   height reads as a gap; drop every h1 with a 72px line to two cells. */
+@media (max-width: 720px) {
+  h1 {
+    --lh: 48px !important;
+  }
 }
 
 h1,
 h2,
 h3,
 h4 {
+  --k: 0.335;
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.025em;
   margin: 0;
   text-wrap: balance;
 }
 
 p {
+  margin: 0;
   text-wrap: pretty;
 }
 
@@ -188,6 +323,7 @@ a {
 
 a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 img {
@@ -207,9 +343,8 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 1.5px dashed var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 /* shared eyebrow / metadata label */
@@ -221,117 +356,90 @@ img {
   color: var(--eyebrow);
 }
 
-/* ---------- glass surface ---------- */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(1.7) brightness(var(--glass-brightness));
-  -webkit-backdrop-filter: blur(16px) saturate(1.7) brightness(var(--glass-brightness));
-  border: var(--glass-border);
-  box-shadow: var(--glass-shadow);
+/* ---------- panel: a ruled sheet of vellum ----------
+   GridSnap rounds every .panel's height up to whole cells */
+.panel {
+  background: var(--panel);
+  box-shadow: var(--edge);
   border-radius: var(--r-panel);
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass {
-    background: var(--glass-bg-solid);
-  }
+/* ---------- dimension line ----------
+   <div class="dim"><span>label</span></div>: a thin line with end ticks and
+   the label centred on a paper chip */
+.dim {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 24px;
+  color: var(--muted-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-/* ---------- edge vignette (drawing cards) ----------
-   radial alpha mask: fully opaque centre, ~95% by half the radius, ~70% at
-   the rim. Hovering the card ramps every stop to fully opaque. */
-@property --vig-mid {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0.95;
+.dim::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px solid var(--hairline-strong);
 }
 
-@property --vig-edge {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0.7;
+.dim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--hairline-strong), var(--hairline-strong)) left center / 1px 13px no-repeat,
+    linear-gradient(var(--hairline-strong), var(--hairline-strong)) right center / 1px 13px no-repeat;
 }
 
+.dim > span {
+  position: relative;
+  z-index: 1;
+  padding: 0 10px;
+  background: var(--paper);
+}
+
+/* v2 drew an edge mask here. A plate in the drawing set has a crisp edge, so
+   the class now only isolates the screen-blended blueprint tint (--art-blend)
+   to the drawing it sits on. Dropping the mask also takes a per-frame repaint
+   off the WIP flip. */
 .vignette {
-  --vig-mid: 0.95;
-  --vig-edge: 0.7;
-  transition: --vig-mid 0.4s ease, --vig-edge 0.4s ease;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%,
-      #000 0%,
-      rgba(0, 0, 0, var(--vig-mid)) 50%,
-      rgba(0, 0, 0, var(--vig-edge)) 100%);
-  mask-image: radial-gradient(circle at 50% 50%,
-      #000 0%,
-      rgba(0, 0, 0, var(--vig-mid)) 50%,
-      rgba(0, 0, 0, var(--vig-edge)) 100%);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+  isolation: isolate;
 }
 
-.vignette:hover {
-  --vig-mid: 1;
-  --vig-edge: 1;
+/* ---------- selection: a highlighter pen over the drawing ----------
+   One marker yellow on every surface (vellum, blueprint and both sheets),
+   with dark ink on it so the selected text stays legible. */
+::selection {
+  background: var(--marker);
+  color: var(--marker-ink);
 }
 
-/* ---------- atmosphere keyframes ---------- */
-@keyframes drift {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(-3%, 2%, 0) scale(1.08);
-  }
-}
-
-@keyframes drift2 {
-
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1.05);
-  }
-
-  50% {
-    transform: translate3d(4%, -3%, 0) scale(1);
-  }
-}
-
-@keyframes breathe {
-
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-
-  50% {
-    opacity: 0.9;
-  }
-}
-
-@keyframes rise {
+/* ---------- motion ---------- */
+@keyframes ink-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-/* reveal-on-scroll (driven by lib/hooks/useReveal) */
+/* reveal-on-scroll (driven by lib/hooks/useReveal): the content inks in
+   where it stands. Nothing floats. */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
 }
 
 [data-reveal].is-revealed {
-  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ink-in 0.32s ease-out var(--ink-delay, 0ms) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -352,9 +460,8 @@ img {
   }
 }
 
-/* inline arrows (lib/components/icons.tsx) — size with the text, inherit its
-   colour, sit on the baseline. `display` is set here because a bare <svg> is
-   `inline`; FontAwesome's own stylesheet used to supply this. */
+/* inline arrows (lib/components/icons.tsx): size with the text, inherit its
+   colour, sit on the baseline */
 .fa-inline {
   display: inline-block;
   width: 0.82em;
@@ -371,4 +478,78 @@ img {
 .fa-inline.fa-external {
   width: 0.76em;
   height: 0.76em;
+}
+
+/* ---------- ink links ----------
+   A mono text link with a hand-drawn underline (an SVG mask, so it takes
+   currentColor). On hover a highlighter swipes in behind the words, left to
+   right, and the text takes the marker's ink; the underline stays put.
+   Tunables per context: --link-marker / --link-marker-ink (the swipe and
+   the text on it; blue, tokens in :root), --link-ul (the underline's colour, kept on hover;
+   defaults to the text colour), --ul-bottom (underline offset), --mk-y
+   (how far the swipe reaches above and below the box; --mk-top for the
+   top alone, for a link with padding above its words). */
+.ink-link {
+  position: relative;
+  isolation: isolate;
+  text-decoration: none;
+}
+
+.ink-link:hover {
+  text-decoration: none;
+}
+
+.ink-link::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -4px;
+  bottom: var(--ul-bottom, -6px);
+  height: 8px;
+  background: var(--link-ul, currentColor);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.2 C 30 3.4, 62 6.1, 98 4.3 S 162 3, 198 4.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.2 C 30 3.4, 62 6.1, 98 4.3 S 162 3, 198 4.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
+  pointer-events: none;
+}
+
+.ink-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--mk-top, var(--mk-y, -1px)) -5px var(--mk-y, -1px);
+  background: var(--link-marker);
+  /* a marker's ragged ends */
+  clip-path: polygon(0 12%, 100% 0, 99% 88%, 1% 100%);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .ink-link {
+    transition: color 0.2s ease;
+  }
+
+  .ink-link::before {
+    transition: transform 0.28s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  .ink-link:hover {
+    color: var(--link-marker-ink);
+  }
+
+  .ink-link:hover::before {
+    transform: none;
+  }
+}
+
+.ink-link:focus-visible::before {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-link,
+  .ink-link::before {
+    transition: none;
+  }
 }

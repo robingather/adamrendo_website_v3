@@ -29,7 +29,7 @@ export default function ThenIndexPage() {
       <ul className={styles.list}>
         {ARCHIVE.map((entry) => (
           <li key={entry.period} data-reveal>
-            <Link href={`/then/${entry.period}`} className={`${styles.row} glass`}>
+            <Link href={`/then/${entry.period}`} className={`${styles.row} panel`}>
               <span className={styles.rowLabel}>{entry.label}</span>
               <span className={styles.rowFirst}>
                 {entry.items[0]

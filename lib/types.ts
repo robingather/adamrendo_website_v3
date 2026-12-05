@@ -6,6 +6,8 @@ export type NowItem = NowSegment[];
 
 export interface NowFigure {
   src: string;
+  /** a cut-out (transparent around the figure): drawn on ruled lines */
+  cut?: boolean;
   alt: string;
   caption: string;
   width: number;
@@ -41,6 +43,9 @@ export interface Drawing {
   height: number;
   /** present only when a work-in-progress shot exists: adds the flip button */
   wip?: DrawingWip;
+  /** the paper is cut away (transparent .webp): drawn straight on the grid
+   *  sheet, with no plate frame, mat or blueprint tint */
+  bare?: boolean;
 }
 
 /** One image in a project card's media composition. */
@@ -66,6 +71,9 @@ export interface ProjectComposition {
   layers: CompositionLayer[];
 }
 
+/** the pen sketches ProjectSketch can draw */
+export type SketchKind = 'nib' | 'candelabra' | 'orbits';
+
 export interface Project {
   slug: string;
   name: string;
@@ -79,6 +87,9 @@ export interface Project {
   image: { src: string; alt: string };
   /** overlapping-image media block; falls back to `image` when absent */
   composition?: ProjectComposition;
+  /** the pen sketch drawn on the project's blueprint sheet (ProjectSketch);
+      takes the place of `composition` */
+  sketch?: SketchKind;
   links: { label: string; href: string }[];
 }
 

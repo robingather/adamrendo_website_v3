@@ -1,0 +1,102 @@
+/* The sheet border. Absolute on <body>, so it scrolls with the grid and its
+   lines can sit on grid lines: top one cell down, sides an exact number of
+   cells from the centre (at least 30px in from the page edge, so the zone
+   labels fit), bottom one cell up from the page end (GridSnap rounds the page
+   height). Hidden below 1000px, where it would run into the content. */
+.frame {
+  --side: calc(50% - round(down, 50% - 30px, 24px));
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: var(--side);
+  right: var(--side);
+  z-index: 0;
+  pointer-events: none;
+  box-shadow: inset 1px 1px 0 var(--hairline-strong), 1px 1px 0 var(--hairline-strong);
+}
+
+/* zone letters, in the cell above the frame */
+.top,
+.side {
+  position: absolute;
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--muted-2);
+}
+
+.top {
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 24px;
+}
+
+.side {
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 24px;
+  flex-direction: column;
+}
+
+.top > span,
+.side > span {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* zone dividers: short ticks running out from the frame */
+.top > span + span {
+  background: linear-gradient(var(--hairline-strong), var(--hairline-strong)) left bottom / 1px 7px no-repeat;
+}
+
+.side > span + span {
+  background: linear-gradient(var(--hairline-strong), var(--hairline-strong)) right top / 7px 1px no-repeat;
+}
+
+/* registration crosses at the four corners, centred on the corner pixel */
+.corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background:
+    linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+
+.tl {
+  left: -7px;
+  top: -7px;
+}
+
+.tr {
+  right: -8px;
+  top: -7px;
+}
+
+.bl {
+  left: -7px;
+  bottom: -8px;
+}
+
+.br {
+  right: -8px;
+  bottom: -8px;
+}
+
+/* without CSS round() the sides cannot be placed on the grid */
+@media (max-width: 999px) {
+  .frame {
+    display: none;
+  }
+}
+
+@supports not (width: round(down, 100px, 24px)) {
+  .frame {
+    display: none;
+  }
+}

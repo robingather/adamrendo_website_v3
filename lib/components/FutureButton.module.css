@@ -1,20 +1,28 @@
-/* matches .prev / .navBtn — the month pills on the Now and Then pages. These
-   set no border of their own, so `glass` supplies it; do NOT set `border` here
-   or it overrides the glass hairline and the pill loses its edge. */
+/* matches .prev / .navBtn, the month buttons on the Now and Then pages.
+   These set no box-shadow of their own, so `.panel` supplies the rule; do
+   NOT set `box-shadow` here or the button loses its edge. */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
-  padding: 11px 20px;
-  border-radius: var(--r-pill);
+  height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 0;
   font: inherit;
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--ink);
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .btn:hover {
   text-decoration: none;
+  background: var(--card-face);
 }
 
 .btn:focus-visible {
@@ -22,56 +30,74 @@
   outline-offset: 3px;
 }
 
-/* the whole pill lifts, swells, blurs and fades — a puff of air. No glass here:
-   a backdrop-filter under animated transform/filter re-blurs every frame and
-   flashes the page on teardown, so a flat fill stands in for the frost */
-.poof {
-  background: var(--glass-bg-solid);
-  border: 0;
-  animation: poof 0.5s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+/* the button and the answer share one cell: the answer underneath, the
+   button on top, opaque, hiding it */
+.slot {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.slot > * {
+  grid-area: 1 / 1;
+}
+
+.btn:global(.panel) {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+}
+
+.btn:global(.panel):hover {
+  background: var(--card-face);
+}
+
+/* it hops up a little, hangs for a moment, then drops away under gravity,
+   tipping as it falls */
+.fall {
+  transform-origin: 50% 50%;
+  animation: fall 0.85s forwards;
   pointer-events: none;
 }
 
-@keyframes poof {
+@keyframes fall {
   0% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
   }
+
+  22% {
+    transform: translateY(-18px) rotate(-3deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+
+  80% {
+    opacity: 1;
+  }
+
   100% {
     opacity: 0;
-    transform: translateY(-16px) scale(1.18);
-    filter: blur(7px);
+    transform: translateY(300px) rotate(14deg);
   }
 }
 
-/* reserve the pill's height so the footer row and the page height do not jump
-   (a shrinking page can drop the scrollbar mid-animation) */
+.gone {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* the answer, the size of the pill, so the footer row never jumps */
 .reveal {
   display: inline-flex;
   align-items: center;
-  min-height: 42px;
+  min-height: 48px;
   font-family: var(--font-display);
   font-style: italic;
   font-size: 17px;
   color: var(--muted-3);
-  animation: futureFade 0.6s ease 0.05s both;
-}
-
-@keyframes futureFade {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .poof,
-  .reveal {
+  .fall {
     animation: none;
   }
 }

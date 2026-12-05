@@ -66,10 +66,11 @@ export default function JourneyPage() {
           target="_blank"
           rel="noopener noreferrer"
           className={styles.closePrimary}
+          data-snap-w
         >
           Go to Authorlytica <ExternalIcon />
         </a>
-        <Link href="/now" className={styles.closeSecondary}>
+        <Link href="/now" className={styles.closeSecondary} data-snap-w>
           What&apos;s happening now <ArrowRight />
         </Link>
       </div>

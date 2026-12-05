@@ -1,55 +1,71 @@
 .wrap {
-  max-width: var(--page-max);
+  width: var(--col-wide);
   margin: 0 auto;
-  padding: clamp(3rem, 8vw, 4.25rem) var(--gutter) 0;
+  padding-top: 72px;
 }
 
 .head {
-  max-width: 620px;
+  max-width: 624px;
 }
 
+/* eyebrow, then a three-cell title */
 .title {
-  font-weight: 300;
-  font-size: clamp(2.5rem, 7vw, 3.75rem);
-  letter-spacing: -0.02em;
+  --lh: 72px;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  letter-spacing: -0.03em;
 }
 
 .lede {
-  margin: 14px 0 0;
-  font-size: 16.5px;
-  line-height: 1.7;
+  font-size: 16px;
   color: var(--muted);
 }
 
+/* ---------- a ruled table of plates ----------
+   Three columns of whole cells, no gap: neighbours share their rules, drawn
+   opaque (--edge-cell) so a shared rule is no darker than an outer one.
+   A cell is: one cell of margin, the square plate, one cell, the caption
+   line, one cell.
+   The full column (1200px, edges on the heavy 120px lines) is 50 cells,
+   which no three equal whole-cell columns fill: the outer two are a rounded
+   third and the middle takes the rest (16 / 18 / 16 cells at full width). */
 .masonry {
-  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  --cols: 3;
+  margin-top: 48px;
   display: grid;
+  container-type: inline-size;
+  /* the 0.05px keeps an exact third from rounding down a cell */
   grid-template-columns: repeat(3, 1fr);
-  gap: 34px 22px;
+  grid-template-columns:
+    round(down, 100% / 3 + 0.05px, 24px)
+    1fr
+    round(down, 100% / 3 + 0.05px, 24px);
+}
+
+/* every plate is the size of an outer column's plate, centred in its cell,
+   so the wider middle column does not push its caption a row lower */
+@supports (width: round(down, 1cqw, 24px)) {
+  .frame,
+  .caption {
+    width: round(nearest, round(down, 100cqw / var(--cols) + 0.05px, 24px) - 48px, 24px);
+    margin-inline: auto;
+  }
 }
 
 .mat {
   margin: 0;
   position: relative;
+  padding: 24px;
+  box-shadow: var(--edge-cell);
 }
 
 .frame {
   position: relative;
-  border-radius: var(--r-thumb);
   overflow: hidden;
   will-change: transform;
-  /* glassy border — translucent, not a solid white line */
-  border: 2px solid rgba(255, 250, 242, 0.38);
-  box-shadow: 0 26px 54px -34px rgba(var(--shadow-warm-rgb), 0.75),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-
-/* keep the edge vignette fully open for any hover inside the frame — the flip
-   button sits over the .face, so hovering it would otherwise un-hover the face
-   and let the mask fade the drawing's edges back down */
-.frame:hover :global(.vignette) {
-  --vig-mid: 1;
-  --vig-edge: 1;
+  /* the plate: its own rule, on the grid lines it spans */
+  box-shadow: var(--edge);
+  background: var(--mat);
 }
 
 /*
@@ -68,6 +84,9 @@
      the frame stays square while the drawing turns behind it. Rim and drop
      shadow both move onto each face below. */
   border-width: 0;
+  /* same for the mat: a fill left here would show as a flat square behind the
+     drawing while it is edge-on */
+  background: transparent;
   /* no shadow on the frame: it does not turn, so a drop shadow left here hangs
      in place as a rectangular recess while the drawing is edge-on. The cast
      shadow moves onto each face, so it foreshortens away through the turn. */
@@ -89,12 +108,10 @@
   position: relative;
   border-radius: var(--r-thumb);
   overflow: hidden;
-  /* glassy rim as an inset (costs no layout), plus the drop shadow the frame
-     used to carry — on the face it turns with the card and foreshortens away
-     mid-flip instead of sitting behind it as a hole */
-  box-shadow: inset 0 0 0 2px rgba(255, 250, 242, 0.38),
-    inset 0 0 0 3px rgba(255, 255, 255, 0.12),
-    0 26px 54px -34px rgba(var(--shadow-warm-rgb), 0.75);
+  /* the plate rule moves onto the face so it turns with the card instead of
+     staying square behind it */
+  box-shadow: var(--edge);
+  background: var(--mat);
   backface-visibility: hidden;
   /* Safari still wants the prefix to hide a turned-away face */
   -webkit-backface-visibility: hidden;
@@ -145,24 +162,26 @@
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  filter: sepia(0.22) contrast(1.03);
+  filter: var(--art-filter);
 }
 
+/* one cell, in the plate's bottom-right cell */
 .flipBtn {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  right: 0;
+  bottom: 0;
   z-index: 2;
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--glass-border);
-  border-radius: 50%;
-  /* deliberately not .glass: a backdrop-filter here sits inside the waft's
-     rAF-driven 3D transform and costs a re-blur every frame */
-  background: var(--veil-strong);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--line);
+  /* a flat paper fill: no backdrop-filter inside the waft's rAF-driven 3D
+     transform, which would re-blur every frame */
+  background: var(--paper);
   color: var(--ink-soft);
   cursor: pointer;
   opacity: 0;
@@ -184,8 +203,8 @@
 }
 
 .flipIcon {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -219,12 +238,14 @@
   }
 }
 
-/* warm wash, same as the home "latest drawing" tile */
+/* blueprint print layer: empty on vellum, a screen-blended blue on the
+   blueprint (see --art-blend in globals.css) */
 .tint {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: var(--art-tint);
+  mix-blend-mode: var(--art-blend);
 }
 
 .caption {
@@ -232,16 +253,22 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 11px;
+  margin-top: 24px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted-2);
+  /* the figcaption is on the global text-on-the-lines list */
 }
 
 .captionTitle {
   min-width: 0;
+}
+
+.plateNo {
+  margin-right: 10px;
+  color: var(--accent);
 }
 
 /* no opacity here: a value < 1 makes this a stacking context, which paints it
@@ -252,14 +279,50 @@
   color: var(--muted-3);
 }
 
+/* ---------- bare: paper cut away, drawn straight on the sheet ----------
+   No plate rule, no mat, no blueprint tint (on a transparent image the tint
+   would fill the whole square). The waft writes inline box-shadows for the
+   lift, which would draw a floating rectangle around nothing, so they are
+   overridden. While zoomed the piece gets a sheet behind it, so the page
+   does not show through the drawing. */
+.bare .frame,
+.bare .face {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none !important;
+  transition: background-color 0.55s ease;
+}
+
+.bare .tint {
+  display: none;
+}
+
+.bare .frame[data-zoomed] {
+  background: var(--paper);
+  outline: 1px solid var(--line);
+}
+
+/* a flip tile zooms the frame; its faces stay transparent over that paper */
+.bare .frameFlip[data-zoomed] {
+  background: var(--paper);
+}
+
 @media (max-width: 900px) {
   .masonry {
+    --cols: 2;
     grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, round(down, 50% + 0.05px, 24px));
   }
 }
 
 @media (max-width: 560px) {
   .masonry {
+    --cols: 1;
     grid-template-columns: 1fr;
+    grid-template-columns: round(down, 100% + 0.05px, 24px);
+  }
+
+  .wrap {
+    padding-top: 48px;
   }
 }

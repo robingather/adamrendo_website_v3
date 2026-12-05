@@ -5,36 +5,41 @@ import { ArrowRight } from './icons';
 import styles from './FutureButton.module.css';
 
 /**
- * Sits where "a joy forever" used to, in the Now page footer. Styled like the
- * month pills (.prev / .navBtn). Press it and the pill puffs into the air, then
- * the answer fades in: there is no future page to show.
+ * Sits in the Now page footer, styled like the month pills (.prev /
+ * .navBtn). The answer is already written on the page underneath it; press
+ * the button and it hops up, then drops away, showing what was behind it: there is no future page to show.
  */
 export default function FutureButton() {
-  const [phase, setPhase] = useState<'idle' | 'poofing' | 'gone'>('idle');
-
-  if (phase === 'gone') {
-    return <span className={styles.reveal}>I guess we can&rsquo;t</span>;
-  }
-
-  const poofing = phase === 'poofing';
+  const [phase, setPhase] = useState<'idle' | 'falling' | 'gone'>('idle');
+  const idle = phase === 'idle';
 
   return (
-    <button
-      type="button"
-      // drop `glass` while poofing: animating transform/filter on a
-      // backdrop-filter element re-blurs the atmosphere every frame and flashes
-      // the page when its layer is torn down
-      className={`${styles.btn} ${poofing ? styles.poof : 'glass'}`}
-      onClick={() => {
-        if (phase !== 'idle') return;
-        const reduce = window.matchMedia(
-          '(prefers-reduced-motion: reduce)'
-        ).matches;
-        setPhase(reduce ? 'gone' : 'poofing');
-      }}
-      onAnimationEnd={() => setPhase('gone')}
-    >
-      See the Future <ArrowRight />
-    </button>
+    <span className={styles.slot}>
+      {/* the answer, written on the page under the button all along */}
+      <span className={styles.reveal} aria-hidden={idle}>
+        I guess we can&rsquo;t
+      </span>
+      {/* once fallen it stays in the cell, invisible, so the cell keeps its
+          width and the answer does not shift */}
+      <button
+        type="button"
+        className={`${styles.btn} ${phase === 'falling' ? styles.fall : ''} ${
+          phase === 'gone' ? styles.gone : ''
+        } panel`}
+        tabIndex={idle ? undefined : -1}
+        aria-hidden={idle ? undefined : true}
+        data-snap-w
+        onClick={() => {
+          if (!idle) return;
+          const reduce = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
+          setPhase(reduce ? 'gone' : 'falling');
+        }}
+        onAnimationEnd={() => setPhase('gone')}
+      >
+        See the Future <ArrowRight />
+      </button>
+    </span>
   );
 }

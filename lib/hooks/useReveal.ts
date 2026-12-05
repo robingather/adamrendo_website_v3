@@ -3,9 +3,11 @@
 import { useEffect } from 'react';
 
 /**
- * Adds `.is-revealed` to every `[data-reveal]` element as it scrolls into view.
- * No-op when the user prefers reduced motion (globals.css already forces those
- * elements visible).
+ * Reveals every `[data-reveal]` element as it scrolls into view: the content
+ * inks in where it stands (globals.css `ink-in`). Nothing floats, slides or
+ * traces. `data-reveal-delay` (ms) staggers an element after its batch.
+ * Under reduced motion everything is shown at once (globals.css also forces
+ * those elements visible).
  */
 export function useReveal() {
   useEffect(() => {
@@ -24,15 +26,16 @@ export function useReveal() {
 
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const el = entry.target as HTMLElement;
-            const delay = el.dataset.revealDelay;
-            if (delay) el.style.animationDelay = `${delay}ms`;
-            el.classList.add('is-revealed');
-            io.unobserve(el);
-          }
-        });
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          io.unobserve(el);
+          const delay = Number(el.dataset.revealDelay ?? 0);
+          el.style.setProperty('--ink-delay', `${delay}ms`);
+          // lets a note inside measure how much of that wait is left
+          el.dataset.revealedAt = String(performance.now());
+          el.classList.add('is-revealed');
+        }
       },
       { rootMargin: '0px 0px -10% 0px', threshold: 0 }
     );

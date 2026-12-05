@@ -4,7 +4,7 @@ import RevealController from '@/lib/components/RevealController';
 import { ArrowLeft } from './icons';
 import styles from './LegalPage.module.css';
 
-/** Shared shell for /imprint, /privacy, /cookies — golden-hour glass panel. */
+/** Shared shell for /imprint, /privacy, /cookies: a ruled panel. */
 export default function LegalPage({
   kicker,
   title,
@@ -33,7 +33,7 @@ export default function LegalPage({
         {updated ? <p className={styles.updated}>Last updated: {updated}</p> : null}
       </header>
 
-      <div className={`${styles.body} glass`} data-reveal>
+      <div className={`${styles.body} panel`} data-reveal>
         {children}
       </div>
     </article>

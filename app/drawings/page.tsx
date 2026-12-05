@@ -3,7 +3,10 @@ import RevealController from '@/lib/components/RevealController';
 import DrawingWaft from '@/lib/components/DrawingWaft';
 import DrawingTile from './DrawingTile';
 import { DRAWINGS } from '@/content/drawings';
+import { sheetFor } from '@/lib/sheets';
 import styles from './Drawings.module.css';
+
+const SHEET = sheetFor('/drawings');
 
 export const dynamic = 'error';
 
@@ -21,6 +24,9 @@ export default function DrawingsPage() {
       <DrawingWaft />
 
       <header className={styles.head} data-reveal>
+        <div className="eyebrow">
+          Sheet {SHEET.no} / {DRAWINGS.length} plates
+        </div>
         <h1 className={styles.title}>Drawings</h1>
         <p className={styles.lede}>
           Sketches and portraits and other pieces of graphite or charcoal on paper.
@@ -31,7 +37,7 @@ export default function DrawingsPage() {
           out of next/image's default lazy loading */}
       <div className={styles.masonry}>
         {DRAWINGS.map((d, i) => (
-          <DrawingTile key={d.src} drawing={d} priority={i < 3} />
+          <DrawingTile key={d.src} drawing={d} number={i + 1} priority={i < 3} />
         ))}
       </div>
     </div>

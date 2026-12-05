@@ -10,7 +10,7 @@ import { useEffect } from 'react';
  *
  * Same intent as the click-to-zoom half of lib/components/DrawingWaft.tsx, but
  * it animates a `position: fixed` CLONE appended to <body>, not the image in
- * place. Journey images sit inside `.glass` cards (backdrop-filter); scaling one
+ * place. In v2 journey images sat inside frosted cards (backdrop-filter); scaling one
  * in place forces the browser to re-rasterise the frosted card every frame and
  * locks the renderer. The clone has no such ancestor.
  *

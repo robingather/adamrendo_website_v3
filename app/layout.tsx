@@ -1,21 +1,22 @@
 import './globals.css';
 import Script from 'next/script';
-import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Archivo, Caveat, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import type { Metadata, Viewport } from 'next';
-import Atmosphere from '@/lib/components/Atmosphere';
+import SheetFrame from '@/lib/components/SheetFrame';
+import GridSnap from '@/lib/components/GridSnap';
 import Nav from '@/lib/components/Nav';
 import Footer from '@/lib/components/Footer';
 
-const newsreader = Newsreader({
+/* Display face: a plain technical grotesk, the lettering of a drawing set.
+   Italic is kept for the one emphasised phrase in the hero. */
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['300', '400', '500'],
+  weight: ['400', '500', '600'],
   style: ['normal', 'italic'],
-  variable: '--font-newsreader',
+  variable: '--font-archivo',
   display: 'swap',
 });
 
-/* Weights here are the ones the CSS actually asks for. 300 was dropped: every
-   `font-weight: 300` in the repo is on an <h1> .title, which is Newsreader. */
 const plexSans = IBM_Plex_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
@@ -23,11 +24,22 @@ const plexSans = IBM_Plex_Sans({
   display: 'swap',
 });
 
-/* Mono is only ever used at its default weight (.eyebrow and the caption/kicker
-   rules), so 500 was dropped. */
-const plexMono = IBM_Plex_Mono({
+/* the hand for static notes on the project sketches (animated notes use
+   Tegaki's own Caveat bundle). Not preloaded: only the home page uses it, and
+   its notes are written seconds after the page shows. */
+const hand = Caveat({
   subsets: ['latin'],
   weight: ['400'],
+  variable: '--font-hand',
+  display: 'swap',
+  preload: false,
+});
+
+/* Mono carries every label on the sheet (eyebrows, title block, zone marks),
+   so 500 is back for the title-block values. */
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
   variable: '--font-plex-mono',
   display: 'swap',
 });
@@ -78,8 +90,14 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: ['/identity/banner_mini.webp'],
   },
+  /* the mark: the boxed AR monogram (identity/mark.svg, which follows the
+     system's dark mode); the .ico for browsers without SVG favicons */
   icons: {
-    icon: '/identity/favicon_v2.ico',
+    icon: [
+      { url: '/identity/mark.svg', type: 'image/svg+xml' },
+      { url: '/identity/mark.ico', sizes: '16x16 32x32 48x48' },
+    ],
+    apple: '/identity/apple-touch-icon.png',
   },
 };
 
@@ -87,7 +105,7 @@ export const metadata: Metadata = {
    ignores prefers-color-scheme, so a media-variant list here would desync
    from a toggled page; ThemeToggle keeps this <meta> in step on mount + click. */
 export const viewport: Viewport = {
-  themeColor: '#f8f0e3',
+  themeColor: '#f3f2ec',
 };
 
 /* Applied before first paint so a returning dark-mode visitor never sees a
@@ -99,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable} ${hand.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -128,10 +146,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }),
           }}
         />
-        <Atmosphere />
+        <SheetFrame />
         <Nav />
         <main>{children}</main>
         <Footer />
+        <GridSnap />
         <Script
           src="https://cloud.umami.is/script.js"
           data-website-id="bbb59f00-a6aa-4b12-8385-3efc031311b9"

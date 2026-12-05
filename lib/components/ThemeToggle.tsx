@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { Sun, Moon } from './icons';
 import styles from './ThemeToggle.module.css';
 
-const PAPER_LIGHT = '#f8f0e3';
-const PAPER_DARK = '#121826';
+const PAPER_LIGHT = '#f3f2ec';
+const PAPER_DARK = '#15406f';
 
 /** Keep <meta name="theme-color"> (mobile browser chrome) in step with the
  *  active theme. Static export can't do this server-side per visitor. */

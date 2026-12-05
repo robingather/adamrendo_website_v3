@@ -1,21 +1,24 @@
+/* a square 48px cell at the left end of the nav strip */
 .toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 48px;
+  height: 48px;
   padding: 0;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--veil-strong);
-  background: var(--veil-mid);
+  border: 0;
+  border-radius: 0;
+  /* outside, so the rule sits on the grid line at its right edge */
+  box-shadow: 1px 0 0 var(--hairline-strong);
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
   flex: none;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .toggle:hover {
-  background: var(--veil-strong);
+  background: var(--veil-mid);
 }
 
 .toggle svg {

@@ -1,45 +1,55 @@
 import Image from 'next/image';
-import type { Project, ProjectComposition } from '@/lib/types';
+import type { Project } from '@/lib/types';
+import ProjectSketch, { SketchIcon } from './ProjectSketch';
+import SheetFold from './SheetFold';
 import { ExternalIcon } from './icons';
 import styles from './ProjectCard.module.css';
 
-/* The media column is 2fr of a 3fr/2fr card inside the 1180px section, so about
-   450px on desktop; below 780px the card stacks and the media takes the full
-   card width, which is wider. */
-const MEDIA_SIZES = '(max-width: 780px) calc(100vw - 6rem), 460px';
+/* The media column is the right half of the fold, 504px on desktop; below 780px the card stacks and the media takes the
+   full card width, which is wider. */
+const MEDIA_SIZES = '(max-width: 780px) calc(100vw - 6rem), 504px';
 
-function CompositionMedia({ composition }: { composition: ProjectComposition }) {
-  const layerClass = {
-    stack: styles.stackCard,
-    scatter: styles.scatterCard,
-    relics: styles.relic,
-  }[composition.kind];
-
+/** the text half of the sheet: mark, name, kicker, tagline, links */
+function Body({ project }: { project: Project }) {
   return (
-    <div className={`${styles.composition} ${styles[composition.kind]}`}>
-      {composition.backdrop && (
-        <Image
-          src={composition.backdrop.src}
-          alt=""
-          aria-hidden
-          width={composition.backdrop.width}
-          height={composition.backdrop.height}
-          sizes={MEDIA_SIZES}
-          className={styles.backdrop}
-        />
-      )}
-      {composition.layers.map((layer) => (
-        <Image
-          key={layer.src}
-          src={layer.src}
-          alt={layer.alt}
-          width={layer.width}
-          height={layer.height}
-          /* each card is 55-60% of the composition box */
-          sizes={MEDIA_SIZES}
-          className={layerClass}
-        />
-      ))}
+    <div className={styles.body}>
+      <div className={styles.head}>
+        {project.sketch ? (
+          <SketchIcon kind={project.sketch} />
+        ) : (
+          <Image
+            src={project.logo}
+            alt={project.name}
+            width={48}
+            height={48}
+            sizes="48px"
+            className={`${styles.logo} ${
+              project.logoFit === 'contain' ? styles.logoContain : ''
+            }`}
+          />
+        )}
+        <div>
+          <h3 className={styles.name}>{project.name}</h3>
+          <div className={styles.kicker}>{project.kicker}</div>
+        </div>
+      </div>
+
+      <p className={styles.tagline}>{project.tagline}</p>
+
+      <div className={styles.links}>
+        {project.links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`ink-link ${styles.link}`}
+          >
+            {l.label}
+            <ExternalIcon />
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
@@ -53,47 +63,33 @@ export default function ProjectCard({
 }) {
   return (
     <article
-      className={`${styles.card} ${styles[variant]} glass`}
+      className={`${styles.card} ${styles[variant]}`}
       data-reveal
+      data-snap
     >
-      <div className={styles.body}>
-        <div className={styles.head}>
-          <Image
-            src={project.logo}
-            alt={project.name}
-            width={56}
-            height={56}
-            sizes="56px"
-            className={`${styles.logo} ${
-              project.logoFit === 'contain' ? styles.logoContain : ''
-            }`}
-          />
-          <div>
-            <h3 className={styles.name}>{project.name}</h3>
-            <div className={styles.kicker}>{project.kicker}</div>
-          </div>
+      {/* the blueprint sheet itself: a rough-cut face (clipped) inside a
+          shadow layer, so the shadow follows the cut edge and never falls on
+          the text */}
+      <span className={styles.paper} aria-hidden="true">
+        <span className={styles.face} />
+      </span>
+      {/* the sheet arrives folded like a booklet: this is its left half,
+          cover outside, and a copy of the text half inside that shows as it
+          turns over */}
+      <SheetFold front={<Body project={project} />}>
+        {project.sketch && (
+          <span className={styles.coverIcon}>
+            <SketchIcon kind={project.sketch} />
+          </span>
+        )}
+        <span className={styles.coverName}>{project.name}</span>
+      </SheetFold>
+      <Body project={project} />
+
+      {project.sketch ? (
+        <div className={styles.sketch}>
+          <ProjectSketch kind={project.sketch} />
         </div>
-
-        <p className={styles.tagline}>{project.tagline}</p>
-
-        <div className={styles.links}>
-          {project.links.map((l, i) => (
-            <a
-              key={l.href}
-              href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={i === 0 ? styles.linkPrimary : styles.linkGhost}
-            >
-              {l.label}
-              <ExternalIcon />
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {project.composition ? (
-        <CompositionMedia composition={project.composition} />
       ) : (
         <div className={styles.media}>
           <Image

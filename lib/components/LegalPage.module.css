@@ -1,7 +1,7 @@
 .wrap {
-  max-width: 760px;
+  width: var(--col-text);
   margin: 0 auto;
-  padding: clamp(2.5rem, 7vw, 3.75rem) var(--gutter) 0;
+  padding-top: 72px;
 }
 
 .back {
@@ -10,63 +10,86 @@
 }
 
 .head {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
+/* eyebrow, a two-cell title, then the date line */
 .title {
-  margin-top: -6px;
-  font-weight: 400;
-  font-size: clamp(2rem, 6vw, 3rem);
-  letter-spacing: -0.02em;
+  --lh: 48px;
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  letter-spacing: -0.025em;
 }
 
 .updated {
-  margin: 14px 0 0;
   font-size: 14px;
   color: var(--muted-2);
 }
 
+/* the text, written two cells in from the panel's rules */
 .body {
-  padding: clamp(1.75rem, 5vw, 2.75rem);
+  padding: 48px;
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.7;
   color: var(--ink-deep);
 }
 
-.body> :first-child {
+.body > :first-child {
   margin-top: 0;
 }
 
-.body> :last-child {
+.body > :last-child {
   margin-bottom: 0;
 }
 
+/* section title on a rule: two cells, a blank cell above */
 .body h2 {
-  font-size: 1.4rem;
-  margin: 2em 0 0.6em;
+  --lh: 48px;
+  font-size: 22px;
+  margin: 48px 0 24px;
+}
+
+.body h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(48px - var(--nudge));
+  height: 1px;
+  background: var(--line);
 }
 
 .body h3 {
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  margin: 1.5em 0 0.5em;
+  font-weight: 600;
+  font-size: 17px;
+  margin: 24px 0 0;
 }
 
 .body p {
-  margin: 0 0 1.1em;
+  margin: 0 0 24px;
 }
 
 .body ul {
-  margin: 0 0 1.1em;
-  padding-left: 1.2em;
+  margin: 0 0 24px;
+  padding-left: 24px;
 }
 
 .body li {
-  margin: 0 0 0.5em;
+  margin: 0;
 }
 
 .body a {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .wrap {
+    padding-top: 48px;
+  }
+
+  .body {
+    padding: 24px;
+  }
 }

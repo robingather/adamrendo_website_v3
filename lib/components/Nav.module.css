@@ -1,112 +1,183 @@
+/* the strip starts two cells down and is two cells tall: rows 2-3 of the
+   grid. Sticky: once scrolled it rides one cell below the top of the window.
+   The wrap's own box (its padding) lets clicks through; only the strip and
+   the menu take them. */
 .wrap {
-  position: relative;
+  position: sticky;
+  top: -24px;
   z-index: 50;
-  padding: 22px var(--gutter) 0;
+  pointer-events: none;
+  padding-top: 48px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.pill {
-  width: 100%;
-  max-width: var(--page-max);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 12px 14px 12px 22px;
-  border-radius: var(--r-pill);
+/* a ruled strip across the top of the sheet. Every cell in it is 48px tall
+   and a whole number of cells wide (GridSnap rounds the label widths), so the
+   dividers fall on grid lines. :global(.panel) lifts specificity over the
+   global .panel edge. */
+.wrap > * {
+  pointer-events: auto;
 }
 
+.pill:global(.panel) {
+  width: var(--col-wide);
+  height: 48px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0;
+  box-shadow: var(--edge-ink);
+  /* the page scrolls under the sticky strip: on the vellum it is plain,
+     solid paper (paper does not frost); on the blueprint, frosted glass */
+  background: var(--paper);
+}
+
+:root[data-theme="dark"] .pill:global(.panel) {
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* row-reverse: the theme toggle cell sits at the far left, brand after it */
 .brandGroup {
   display: flex;
-  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: stretch;
   flex-direction: row-reverse;
-  gap: 12px;
 }
 
+/* the brand cell takes all the strip the links leave, so its link and hover
+   run the full width up to the first link (the strip and the link cells are
+   whole cells, so what is left is too) */
 .brand {
-  font-family: var(--font-display);
-  font-size: 21px;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  margin-bottom: -4px;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 24px;
   color: var(--ink);
   white-space: nowrap;
+  line-height: 1;
+}
+
+/* the brand cell takes the same hover wash as the link cells */
+.brand {
+  transition: background-color 0.15s ease;
 }
 
 .brand:hover {
+  background: var(--veil-weak);
   text-decoration: none;
 }
 
-.brandStudio {
-  color: var(--brand-sub);
+/* trimmed to the cap height, so the capitals (not the line box with its
+   descender room) sit on the strip's centre, level with the mono links */
+.brandName {
+  text-box: trim-both cap alphabetic;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .links {
   display: flex;
-  align-items: center;
-  gap: 30px;
-  font-size: 14px;
-  line-height: 1;
-  color: var(--muted);
+  align-items: stretch;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 24px;
 }
 
-.link {
-  color: var(--muted);
+/* each link is a cell of the strip, ruled off on its left */
+.link,
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+  box-shadow: inset 1px 0 0 var(--hairline-strong);
+  color: var(--ink-soft);
+  white-space: nowrap;
 }
 
 .link:hover {
   color: var(--ink);
+  background: var(--veil-weak);
   text-decoration: none;
 }
 
-/* Journey, pulled out of the row as a pill button. Same veil fill as .menuBtn
-   rather than nesting .glass inside the already-frosted pill. */
+.linkNo {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+/* Journey: the inked cell at the end of the strip */
 .cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 15px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--veil-strong);
-  background: var(--veil-mid);
-  color: var(--ink);
+  box-shadow: none;
+  background: var(--ink);
+  color: var(--cream);
   font-weight: 500;
-  white-space: nowrap;
 }
 
 .cta:hover {
-  background: var(--veil-strong);
+  background: var(--ink-deep);
   text-decoration: none;
 }
 
 .menuBtn {
   display: none;
-  padding: 9px 18px;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--veil-strong);
-  background: var(--veil-mid);
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 1px 0 0 var(--hairline-strong);
+  background: transparent;
   color: var(--ink);
-  font: 500 14px var(--font-body);
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 
-.sheet {
-  margin-top: 10px;
-  width: 100%;
-  max-width: var(--page-max);
+.menuBtn:hover {
+  background: var(--veil-mid);
+}
+
+/* mobile menu: one 48px row per link, hung straight under the strip */
+.sheet:global(.panel) {
+  width: var(--col-wide);
   display: flex;
   flex-direction: column;
-  padding: 10px;
-  border-radius: 20px;
+  padding: 0;
+  box-shadow: var(--edge-ink);
 }
 
 .sheetLink {
-  padding: 13px 16px;
-  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 24px;
   color: var(--ink);
-  font-size: 15px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sheetLink + .sheetLink {
+  box-shadow: inset 0 1px 0 var(--hairline);
 }
 
 .sheetLink:hover {
@@ -114,22 +185,61 @@
   text-decoration: none;
 }
 
-@media (max-width: 860px) {
-  .links {
-    gap: 20px;
+@media (max-width: 1200px) {
+  .linkNo {
+    display: none;
   }
 }
 
-@media (max-width: 720px) {
+/* below 1000px the strip's cells no longer fit the column: switch to the menu */
+@media (max-width: 1000px) {
   .links {
     display: none;
   }
 
   .menuBtn {
-    display: inline-block;
+    display: inline-flex;
   }
 
+  .sheet .linkNo {
+    display: inline;
+  }
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    padding-top: 24px;
+  }
+
+  .brandName {
+    font-size: 16px;
+  }
+}
+
+/* small phones: toggle, brand and Menu must share as little as 240px, so the
+   brand drops "Studio" and both text cells pad by half a cell */
+@media (max-width: 480px) {
+  .brandStudio {
+    display: none;
+  }
+
+  .brand,
+  .menuBtn {
+    padding: 0 12px;
+  }
+
+  .brandName {
+    font-size: 14px;
+  }
+}
+
+/* the narrowest phones (320px): the brand gives up its side padding */
+@media (max-width: 360px) {
   .brand {
-    font-size: 18px;
+    padding: 0 4px;
+  }
+
+  .brandName {
+    font-size: 13px;
   }
 }

@@ -1,0 +1,106 @@
+/* A pen-and-ink study on a blueprint sheet: everything in the sheet's ink */
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--sheet-ink);
+}
+
+.icon {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  overflow: visible;
+  color: var(--sheet-ink);
+}
+
+:is(.sketch, .icon) :is(path, line, circle, ellipse) {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* construction lines: thin, faint, ruled long */
+.c {
+  stroke-width: 0.6;
+  opacity: 0.4;
+}
+
+/* contours */
+.m {
+  stroke-width: 1.5;
+}
+
+/* fine detail, dimension lines */
+.f {
+  stroke-width: 0.9;
+  opacity: 0.85;
+}
+
+/* hatching */
+.h {
+  stroke-width: 0.7;
+  opacity: 0.7;
+}
+
+/* the second, looser pass over every line */
+.second {
+  opacity: 0.45;
+}
+
+.note text {
+  font-family: var(--font-hand), cursive;
+  font-size: 21px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.leader {
+  stroke-width: 0.8;
+  opacity: 0.8;
+}
+
+/* ---------- drawing in ----------
+   Only once JS has dashed every stroke at its measured length and timed the
+   notes (.armed, inline styles); without it the sketch is simply shown.
+   Strokes follow each other in DOM order: construction, contours, hatching
+   (--i * 22ms, 0.45s each). When the last is down, each note's leader line
+   is ruled and its text written left to right, line by line (--at). */
+.armed .note text {
+  clip-path: inset(-20% 100% -20% 0);
+}
+
+.drawn .pass :is(path, line, circle, ellipse) {
+  animation: stroke 0.45s cubic-bezier(0.5, 0, 0.3, 1)
+    calc(var(--start) + var(--i, 0) * 22ms) forwards;
+}
+
+.drawn .note .leader {
+  animation: stroke 0.25s ease-out calc(var(--start) + var(--at)) forwards;
+}
+
+.drawn .note text {
+  animation: write var(--dur) cubic-bezier(0.3, 0.1, 0.6, 1)
+    calc(var(--start) + var(--at)) forwards;
+}
+
+@keyframes stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes write {
+  to {
+    clip-path: inset(-20% -2% -20% 0);
+  }
+}
+
+/* a contour inside a scaled group (the Authorlytica logo icon) keeps its
+   pen width */
+.ns {
+  vector-effect: non-scaling-stroke;
+}

@@ -10,9 +10,6 @@
  * little disk in a gitignored folder and buys the loader the right to assume
  * every <path>-<width>.webp exists, with no intrinsic-size manifest to keep in
  * sync at runtime.
- *
- * public/backdrops is skipped: those two are CSS background-image, so they
- * never pass through next/image.
  */
 import { readdir, mkdir, stat, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -21,7 +18,7 @@ import { ALL_WIDTHS } from '../lib/imageWidths.mjs';
 
 const PUBLIC = 'public';
 const OUT = path.join(PUBLIC, '_gen');
-const SKIP = new Set([path.join(PUBLIC, 'backdrops'), OUT]);
+const SKIP = new Set([OUT]);
 const QUALITY = 76;
 
 /** Every .webp under public/, minus the skipped directories. */

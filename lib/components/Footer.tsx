@@ -1,40 +1,66 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import Logo from './Logo';
+import SheetName from './SheetName';
 import styles from './Footer.module.css';
 
+/** Revision of the drawing set. v3 is the blueprint redesign. */
+const REVISION = '03';
+
+/**
+ * The footer is the sheet's title block: the ruled box in the bottom corner of
+ * every architectural drawing that says what it is, who drew it, and when.
+ */
 export default function Footer() {
+  /* build time, not visit time: the site is a static export */
   const year = new Date().getFullYear();
+  const span = year > 2025 ? `2025-${year}` : '2025';
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.inner}>
-        <div className={styles.identity}>
-          {/* <Image
-            src="/identity/favicon_v2.webp"
-            alt="Adam Rendo"
-            width={72}
-            height={72}
-            className={styles.avatar}
-          /> */}
-          <div>
-            <Link href="/" className={styles.studio}>
-              Studio Adam Rendo
-            </Link>
-            <p className={styles.blurb}>
-              European indie developer making pretty things for the world to enjoy; focused, playful apps that accomplish their job in style.
-            </p>
-          </div>
+      <div className={styles.block}>
+        <div className={`${styles.cell} ${styles.identity}`}>
+          <span className={styles.label}>Company</span>
+          <Link href="/" className={styles.studio}>
+            <Logo className={styles.studioMark} />
+            Studio Adam Rendo
+          </Link>
+          <p className={styles.blurb}>
+            European indie developer making pretty things for the world to enjoy; focused, playful apps that accomplish their job in style.
+          </p>
         </div>
 
-        <nav className={styles.links} aria-label="Footer">
+        <nav className={`${styles.cell} ${styles.index}`} aria-label="Footer">
+          <span className={styles.label}>Index</span>
           <Link href="/now">Now</Link>
           <Link href="/drawings">Drawings</Link>
           <Link href="/journey">Journey</Link>
         </nav>
+
+        <div className={`${styles.cell} ${styles.sheetCell}`}>
+          <span className={styles.label}>Sheet</span>
+          <span className={styles.value}>
+            <SheetName />
+          </span>
+        </div>
+
+        <div className={styles.cell}>
+          <span className={styles.label}>Rev.</span>
+          <span className={styles.value}>{REVISION}</span>
+        </div>
+
+        <div className={styles.cell}>
+          <span className={styles.label}>Drawn by</span>
+          <span className={styles.value}>A. Rendo</span>
+        </div>
+
+        <div className={styles.cell}>
+          <span className={styles.label}>Date</span>
+          <span className={styles.value}>{span}</span>
+        </div>
       </div>
 
       <div className={styles.baseline}>
-        <span>© 2025-{year} Adam Rendo</span>
+        <span>© {span} All rights reserved</span>
         <span className={styles.flourish}>a joy forever</span>
         <span className={styles.legal}>
           <Link href="/imprint">Imprint</Link>
@@ -44,6 +70,6 @@ export default function Footer() {
           <Link href="/cookies">Cookies</Link>
         </span>
       </div>
-    </footer >
+    </footer>
   );
 }

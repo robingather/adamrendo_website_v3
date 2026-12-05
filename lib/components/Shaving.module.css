@@ -1,0 +1,25 @@
+/* a shaving on the paper: behind the content, turned, a little faded, and
+   with no say in the layout. Plain paint: each section is its own stacking
+   context, so a blend mode here could not reach the page grid anyway. */
+.shaving {
+  position: absolute;
+  z-index: -1;
+  height: auto;
+  max-width: none;
+  transform: rotate(var(--turn, 0deg));
+  opacity: 0.9;
+  pointer-events: none;
+  user-select: none;
+}
+
+:root[data-theme="dark"] .shaving {
+  opacity: 0.7;
+}
+
+/* only where the page has a margin wide enough to hold them (at 1480px each
+   margin is 140px) */
+@media (max-width: 1480px) {
+  .shaving {
+    display: none;
+  }
+}

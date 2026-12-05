@@ -41,16 +41,15 @@ export default function AboutPage() {
             alt="Adam Rendo"
             width={759}
             height={759}
-            /* fixed 220px column, capped at 200px once .head stacks */
-            sizes="(max-width: 720px) 200px, 220px"
+            /* fixed 216px column (nine cells), 192px once .head stacks */
+            sizes="(max-width: 720px) 192px, 216px"
             className={styles.portraitImg}
             priority
           />
-          <span className={styles.portraitTint} aria-hidden="true" />
         </div>
       </header>
 
-      <div className={`${styles.body} glass`} data-reveal>
+      <div className={`${styles.body} panel`} data-reveal>
         <h2>A thing of beauty</h2>
         <p>
           Keats wrote that line in 1818 as the beginning of his epic poem Endymion, a story about questing across earth, sea, and even the underworld in pursuit of an ideal beauty.
@@ -183,10 +182,10 @@ export default function AboutPage() {
       </div>
 
       <div className={styles.close}>
-        <Link href="/" className={styles.closeCta}>
+        <Link href="/" className={styles.closeCta} data-snap-w>
           <ArrowLeft /> Go back
         </Link>
-        <Link href="/contact" className={styles.closeCta}>
+        <Link href="/contact" className={styles.closeCta} data-snap-w>
           Say hello <ArrowRight />
         </Link>
       </div>

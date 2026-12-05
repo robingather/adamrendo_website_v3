@@ -35,7 +35,7 @@ export default function NowEntryView({
   const { figure } = entry;
   return (
     <div
-      className={`${styles.card} glass`}
+      className={`${styles.card} panel`}
       {...(reveal ? { 'data-reveal': '' } : {})}
     >
       <ul className={styles.list}>
@@ -56,10 +56,11 @@ export default function NowEntryView({
             alt={figure.alt}
             width={figure.width}
             height={figure.height}
-            /* .wrap on /now and /then caps at 900px and .card pads inside it,
-               with no breakpoint that narrows it further */
-            sizes="min(800px, calc(100vw - 3rem))"
-            className={styles.image}
+            /* .wrap on /now and /then caps at 864px and .card pads two cells
+               inside it */
+            sizes="min(768px, calc(100vw - 3rem))"
+            className={`${styles.image} ${figure.cut ? styles.cut : ''}`}
+            data-snap
             priority
           />
           <figcaption className={styles.caption}>{figure.caption}</figcaption>

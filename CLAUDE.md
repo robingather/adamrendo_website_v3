@@ -1,17 +1,20 @@
-# CLAUDE.md — adamrendo_website_v2
+# CLAUDE.md: adamrendo_website_v3
 
-Personal site for Adam Rendo (developer + charcoal artist). "Golden-hour"
-redesign, built fresh from a Claude Design project, meant to eventually replace
-the v1 site at `../adamrendo_website`.
+Personal site for Studio Adam Rendo (developer + charcoal artist). v3 is the
+"drawing set" redesign: the site presented like an architecture studio's
+blueprints. Forked from `../adamrendo_website_v2` (golden-hour glass design)
+at v2 commit 87e6170. v1 at `../adamrendo_website` still serves production.
 
 ## Stack
 
 - Next.js 15.4 (App Router) + React 19 + TypeScript
 - CSS Modules only — no UI framework, no Tailwind
-- `next/font/google`: **Newsreader** (display / serif), **IBM Plex Sans**
-  (body), **IBM Plex Mono** (eyebrows, metadata)
+- `next/font/google`: **Archivo** (display, technical grotesk), **IBM Plex
+  Sans** (body), **IBM Plex Mono** (every label on the sheet)
 - Static export: `next.config.mjs` = `output: 'export'`, `trailingSlash: true`,
-  `images: { unoptimized: true }`, `distDir: 'build'`
+  `distDir: 'build'`. Images use a custom loader (`lib/imageLoader.ts`) that
+  points next/image at the variants `scripts/gen-images.mjs` writes to
+  `public/_gen` (prebuild/predev)
 
 ### Gotcha: dev and build share `build/`
 
@@ -37,77 +40,230 @@ run** — v1 still serves production.
 
 ```
 app/
-  layout.tsx          fonts, metadata, JSON-LD, Umami script, <Atmosphere/> <Nav/> <Footer/>
-  globals.css         design tokens (:root), .glass, keyframes, reset
-  page.tsx            home — hero, work, now+latest-drawing, drawings grid, stories grid
+  layout.tsx          fonts, metadata, JSON-LD, Umami script, <SheetFrame/> <Nav/> <Footer/>
+  globals.css         design tokens (:root), grid sheet, .panel, .dim, reset
+  page.tsx            home: hero, work, now+latest-drawing, drawings grid (section callouts)
   now/                live Now entry (ENTRIES[0])
   then/ , then/[period]/   Now archive (ENTRIES[1..])
   drawings/           masonry gallery, has DrawingWaft
-  stories/ , stories/[slug]/   markdown-backed short fiction
+  journey/            /journey timeline spine, has JourneyZoom
   about/              own layout (About.module.css), long-form
   contact/            static text page via lib/components/LegalPage
   imprint/ , privacy/ , cookies/   also via LegalPage
   sitemap.ts
 lib/
-  components/  Atmosphere, Nav, Footer, ProjectCard, NowEntryView, RevealController, DrawingWaft
+  components/  SheetFrame, Callout, SheetName, Nav, Footer, ProjectCard, NowEntryView, RevealController, DrawingWaft
   hooks/useReveal.ts   IntersectionObserver reveal, no-op under prefers-reduced-motion
   types.ts
+  sheets.ts            route -> sheet number map (nav, footer title block, home callouts, /drawings eyebrow)
 content/               all site copy lives here (typed), not in JSX
   now.ts               NowEntry[] newest-first; ENTRIES[0] = live, rest = archive. period = "YYYYMM"
   drawings.ts          Drawing[] — every image is square (1:1); array order = display order
   projects.ts          Authorlytica + Museum timer + Celestial Sounds; `tagline` (design voice) vs `body` (v1 copy)
-  stories.ts           reads content/stories/*.md at build time
+  stories.ts           reads content/stories/*.md at build time (no route renders them yet)
   stories/*.md         frontmatter: title, kicker, blurb, order. `***` line = scene break
 ```
 
-## Design system
+## Design system: the drawing set
 
-Tokens in `app/globals.css` `:root`: `--paper --ink --ink-soft --ink-deep
---muted --muted-2 --muted-3 --accent(#b87a1c) --accent-soft --cream
---eyebrow(#5a421f) --brand-sub`. Opaque surfaces `--card-face --card-band
---seat-bg`. White pill-button fills `--veil-weak/-mid/-strong`. Shadows are
-bare rgb triplets so each rule keeps its own alpha:
-`rgba(var(--shadow-warm-rgb), .5)`, likewise `--shadow-ink-rgb`,
-`--waft-lift-rgb`. Dividers `--hairline`; `--footer-glow`; `--art-tint` (wash
-over the sepia drawings). Radii `--r-pill --r-panel --r-hero --r-thumb`.
-`--page-max: 1180px`.
+Tokens in `app/globals.css` `:root`. Light = **vellum** (off-white, graphite
+ink, blue-pencil accent `#2b5797`). Dark = **blueprint** (Prussian blue
+`#15406f`, white line, yellow-pencil accent `#ffd27a`).
+`:root[data-theme="dark"]` re-states every token. Every colour routes
+through a token.
 
-**Every colour routes through a token** — the 14 `*.module.css` files carry no
-raw hex/rgba except the day/night atmosphere layers and a few faint white
-rim-highlights. Add or tune a colour in one `:root` block.
+- **Sheet**: the grid paper (24px minor, 120px major) plus a paper-tooth
+  noise layer is the background of `<body>` (see the grid section below).
+  `<SheetFrame/>` (`lib/components/SheetFrame.tsx`) is the sheet border with
+  zone letters/numbers and corner registration marks.
+- **Sheet numbers**: `lib/sheets.ts` maps each route to a sheet (`/` A-00,
+  `/now` A-01, `/then` A-02, `/drawings` A-03, `/journey` A-04, `/about` A-05,
+  `/contact` A-06, legal L-01..03). The nav, the footer title block and page
+  home section callouts and the `/drawings` eyebrow read from it.
+- **`.panel`** (global class, replaced v2's `.glass`): `--panel` fill (half
+  translucent, like vellum, so the grid shows through and text reads as
+  written on it) + `--edge` rule, square corners. No backdrop-filter anywhere.
+- **Linework tokens**: `--line` (drawn edge), `--hairline` (construction
+  line), `--hairline-strong`. Radii are 0 (`--r-pill` 2px).
+- **`.dim`** (global): a dimension line, `<div class="dim"><span>label</span></div>`.
+- **`<Callout n sheet/>`**: split-circle detail callout; home section heads use
+  it beside an h2 on a heavy rule.
+- **Footer** = the drawing's title block (Studio, Index, Sheet, Rev., Drawn by,
+  Date). `SheetName` is a client component reading `usePathname`.
+- **Drawings in blueprint**: `--art-filter` inverts the charcoal to white line
+  and the `.tint` span screen-blends `--art-tint` blue over it, so each drawing
+  prints as a blueprint. On vellum both are neutral. `.vignette` no longer
+  masks; it only isolates that blend.
+- **eyebrow**: `.eyebrow` = mono 11px, `0.2em` tracking, uppercase, `--eyebrow`.
+- Buttons and small links are mono, uppercase, `0.12em` tracking, square.
+- Motion respects `@media (prefers-reduced-motion: reduce)` everywhere.
+- No em dashes in UI copy. No emoji.
+
+### The 24px grid (everything sits on it)
+
+One cell = 24px (`--u`). The grid paper is on `<body>` (width rounded to
+even px), centred: a grid line runs through the page centre, lines start at
+the page top. Rules that keep boxes on it:
+
+- **Columns**: `width: var(--col-wide | --col-journey | --col-mid | --col-text
+  | --col-narrow)` + `margin-inline: auto`. Each is `round(down, 100% - 2 *
+  gutter, 48px)` capped at 1200/1056/864/768/624, so both edges land on lines. 1200 puts the
+  wide column's edges on the heavy 120px lines (center +-600).
+  Inner tracks use whole cells (`round(down, 25%, 24px)`, fixed px in 24s, or
+  `1fr` next to whole-cell tracks). A third needs `100% / 3 + 0.05px` or it
+  rounds a cell short.
+- **Spacing**: padding, margins and gaps are multiples of 24. Exceptions,
+  because they belong to a word rather than to the layout: the gap between a
+  link and its inline icon, the hand underline's offsets, the padding of a
+  small logo inside its mat, the gap between a nav link's sheet number and
+  its label.
+- **Edges**: never `border` (it adds height). Use `box-shadow: var(--edge)` /
+  `var(--edge-ink)`: inset top+left, outset right+bottom, so all four rules
+  sit on the lines the box spans. Tables of cells that share rules use
+  `--edge-cell` (opaque `--line-solid`, so shared rules are not darker).
+- **Text on the lines**: `p, li, h1-h4, figcaption, .eyebrow` get
+  `line-height: var(--lh, 24px)` and `position: relative; top: var(--nudge)`,
+  which drops the baseline to just above the grid line. Set `--lh` (24/48/72),
+  never `line-height`, on those. `--k` is the font's (ascent-descent)/2:
+  Plex 0.375, Archivo 0.335 (headings). Other text that should sit on a line
+  (spans, links) copies `position: relative; top: var(--nudge); line-height:
+  24px`. Do not nest nudged elements (an `li` holding a `p` drops twice); a
+  list item that is a layout row resets `top: 0`. Below 720px every `h1` drops
+  to `--lh: 48px`.
+- **GridSnap** (`lib/components/GridSnap.tsx`, mounted in the layout) rounds
+  what CSS cannot: `.panel` and `[data-snap]` heights, `[data-snap-w]` widths
+  (buttons, nav cells), and the body height. Re-runs on resize, font load,
+  route change and DOM swaps. Images it snaps use `object-fit: cover`.
+- **SheetFrame** is absolute on `<body>` with sides an exact number of cells
+  from the centre; hidden under 1000px.
+- To verify: in the browser, `(rect.left - bodyCentre) % 24` and
+  `(rect.top + scrollY) % 24` should be 0 for every drawn box (strip reveal
+  transforms first).
+
+### Handwriting and motion (paper, not sky)
+
+- **`HandNote`** (`lib/components/HandNote.tsx`): a note handwritten onto the
+  sheet with [Tegaki](https://tegaki.ink) (`tegaki`, MIT) in its bundled
+  **Caveat** hand, in `--accent` ink. Written once when it scrolls into view;
+  reduced motion shows it already written (`reducedMotion="user"`). Tegaki
+  and the Caveat stroke data (~700 KB raw) are `import()`ed on first use, so
+  pages without a note never load them. A visually hidden copy carries the
+  text for screen readers; the canvas copy is `aria-hidden`.
+  Gotcha: Tegaki lays out to its container's width. A note is absolutely
+  placed (no width of its own), so `HandNote` renders an invisible sizer copy
+  in the same face and lays Tegaki's root over it. Without the sizer the
+  canvas stays blank, with no error.
+  Used on the home page: "latest drawing" beside the latest drawing
+  (`.latestNote`)
+  with a pen arrow (`HandArrow`, an SVG stroke drawn in, accent ink). No notes
+  on section headings: the owner asked for none. A note or arrow inside a
+  `[data-reveal]` block waits until that block has inked in
+  (`lib/hooks/useWhenShown.ts`). Size a note with `--note-size`, never
+  `font-size`.
+- **Reveal** (`lib/hooks/useReveal.ts`): nothing floats or slides any more.
+  When a `[data-reveal]` element scrolls in, the content inks in where it
+  stands (`ink-in`, delayed by `--ink-delay` from `data-reveal-delay`). A pen
+  trace round each box was tried and removed: the owner did not like it.
+  Home section-head rules are ruled in left to right (`rule-in`). The hero
+  signature is written stroke by stroke (`lib/components/Signature.tsx`): the
+  scan sits under an SVG mask of 9 pen strokes in writing order, each drawn
+  in with stroke-dashoffset. The strokes were plotted on the ink's centerline
+  by `scripts/sig-skeleton.py` + `scripts/sig-strokes.py` (dev only; edit the
+  waypoints in STROKES there and paste the printed paths if the signature
+  image changes). HandNote writes at speed 4.5.
+- **Hero**: leads with the work, not the face. One drawing
+  (`HERO_DRAWING` in app/page.tsx, "Wilt", the roses), unframed and large
+  (840px square, `.heroDrawing`, which carries `data-reveal` itself: an
+  animated wrapper would isolate its blend), multiplied into the graph paper and
+  running down past the first section rule; white chalk (invert + screen) in
+  the dark theme. The column keeps a 432px square so the text centres. The
+  headline has no eyebrow; "a joy forever" is accent, upright. Adam's photo is
+  only a 48px round byline beside the signature; the full portrait lives on
+  /about. The owner chose this so the studio does not read as vain.
+- **Project marks**: `SketchIcon` redraws each project's real logo in the
+  sketch hand (Authorlytica's 2027 nib, traced from
+  `Authorlytica/Branding/2027 Logo/icon.svg`; Museum timer's candles on their
+  shelf, no frame; Celestial Sounds' ringed planet).
+- **Pencil shavings** (`lib/components/Shaving.tsx`): four cut-outs in
+  `public/shavings/` from a licensed iStock photo (1339623906; the owner holds
+  the license), cut by `scripts/cut-shavings.py` and half desaturated. On the
+  home page they lie in the margins, half under the column edge
+  (`.shaveHero/.shaveWork/.shaveNow/.shaveStories`), behind their section's
+  content. Offsets clamp to the real margin (`--margin`), and they are hidden
+  at 1480px and below. No blend mode: each section is its own stacking
+  context, so a blend could not reach the page grid. Gotcha: the
+  hero is not a stacking context, so its shaving needs `z-index: 0` (with a
+  selector stronger than Shaving.module.css), or it drops under the body grid.
+- **Selection**: `::selection` is a highlighter (`--marker`, `--marker-ink`),
+  the same yellow with dark ink on every surface.
+
+### Project sheets (`lib/components/ProjectCard.*`)
+
+No card panel: each project is a folded-out sheet of blueprint paper on the
+vellum (`--sheet-*` tokens; in the dark theme the sheets are vellum with dark
+ink). `.paper` carries the drop shadow, `.face` inside it the paper, cross
+fold, facets, its own grid and the rough cut (`clip-path` polygon), so the
+shadow follows the cut and never falls on the text. All art is inked in the
+sheet's ink. The art is a pen-and-ink study per project
+(`lib/components/ProjectSketch.tsx`, picked by `Project.sketch`: nib,
+candelabra, orbits), drawn after architects' sketchbooks: construction lines
+ruled long, every contour gone over twice through a turbulence wobble,
+hatching, dimension ticks, and handwritten notes (Caveat via next/font,
+`--font-hand`) on leader lines. The strokes draw in, in order, once the
+sheet has unfolded; when the last stroke is down, each note's leader line is
+ruled and its text written left to right, line by line (a clip wipe timed by
+length; pace constants at the top of the timing code in ProjectSketch.tsx). An edge-detect filter on the old screenshots was tried and rejected:
+it doubles every edge and outlines every pixel. The mark beside each name is
+`SketchIcon` (same file, same hand, 48px); the `logo` image is only a
+fallback for a project with no `sketch`; `composition` data in
+content/projects.ts is now unused. Text keeps to the left half
+of the fold, art to the right, each two cells clear of the crease. Links are
+mono caps with the global `.ink-link` (globals.css): a hand underline (an
+SVG mask) and, on hover, a highlighter swipe behind the words instead of a
+redraw. Per context it takes `--link-marker/--link-marker-ink/--link-ul/
+--ul-bottom/--mk-y`; the swipe is blue (`--link-marker`, on the sheets `--sheet-link-marker`). The home
+page's "Dig up the past", "All of them" and "Read the whole page" use it too. The sheet arrives folded like a booklet
+(`lib/components/SheetFold.tsx`): centred in the column (translateX -25%),
+right half showing, the left half (`.flap`) folded over it with two
+`backface-visibility: hidden` sides in a `preserve-3d` flap: `.flapCover`
+(the project's mark at 144px and name) and `.flapInside` (a copy of the text
+half, the same `Body` rendered again, `inert` + aria-hidden). SheetFold sets
+`data-open` on the card once it has sat in the middle 24% of the viewport
+for `DWELL` (and at least `MIN_FOLDED` after it inked in), or on click or
+focus. Then the flap turns over like paper (`flap-turn`: slow peel, lift,
+slight settle past flat, light falling off edge-on) while the card drifts
+right; at `--open-time` (1.1s) the flap hides and the real left half (kept
+hidden till then: `.paper` clipped, `> .body` visibility hidden; never clip
+the card itself, it would hide the turning flap) shows. ProjectSketch draws
+on `data-open` after `OPEN_TIME` (mirrors `--open-time`). Below 781px or
+under reduced motion there is no fold. Keyframes used inside a CSS module must be defined in
+that module: CSS modules rename keyframe names, so a global `@keyframes`
+does not resolve there.
+
+### Bare drawings
+
+A `Drawing` with `bare: true` has its paper cut away (transparent `-bare.webp`
+next to the original photo in `public/drawings/`): no plate rule, mat or
+blueprint tint, so it reads as drawn on the grid. While zoomed it gets a
+`--paper` sheet (`data-zoomed`, set by DrawingWaft). Every drawing is
+bare now (both WIP shots too); the home grid uses `.thumbBare` for the same
+look. The cut-outs were made by flat-fielding the photo
+(divide by a blurred max-filtered background), mapping darkness to alpha
+with a threshold to drop the paper grain, and painting one graphite colour.
+Per drawing the two thresholds were tuned by eye: dark, toned portraits
+(wind, aubrey, stromae, pensive) need a high full-opacity point or they turn
+flat black; grainy paper (metro, japan, down, eyes) needs a higher paper
+cutoff plus a median filter. To redo one, compare the cut-out against the
+original on the paper colour before wiring it in.
 
 ### Light / dark theme
 
 `<html data-theme="dark">` drives everything. Light is the default for every
 first visit (`prefers-color-scheme` is deliberately NOT honoured); the choice
 persists in `localStorage['theme']`. A blocking inline script in
-`app/layout.tsx` `<head>` sets the attribute before first paint (static
-export, no cookie), so a returning dark visitor sees no flash; `<html>` has
-`suppressHydrationWarning`. `:root[data-theme="dark"]` in `globals.css`
-re-states every token. The header toggle is `lib/components/ThemeToggle.tsx`
-(sun/moon, right of the brand, inside `.brandGroup`); both icons are always in
-the DOM and CSS picks one per `data-theme`, so the markup is theme-agnostic.
-`viewport.themeColor` is the media-variant array form.
-
-- **`.glass`** (global class): translucent frosted panel — `--glass-bg`
-  gradient + `backdrop-filter: blur(16px) saturate(1.7)
-  brightness(var(--glass-brightness))` + `--glass-border` (subtle hairline,
-  not a bright white line). Used by nav pill, cards, the story reader, the
-  "have a seat" badge.
-- **`<Atmosphere/>`**: `position: absolute` spanning the full page (body is
-  `position: relative`), scrolls 1:1 with content so each glass panel frosts a
-  different slice. Two stacked layer groups — `.day` (`sky.webp`, cream wash,
-  two warm drifting glows) and `.night` (`night.webp`, indigo wash, cool
-  violet + ember glows) — cross-faded by `data-theme` on opacity (800ms),
-  because `background-image`/gradients can't themselves transition. Plus one
-  shared film grain, `position: fixed`: `overlay` blend in light,
-  `soft-light` at lower opacity in dark (overlay greys the dusk photo). The
-  hidden group's drift animations are paused.
-- **eyebrow**: `.eyebrow` global class = mono 11px, `0.2em` tracking, uppercase,
-  `--eyebrow` colour. The "Now" panel's "AUGUST 2026" and the latest-drawing
-  "LATEST DRAWING" label both use this look.
-- Motion respects `@media (prefers-reduced-motion: reduce)` everywhere.
-- No em dashes in UI copy. No emoji.
+`app/layout.tsx` `<head>` sets the attribute before first paint.
+`lib/components/ThemeToggle.tsx` flips it and keeps `<meta name=theme-color>`
+in step (`#f3f2ec` / `#15406f`).
 
 ## Drawings interaction — `lib/components/DrawingWaft.tsx`
 
@@ -115,15 +271,9 @@ One client component, mounted on `/drawings` and the home page. Drives every
 `[data-waft]` element (the `.frame` / `.drawingThumb` wrapper, one per
 drawing, each inside a positioned parent it sets `z-index` on).
 
-- **Waft**: cursor within `RADIUS` (520px) nudges pieces sideways only (no
-  vertical translate) and tilts them in 3D — `TILT_Y` (26°, left/right,
-  dominant) vs `TILT_X` (7°, up/down). Direction from `tanh(offset / SOFT)` so
-  the pan glides smoothly through a tile's centre instead of flipping. Slow
-  ease (`EASE_IN` 0.05 / `EASE_OUT` 0.035), smoothstep radial falloff,
-  per-tile random `k` so a row isn't rigid. rAF loop.
-- **Rise**: the piece under the cursor scales up (`LIFT_SCALE`), lifts toward
-  the viewer (`translateZ` `LIFT_Z`), deep pink shadow (`#cfb1ac`). A piece
-  still growing always stacks above one shrinking (`z-index = L*100 + growing?200:0`).
+- **No hover motion.** The cursor waft and lift were removed on request; the
+  drawings sit still on the paper. Only click to zoom remains (the file and
+  `data-waft` keep their old name).
 - **Click to zoom**: click a piece → it flies (0.55s eased) to viewport centre
   at ~86% of the shorter axis (cap 900px); page scroll is frozen so it returns
   to the exact same spot. Closes on: click it again, cursor leaves its box
@@ -151,21 +301,21 @@ two tiles that use them, not on all 24.
 The 3D is fussy about what sits above it. These three lock the renderer up
 outright, they don't degrade gracefully:
 
-- The `.vignette` mask moves from the frame down to each `.face`. A mask on the
-  element that holds the `preserve-3d` subtree flattens the turn onto the CPU,
-  and `.vignette:hover` animates that mask every frame.
+- The `.vignette` class (now just `isolation: isolate` for the blueprint tint
+  blend) moves from the frame down to each `.face`. Anything that groups the
+  element holding the `preserve-3d` subtree flattens the turn onto the CPU.
 - `.frameFlip` drops the frame's `overflow: hidden`; each face clips itself
   instead. A clipping, rounded ancestor over a `preserve-3d` subtree puts Chrome
   on the same slow path.
-- The button is a plain `--veil-strong` fill, not `.glass`: a `backdrop-filter`
-  inside the waft's rAF transforms re-blurs every frame.
+- The button is a plain `--paper` fill, never a `backdrop-filter`: one inside
+  the zoom's transformed tile re-blurs every frame of the flight.
 
-`.frameFlip` also zeroes the frame's border and sets `box-shadow: none`; both
-faces carry the white rim as an inset shadow AND the drop shadow as an outset,
-so both turn with the card. A drop shadow left on the non-turning frame hangs
+`.frameFlip` also zeroes the frame's border, mat fill and `box-shadow`; both
+faces carry the plate rule as a 1px outset shadow, so it turns with the
+card. A drop shadow left on the non-turning frame hangs
 in place as a rectangular recess while the drawing is edge-on mid-flip; on the
-face it foreshortens away through the turn. The waft's hover glow still lands
-on the frame, but `data-waft-flip` on `.frameFlip` tells `DrawingWaft` to omit
+face it foreshortens away through the turn. The zoom's glow still lands on
+the frame, but `data-waft-flip` on `.frameFlip` tells `DrawingWaft` to omit
 its `0 0 0 1px` rim layer for flip tiles (same reason: the frame does not turn).
 
 Note `getComputedStyle(flipper).transform` reports an identity matrix even
@@ -179,33 +329,66 @@ while the flip is plainly working. Do not debug this from computed styles.
   entry is 202607 "July 2026" (it was mislabelled August). Archive continues
   202606 → 202508. `figure` is optional on `NowEntry`; `NowEntryView`,
   `app/now/page.tsx` and `ThenReader` all guard for it.
+- **See the Future** (`FutureButton.tsx`): the answer "I guess we can't" is
+  on the page under the button all along; pressed, the button hops up 18px,
+  then drops away (`.fall`, 0.85s, no swing), then stays in the cell
+  invisible so nothing shifts.
+- **Month paging keeps your place** (`lib/navAnchor.ts`): the Now page's
+  prev links (`AnchorLink`, `scroll={false}`) and ThenReader's steps save
+  which nav was pressed (`data-anchor="head"|"foot"`) and its height in the
+  window; the next month (`RestoreAnchor` / ThenReader's layout effect)
+  scrolls so that nav sits at the same height. No jump to the top.
+- **Now stills**: each `figure` points at a processed copy made by
+  `scripts/now-cutout.py` (needs `BiRefNet-portrait-epoch_150.onnx` from
+  rembg's releases, ~930 MB, kept outside the repo; u2net was tried and is
+  worse on hair and furniture): `NAME-cut.webp` is the person cut out in
+  gray on transparency (`cut: true`; `.cut` in NowEntryView draws diagonal
+  ink lines behind it); `NAME-gray.webp` is the whole frame gray and lifted,
+  for stills with no clear figure (empty, inverted; spirited, stranding,
+  succession, lost_in_translation). The original stills stay in public/now/.
 - **Drawings**: titles/alts are best-guess — safe to rename. Each entry has a
   `year: ''` slot; a non-empty year renders right-aligned in the `/drawings`
   caption row, empty renders nothing. An optional `wip` (src/alt/width/height)
-  adds the flip button on `/drawings`. `LATEST_DRAWING` on the home page is just
-  `DRAWINGS[0]`.
+  adds the flip button on `/drawings`. `LATEST_DRAWING` on the home page is the
+  first drawing that is not the hero, and the home grid skips both.
+- **Hero WIP portal** (`app/HeroDrawing.tsx`): over the flower's ink a
+  132px circle follows the mouse and shows the `wip` shot in place (both
+  images stacked, inverse radial masks at `--px/--py`, radius `@property
+  --portal-r` grows in), ringed and labelled "work in progress", to show it
+  is hand drawn. The WIP loads on first hover; mouse only. The label is mono
+  caps with a blue sheet tag (`FLO-01`, from the file name; `--tag-bg`).
+  `.heroDrawing` is the box (no z-index, so no stacking context);
+  `.heroArt` inside it holds the images, the blend, the dark-theme invert and
+  `data-reveal`; ring and label sit outside the art, in page colours.
 - **Stories order**: `order:` in each `.md` frontmatter. Currently
   problem-solved 1, crush-the-weaklings 2, god-of-chaos 3, sir-fluffy 4,
-  number-96-michael-serto 5 (strongest first — the home page shows only the
-  first three).
+  number-96-michael-serto 5 (strongest first). No route renders stories in
+  v2 or v3; the content is kept for a later Journal/Stories section.
 - **Analytics**: Umami (`cloud.umami.is`, id `bbb59f00-…`), cookieless. Footer
   copy is worded to stay truthful about it.
 - **Metadata**: `metadataBase` `https://adamrendo.com`, title template
   `%s | Adam Rendo`, OG/Twitter card `/identity/banner_mini.webp`.
 - **`/about`** has its **own** layout (`app/about/page.tsx` +
   `About.module.css`), not `LegalPage`: portrait beside the lede, long-form
-  prose in a glass panel, `.pull` quote rule, a numbered `.credo` list, and a
+  prose in a ruled panel, `.pull` quote rule, a numbered `.credo` list, and a
   closing "Say hello" CTA. Copy is a draft (origin story, beliefs, how it is
   funded, what happens if he stops) written to be rewritten.
 - **Text pages**: `/imprint`, `/privacy`, `/cookies`, `/contact`
-  share `lib/components/LegalPage.tsx` (+ `.module.css`) — glass panel, back
+  share `lib/components/LegalPage.tsx` (+ `.module.css`) — ruled panel, back
   link, eyebrow kicker prop, optional `updated` prop. Legal copy ported from v1
   EXCEPT the Cookie Policy (rewritten: v2 Umami is cookieless, so "no cookies")
   and the Privacy Policy (email-collection / newsletter sections removed, since
   v2 has no sign-up; `updated` bumped). Footer links imprint/privacy/cookies.
-- **Nav** (`lib/components/Nav.tsx`): links are Now / About / Contact; the pill
-  CTA is "See my work" -> `/#work` (was "Open Authorlytica"). The hero has one
-  glass CTA, "What's happening now" -> `/now`.
+- **Logo**: the boxed AR monogram from `../assets/2027/logo.svg`. Favicon
+  is `public/identity/mark.svg` (a copy; it follows the system's dark mode),
+  plus `mark.ico`, `public/favicon.ico` and `apple-touch-icon.png` rendered
+  from it. On the site it is `lib/components/Logo.tsx` (inline, currentColor),
+  24px in the footer title block before "Studio Adam Rendo" (not in the nav).
+- **Nav** (`lib/components/Nav.tsx`): sticky (`.wrap` `top: -24px`, so the strip rides one
+  cell below the window top; near-solid paper + blur so it reads over the
+  sheets). a ruled strip. Links are Now / Drawings /
+  About / Contact, each prefixed with its sheet number; the inked end cell is
+  the Journey CTA -> `/journey`.
 
 ## Not ported from v1 (do before this replaces v1 on S3)
 

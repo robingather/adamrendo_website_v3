@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import NowEntryView from './NowEntryView';
+import { restoreAnchor, saveAnchor } from '@/lib/navAnchor';
 import { ArrowRight, ArrowLeft } from './icons';
 import { ENTRIES, entryByPeriod } from '@/content/now';
 import styles from '@/app/then/Then.module.css';
@@ -45,7 +46,7 @@ export default function ThenReader({ initialPeriod }: { initialPeriod: string })
 
   // Keep the tab title current across in-place steps.
   useEffect(() => {
-    document.title = `Then — ${entry.label} | Adam Rendo`;
+    document.title = `Then: ${entry.label} | Adam Rendo`;
   }, [entry.label]);
 
   // Follow browser back/forward between visited months.
@@ -58,23 +59,27 @@ export default function ThenReader({ initialPeriod }: { initialPeriod: string })
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  // arriving (from Now) or after an in-place step: keep the reader's place,
+  // the pressed button back under the pointer (lib/navAnchor)
+  useLayoutEffect(() => restoreAnchor(), [period]);
+
   const go = useCallback(
-    (next: string | undefined) => {
+    (next: string | undefined, button: Element) => {
       if (!next) return;
+      saveAnchor(button);
       if (next === LIVE) {
-        router.push('/now');
+        router.push('/now', { scroll: false });
         return;
       }
       setPeriod(next);
       window.history.pushState(null, '', `/then/${next}/`);
-      window.scrollTo({ top: 0 });
     },
     [router]
   );
 
   return (
     <div className={styles.wrap}>
-      <header className={styles.head}>
+      <header className={styles.head} data-anchor="head">
         <h1 className={styles.title}>{entry.label}</h1>
         <Link href="/then" className={styles.pastLink}>
           Explore the past <ArrowRight />
@@ -86,14 +91,15 @@ export default function ThenReader({ initialPeriod }: { initialPeriod: string })
         <NowEntryView entry={entry} reveal={false} />
       </div>
 
-      <nav className={styles.entryNav}>
+      <nav className={styles.entryNav} data-anchor="foot">
         {older ? (
           <a
-            className={`${styles.navBtn} glass`}
+            className={`${styles.navBtn} panel`}
+            data-snap-w
             href={`/then/${older.period}/`}
             onClick={(e) => {
               e.preventDefault();
-              go(older.period);
+              go(older.period, e.currentTarget);
             }}
           >
             <ArrowLeft />
@@ -105,11 +111,12 @@ export default function ThenReader({ initialPeriod }: { initialPeriod: string })
 
         {newer ? (
           <a
-            className={`${styles.navBtn} glass`}
+            className={`${styles.navBtn} panel`}
+            data-snap-w
             href={idx - 1 === 0 ? '/now/' : `/then/${newer.period}/`}
             onClick={(e) => {
               e.preventDefault();
-              go(newer.period);
+              go(newer.period, e.currentTarget);
             }}
           >
             {idx - 1 === 0 ? 'Now' : newer.label} <ArrowRight />

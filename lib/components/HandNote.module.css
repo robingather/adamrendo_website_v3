@@ -1,0 +1,30 @@
+/* A handwritten note: Caveat strokes in the accent ink, like a note added to
+   the sheet in coloured pencil. Size, position and tilt come from the caller's
+   className. The note never takes layout space of its own: callers position
+   it absolutely, so nothing moves when the ink arrives. */
+.note {
+  display: inline-block;
+  color: var(--accent);
+  /* callers set --note-size, not font-size: equal-specificity rules from
+     two CSS chunks would otherwise win by load order */
+  font-size: var(--note-size, 28px);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ink {
+  position: relative;
+  display: inline-block;
+}
+
+.sizer {
+  visibility: hidden;
+}
+
+/* Tegaki's root sets its own position inline; lay it over the sizer */
+.layer {
+  position: absolute !important;
+  inset: 0;
+}

@@ -23,6 +23,7 @@ export const PROJECTS: Project[] = [
       src: '/projects/al/al_laptop_new.webp',
       alt: 'Authorlytica on a laptop',
     },
+    sketch: 'nib',
     composition: {
       kind: 'scatter',
       // back-to-front paint order: wide chart first, portrait rewind on top
@@ -69,6 +70,7 @@ export const PROJECTS: Project[] = [
       src: '/projects/mt/mt_room.webp',
       alt: 'A pixel-art gallery at night with lit candles, paintings, and an arched window',
     },
+    sketch: 'candelabra',
     composition: {
       kind: 'relics',
       layers: [
@@ -111,6 +113,7 @@ export const PROJECTS: Project[] = [
       src: '/projects/cs/cs_card_phone.webp',
       alt: 'Celestial Sounds screen',
     },
+    sketch: 'orbits',
     composition: {
       kind: 'stack',
       backdrop: {

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { AnchorLink, RestoreAnchor } from '@/lib/components/AnchorLink';
 import NowEntryView from '@/lib/components/NowEntryView';
 import FutureButton from '@/lib/components/FutureButton';
 import PrefetchRoutes from '@/lib/components/PrefetchRoutes';
@@ -32,18 +32,20 @@ export default function NowPage() {
         </>
       )}
       <RevealController />
+      <RestoreAnchor />
 
-      <header className={styles.head} data-reveal>
+      <header className={styles.head} data-reveal data-anchor="head">
         <h1 className={styles.title}>Now</h1>
         <span className="eyebrow">Updated {NOW.label}</span>
         {previous && (
-          <Link
-            className={`${styles.headPrev} ${styles.prev} glass`}
+          <AnchorLink
+            className={`${styles.headPrev} ${styles.prev} panel`}
+            data-snap-w
             href={`/then/${previous.period}`}
           >
             <ArrowLeft />
             {previous.label}
-          </Link>
+          </AnchorLink>
         )}
       </header>
       <p className={styles.lede}>
@@ -52,15 +54,16 @@ export default function NowPage() {
 
       <NowEntryView entry={NOW} />
 
-      <nav className={styles.foot} data-reveal>
+      <nav className={styles.foot} data-reveal data-anchor="foot">
         {previous ? (
-          <Link
-            className={`${styles.footPrev} ${styles.prev} glass`}
+          <AnchorLink
+            className={`${styles.footPrev} ${styles.prev} panel`}
+            data-snap-w
             href={`/then/${previous.period}`}
           >
             <ArrowLeft />
             {previous.label}
-          </Link>
+          </AnchorLink>
         ) : (
           <span />
         )}

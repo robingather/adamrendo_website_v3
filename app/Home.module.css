@@ -1,306 +1,524 @@
-/* ---------- layout scaffold ---------- */
+/* ---------- layout scaffold ----------
+   Everything here is in whole 24px cells: column widths, gaps, margins and
+   line heights. See the grid notes in app/globals.css. */
 .hero,
 .section {
-  max-width: var(--page-max);
+  width: var(--col-wide);
   margin: 0 auto;
-  padding: 0 var(--gutter);
 }
 
+/* text | 72px gap | 432px portrait (18 cells) */
 .hero {
   display: grid;
-  grid-template-columns: 1fr 460px;
-  gap: clamp(2rem, 6vw, 3.75rem);
+  grid-template-columns: 1fr 432px;
+  column-gap: 72px;
   align-items: center;
-  padding-top: clamp(3.5rem, 9vw, 4.75rem);
+  padding-top: 72px;
 }
 
 .section {
   margin-top: var(--section-gap);
 }
 
+/* a drawing title: detail callout, then the title written on a heavy rule
+   that runs to the edge of the column, with the note on the line below.
+   Callout 48 + title 48 + note 24 = three rows, then one row of air */
+/* the callout circle sits on the middle of the whole heading (title and its
+   line below), not on the title alone */
 .sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.headText {
+  position: relative;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
-  margin-bottom: 26px;
 }
 
-.sectionHead h2 {
-  font-size: clamp(1.6rem, 4vw, 1.875rem);
+.headText h2 {
+  --lh: 48px;
+  align-self: stretch;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+}
+
+/* the rule, on the grid line under the title (under its last line when it
+   wraps). The h2 is dropped by --nudge, so the rule takes that back to sit on
+   the unmoved box's bottom edge. */
+.headText h2::after {
+  content: "";
+  transform-origin: left center;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--nudge) - 2px);
+  height: 2px;
+  background: var(--ink);
+}
+
+/* the heading rule is ruled in, left to right, as the head reveals */
+.sectionHead:global(.is-revealed) .headText h2::after {
+  animation: rule-in 0.6s cubic-bezier(0.45, 0.05, 0.3, 1) var(--ink-delay, 0ms) both;
+}
+
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 .moreLink {
-  font-size: 15px;
+  position: relative;
+  top: var(--nudge);
+  line-height: 24px;
+}
+
+.headText > :global(.eyebrow) {
+  --lh: 24px;
+}
+
+.moreLink {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--accent);
+  --link-ul: var(--accent);
   white-space: nowrap;
 }
 
 /* ---------- hero ---------- */
 .headline {
-  margin: 22px 0 0;
+  --lh: 72px;
+  margin: 0;
   font-weight: 500;
-  font-size: clamp(2.6rem, 7vw, 5.25rem);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.6rem, 6.4vw, 4.75rem);
+  letter-spacing: -0.04em;
 }
 
-.headline em {
-  font-style: italic;
-  font-weight: 400;
+.headline span {
   color: var(--accent);
 }
 
 .intro {
-  margin: 30px 0 0;
-  max-width: 520px;
+  margin: 24px 0 0;
+  max-width: 528px;
   font-size: 17px;
-  line-height: 1.75;
   color: var(--ink-soft);
 }
 
+/* two cells tall; width follows the asset's 4.39 ratio */
+.signature {
+  display: block;
+  width: auto;
+  height: 48px;
+  aspect-ratio: 1800 / 410;
+  opacity: 0.9;
+}
+
+:root[data-theme="dark"] .signature {
+  filter: invert(1);
+}
+
+/* the hero drawing: no frame, large and loose on the graph paper, running
+   on past the column and down behind the first section heading. The column
+   keeps a 432px square so the hero text still centres on it. Graphite is
+   multiplied into the paper (the grid shows through it); on the dark
+   blueprint it turns to white chalk instead. */
 .heroPortrait {
   position: relative;
-}
-
-.portraitGlow {
-  position: absolute;
-  inset: -22px;
-  border-radius: 20px;
-  background: radial-gradient(ellipse at 30% 20%,
-      rgba(255, 220, 164, 0.8),
-      rgba(255, 214, 150, 0) 70%);
-  filter: blur(24px);
-}
-
-/* dusk: swap the warm gold bloom for a muted warm tan sampled from pf_real, so
-   the highlight reads as shadow-lit, not sunlit */
-:root[data-theme="dark"] .portraitGlow {
-  background: radial-gradient(ellipse at 30% 20%,
-      rgba(120, 98, 72, 0.8),
-      rgba(120, 98, 72, 0) 70%);
-}
-
-/* portrait = faded, grained ghost of the full photo with the cut-out subject
-   floating in front at full strength */
-.heroPortrait {
   aspect-ratio: 1 / 1;
 }
 
-/* ghost, grain and subject are the exact same box — identical position, size
-   and fit — so the cut-out lands pixel-for-pixel over its faded self */
-.portraitGhost,
-.portraitSubject,
-.portraitGrain {
+/* the box: position and pointer only. No z-index, so it is no stacking
+   context and .heroArt inside blends with the page grid */
+.heroDrawing {
+  position: absolute;
+  /* the flower's ink fills the middle half of its square (x 26-74%,
+     y 9-89%): an 840px square puts a ~670px tall rose on the column's
+     centre, from just under the nav down past the first section's rule,
+     stopping short of the first project sheet */
+  left: calc(50% - 492px);
+  top: -96px;
+  width: 840px;
+  max-width: none;
+  height: 840px;
+  pointer-events: none;
+}
+
+.heroArt {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme="dark"] .heroArt {
+  filter: invert(1) grayscale(1);
+  mix-blend-mode: screen;
+}
+
+/* ---------- the WIP portal (app/HeroDrawing.tsx) ----------
+   The finished drawing and its work-in-progress shot are stacked; a circle
+   at the cursor (--px, --py) cuts the finished one away and lets the WIP
+   through. The two are composited inside .heroArt, which does the
+   blending with the page. --portal-r grows from 0 when the portal opens. */
+@property --portal-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.heroFinal,
+.heroWip {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: var(--r-hero);
+  object-fit: contain;
 }
 
-/* faded, softened copy of the full photo — a glass-bordered card the crisp
-   subject sits on */
-.portraitGhost {
-  object-fit: cover;
-  object-position: center;
-  opacity: 0.42;
-  filter: blur(2px) saturate(0.82) contrast(0.96);
-  border: 2px solid var(--veil-strong);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+.hasPortal {
+  --portal-r: 0px;
+  transition: --portal-r 0.35s cubic-bezier(0.3, 0, 0.2, 1);
 }
 
-/* sits between the ghost and the subject, so it textures only the faded
-   background layer — the cut-out subject on top stays crisp */
-.portraitGrain {
-  opacity: 0.9;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 110px 110px;
+@media (hover: hover) {
+  .hasPortal {
+    pointer-events: auto;
+  }
 }
 
-:root[data-theme="dark"] .portraitGrain {
-  mix-blend-mode: soft-light;
-  opacity: 0.55;
+.hasPortal[data-portal] {
+  --portal-r: 132px;
 }
 
-/* rose-tinted ghost (pf_real_peach) in light, neutral warm ghost (pf_real) in
-   dark — both are in the DOM, CSS picks one per data-theme */
-.portraitGhostDark {
-  display: none;
+.hasPortal .heroFinal {
+  -webkit-mask-image: radial-gradient(circle var(--portal-r) at var(--px, 50%) var(--py, 50%),
+      transparent 98%, #000 100%);
+  mask-image: radial-gradient(circle var(--portal-r) at var(--px, 50%) var(--py, 50%),
+      transparent 98%, #000 100%);
 }
 
-:root[data-theme="dark"] .portraitGhostLight {
-  display: none;
+.heroWip {
+  -webkit-mask-image: radial-gradient(circle var(--portal-r) at var(--px, 50%) var(--py, 50%),
+      #000 98%, transparent 100%);
+  mask-image: radial-gradient(circle var(--portal-r) at var(--px, 50%) var(--py, 50%),
+      #000 98%, transparent 100%);
 }
 
-:root[data-theme="dark"] .portraitGhostDark {
-  display: block;
-}
-
-/* dusk: sink the faded full photo further back and cut the white edging */
-:root[data-theme="dark"] .portraitGhost {
-  opacity: 0.24;
-  border-color: rgba(255, 244, 228, 0.14);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-}
-
-.portraitSubject {
-  object-fit: cover;
-  object-position: center;
-  filter: drop-shadow(0 30px 46px rgba(var(--shadow-warm-rgb), 0.45)) drop-shadow(0 8px 16px rgba(var(--shadow-warm-rgb), 0.3));
-}
-
-/* deeper, blacker cast under the cut-out so it still detaches on the dark ground */
-:root[data-theme="dark"] .portraitSubject {
-  filter: drop-shadow(0 34px 52px rgba(0, 0, 0, 0.72)) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
-}
-
-/* signature sits in the hero text column now; the asset is black, so it reads
-   as-is on the light paper and gets inverted to ink-white on the dusk ground */
-.signature {
-  display: block;
-  margin-top: 16px;
-  width: clamp(170px, 22vw, 215px);
-  height: auto;
-  opacity: 0.92;
-  filter: drop-shadow(0 2px 10px rgba(var(--shadow-ink-rgb), 0.3));
-}
-
-:root[data-theme="dark"] .signature {
-  filter: invert(1) drop-shadow(0 2px 10px rgba(var(--shadow-ink-rgb), 0.55));
-}
-
-.seat {
+/* the portal's rim, drawn in ink, with a note on it */
+.portalRing {
   position: absolute;
-  right: -18px;
-  bottom: -18px;
-  padding: 12px 18px;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-size: 16px;
-  /* project-card .glass fill, plus a faint flat wash under it so the label
-     reads a touch more solid over the busy portrait */
-  background: linear-gradient(rgba(255, 250, 242, 0.16), rgba(255, 250, 242, 0.16)),
-    var(--glass-bg);
+  left: var(--px, 50%);
+  top: var(--py, 50%);
+  width: calc(var(--portal-r) * 2);
+  height: calc(var(--portal-r) * 2);
+  translate: -50% -50%;
+  /* faint rim, but the label it carries stays at full strength */
+  border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
 }
 
-:root[data-theme="dark"] .seat {
-  background: linear-gradient(rgba(24, 20, 32, 0.22), rgba(24, 20, 32, 0.22)),
-    var(--glass-bg);
+.hasPortal[data-portal] .portalRing {
+  opacity: 1;
 }
 
+.portalLabel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 8px;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tag-ink);
+  background: var(--tag-bg);
+  padding: 0 6px 0 0;
+}
+
+/* the sheet number: the darker end of the blue tag */
+.portalTag {
+  margin-right: 6px;
+  padding: 0 6px;
+  background: rgba(var(--shadow-ink-rgb), 0.35);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hasPortal {
+    transition: none;
+  }
+}
+
+/* ---------- pencil shavings (lib/components/Shaving) ----------
+   Dropped in the page margins, partly under the column's edge, as if swept
+   off the desk. Each sits behind its section's content. Their offsets track
+   the real margin (--margin, column 1200px wide wherever they show), so on a
+   narrow desktop they move in rather than off the screen. */
+.hero,
+.section {
+  --margin: calc((100vw - 1200px) / 2);
+}
+
+.hero {
+  position: relative;
+}
+
+/* the hero is not a stacking context (its drawing blends into the page
+   grid), so -1 would drop this one under the body's grid: it sits at 0 */
+.hero .shaveHero {
+  z-index: 0;
+  left: max(12px - var(--margin), -228px);
+  top: 24px;
+  width: 132px;
+  --turn: -24deg;
+}
+
+/* the cluster sits centred in the right margin, clear of the sheets, and
+   only where that margin is wide enough to leave it room */
+.shaveWork {
+  right: calc((var(--margin) - 200px) / -2 - 200px);
+  top: 300px;
+  width: 200px;
+  --turn: 14deg;
+}
+
+@media (max-width: 1720px) {
+  .shaveWork {
+    display: none;
+  }
+}
+
+.shaveNow {
+  left: max(12px - var(--margin), -212px);
+  top: 96px;
+  width: 140px;
+  --turn: 128deg;
+}
+
+.shaveStories {
+  right: max(12px - var(--margin), -204px);
+  top: 24px;
+  width: 116px;
+  --turn: -70deg;
+}
+
+/* the hero text and every later section paint above the drawing */
+.hero > :first-child,
+.section {
+  position: relative;
+  z-index: 1;
+}
+
+/* the byline: portrait and signature on one two-cell row */
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* a round frame, hatched in fine diagonal ink lines behind the cut-out */
+.bylinePhoto {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--ink);
+  background: repeating-linear-gradient(-45deg,
+      color-mix(in srgb, var(--ink) 45%, transparent) 0 1px,
+      transparent 1px 4px);
+}
+
+.bylinePhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: var(--portrait-filter);
+}
+
+/* an annotation tag pinned over the portrait's bottom-right corner, one cell
+   out each way */
 /* ---------- work ---------- */
 .projectStack {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 24px;
 }
 
-/* ---------- now + latest drawing ---------- */
+/* ---------- now + latest drawing ----------
+   two equal columns with a two-cell gap: (W - 48) / 2 is whole cells for any
+   column W of even cells */
 .twoUp {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 26px;
+  gap: 48px;
   align-items: stretch;
 }
 
 .nowCard {
   display: flex;
   flex-direction: column;
-  padding: clamp(1.75rem, 4vw, 2.125rem);
+  padding: 24px 48px;
 }
 
 .nowCardHead {
   display: flex;
-  align-items: baseline;
   justify-content: flex-end;
 }
 
 .nowMini {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-left: 2rem;
-  padding-right: 0.5rem;
-  padding-bottom: 48px;
-  font-size: 20px;
-  line-height: 1.7;
-  height: 100%;
+  margin: 24px 0 0;
+  padding: 0 0 0 24px;
+  font-size: 18px;
   color: var(--ink-soft);
+  list-style: square;
 }
 
-.nowMini li {
-  margin: 4px 0;
+.nowMini li + li {
+  margin-top: 24px;
 }
 
+.nowMini li::marker {
+  color: var(--accent);
+}
+
+/* pinned to the bottom of the card; the card height is whole cells (GridSnap)
+   so the auto margin is too */
 .nowLink {
-  display: inline-block;
+  /* the swipe covers the words, not the padding above them */
+  --mk-top: 23px;
+  display: block;
+  /* only as wide as its words, so the underline fits them */
+  align-self: flex-start;
   margin-top: auto;
-  padding-top: 20px;
-  font-size: 14px;
+  padding-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 24px;
+  position: relative;
+  top: var(--nudge);
 }
 
+/* no frame: the drawing sits straight on the paper, pointed out by a
+   handwritten "latest drawing" and a pen arrow */
 .latestDrawing {
   position: relative;
-  border-radius: var(--r-panel);
-  overflow: hidden;
-  min-height: 320px;
-  box-shadow: 0 30px 64px -42px rgba(var(--shadow-warm-rgb), 0.7);
+  min-height: 336px;
 }
 
 .latestImg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 26%;
   display: block;
-  filter: sepia(0.22) contrast(1.03);
+  filter: var(--art-filter);
 }
 
 .latestTint {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background: var(--art-tint);
+  mix-blend-mode: var(--art-blend);
 }
 
-/* same eyebrow as "August 2026" — plain text, inset to match the Now card's
-   padding */
-.latestLabel {
+/* corner tag: right edge on the frame, width rounded to cells by GridSnap,
+   so its left and bottom rules land on grid lines */
+/* the note sits at the bottom right; the arrow rises from it up and to the
+   left, stopping short of the drawing */
+.latestNote {
   position: absolute;
-  top: clamp(1.4rem, 3.4vw, 1.8rem);
-  right: clamp(1.4rem, 3.4vw, 1.8rem);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--eyebrow);
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  --note-size: 30px;
+  transform: rotate(-3deg);
+  transform-origin: right bottom;
 }
 
-/* ---------- drawings ---------- */
+.latestArrow {
+  position: absolute;
+  right: 132px;
+  bottom: 36px;
+  z-index: 1;
+  width: 96px;
+  height: 72px;
+  /* HandArrow points down-right; turned, it points up-left */
+  transform: rotate(180deg);
+}
+
+/* a paperless drawing sits straight on the sheet: no tint, and the whole
+   piece shown (contain) rather than cropped */
+.latestBare .latestImg {
+  object-fit: contain;
+}
+
+.latestBare .latestTint {
+  display: none;
+}
+
+/* ---------- drawings: a ruled table of plates ----------
+   Four columns of whole cells, no gap: the cells share their rules (drawn
+   opaque, see --edge-cell). Every plate sits one cell in from its cell's
+   edges. 50 cells at full width do not split in four: the outer columns are
+   a rounded quarter, the middle two share the rest (12 / 13 / 13 / 12). */
 .drawingGrid {
+  --cols: 4;
   display: grid;
+  container-type: inline-size;
   grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns:
+    round(down, 25% + 0.05px, 24px)
+    1fr
+    1fr
+    round(down, 25% + 0.05px, 24px);
+}
+
+/* every plate is the size of an outer column's plate, centred in its cell,
+   so the wider middle column does not push its caption a row lower */
+@supports (width: round(down, 1cqw, 24px)) {
+  .drawingThumb {
+    width: round(nearest, round(down, 100cqw / var(--cols) + 0.05px, 24px) - 48px, 24px);
+    margin-inline: auto;
+  }
 }
 
 .dItem {
   position: relative;
+  padding: 24px;
+  box-shadow: var(--edge-cell);
 }
 
 .drawingThumb {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: var(--r-thumb);
   overflow: hidden;
   will-change: transform;
-  /* glassy border — translucent, not a solid white line */
-  border: 2px solid rgba(255, 250, 242, 0.38);
-  box-shadow: 0 24px 50px -34px rgba(var(--shadow-warm-rgb), 0.85),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
+  background: var(--mat);
 }
 
 .drawingThumbImg {
@@ -308,98 +526,89 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: sepia(0.22) contrast(1.03);
+  filter: var(--art-filter);
 }
 
-/* warm wash, same as the "latest drawing" tile */
 .drawingThumbTint {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: var(--art-tint);
+  mix-blend-mode: var(--art-blend);
 }
 
-/* ---------- stories ---------- */
-.storyGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+/* a bare drawing (paper cut away) sits straight on the sheet: no mat, no
+   tint, no waft lift shadow; it gets a sheet behind it only while zoomed.
+   Same rules as .bare on /drawings. */
+.thumbBare .drawingThumb {
+  background: transparent;
+  box-shadow: none !important;
+  transition: background-color 0.55s ease;
 }
 
-.storyCard {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 28px;
-  color: var(--ink);
+.thumbBare .drawingThumbTint {
+  display: none;
 }
 
-.storyCard:hover {
-  text-decoration: none;
-}
-
-.storyCard .storyRead {
-  margin-top: auto;
-  padding-top: 8px;
-}
-
-.storyTitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 3.5vw, 1.75rem);
-  line-height: 1.25;
-}
-
-.storyBlurb {
-  margin: 0;
-  max-width: 60ch;
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: var(--ink-soft);
-}
-
-.storyRead {
-  font-size: 14px;
-  color: var(--accent);
+.thumbBare .drawingThumb[data-zoomed] {
+  background: var(--paper);
+  outline: 1px solid var(--line);
 }
 
 /* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr 336px;
+    column-gap: 48px;
+  }
+}
+
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
+    padding-top: 48px;
   }
 
   .heroPortrait {
     order: -1;
-    max-width: 420px;
+    width: min(100%, 384px);
+    margin-bottom: 48px;
   }
 
-  .storyGrid {
-    grid-template-columns: 1fr;
+  .heroDrawing {
+    left: -24px;
+    top: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% + 48px);
   }
 
   .twoUp {
     grid-template-columns: 1fr;
   }
 
-  .latestDrawing {
-    height: 300px;
+  .drawingGrid {
+    --cols: 2;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, round(down, 50% + 0.05px, 24px));
   }
 
-  .drawingGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .section {
+    margin-top: 96px;
   }
 }
 
 @media (max-width: 520px) {
   .drawingGrid {
+    --cols: 1;
     grid-template-columns: 1fr;
+    grid-template-columns: round(down, 100% + 0.05px, 24px);
   }
 
-  .drawingThumb {
-    height: 300px;
+  .sectionHead {
+    gap: 24px;
   }
 
-  .seat {
-    right: 0;
+  .nowCard {
+    padding: 24px;
   }
 }

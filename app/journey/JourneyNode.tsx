@@ -2,7 +2,7 @@ import Image from 'next/image';
 import type { JourneyNode as Node, JourneyMedia } from '@/lib/types';
 import styles from './Journey.module.css';
 
-const MEDIA_SIZES = '(max-width: 760px) calc(100vw - 3rem), 460px';
+const MEDIA_SIZES = '(max-width: 760px) calc(100vw - 3rem), 384px';
 
 function Media({ media }: { media: JourneyMedia }) {
   return (
@@ -14,6 +14,7 @@ function Media({ media }: { media: JourneyMedia }) {
         height={media.height}
         sizes={MEDIA_SIZES}
         className={styles.image}
+        data-snap
         data-journey-zoom=""
         data-full={media.src}
       />
@@ -61,7 +62,7 @@ export default function JourneyNode({
       data-reveal-delay={delay}
     >
       <span className={styles.marker} aria-hidden="true" />
-      <div className={`${styles.card} glass`}>
+      <div className={`${styles.card} panel`}>
         {(node.date || node.kind === 'release') && (
           <div className={styles.meta}>
             {node.date && (

@@ -1,7 +1,7 @@
 .wrap {
-  max-width: 900px;
+  width: var(--col-mid);
   margin: 0 auto;
-  padding: clamp(2.5rem, 7vw, 3.75rem) var(--gutter) 0;
+  padding-top: 72px;
 }
 
 .back {
@@ -9,37 +9,37 @@
   font-size: 14px;
 }
 
-/* ---------- head: portrait beside the lede ---------- */
+/* ---------- head: lede beside a nine-cell portrait ---------- */
 .head {
   display: grid;
-  grid-template-columns: 1fr 220px;
-  gap: clamp(1.5rem, 5vw, 3rem);
-  align-items: center;
-  margin-bottom: clamp(2.5rem, 7vw, 3.75rem);
+  grid-template-columns: 1fr 216px;
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 48px;
 }
 
 .title {
-  margin: 12px 0 0;
-  font-weight: 400;
-  font-size: clamp(2.2rem, 7vw, 3.4rem);
-  letter-spacing: -0.022em;
-  line-height: 1.05;
+  --lh: 72px;
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 6vw, 3.25rem);
+  letter-spacing: -0.03em;
 }
 
 .lede {
-  margin: 22px 0 0;
+  margin: 24px 0 0;
+  --k: 0.335;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
-  line-height: 1.55;
+  font-size: 19px;
+  letter-spacing: -0.01em;
   color: var(--ink-soft);
 }
 
 .portrait {
   position: relative;
   aspect-ratio: 1 / 1;
-  border-radius: var(--r-panel);
   overflow: hidden;
-  box-shadow: 0 30px 60px -34px rgba(var(--shadow-warm-rgb), 0.7);
+  box-shadow: var(--edge-ink);
 }
 
 .portraitImg {
@@ -47,21 +47,14 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  filter: var(--portrait-filter);
 }
 
-.portraitTint {
-  position: absolute;
-  inset: 0;
-  background: var(--art-tint);
-  pointer-events: none;
-}
-
-/* ---------- prose ---------- */
+/* ---------- prose, two cells in from the panel's rules ---------- */
 .body {
-  padding: clamp(1.75rem, 5vw, 3rem);
+  padding: 48px;
   font-family: var(--font-body);
-  font-size: 16.5px;
-  line-height: 1.75;
+  font-size: 16px;
   color: var(--ink-deep);
 }
 
@@ -74,16 +67,28 @@
 }
 
 .body p {
-  margin: 0 0 1.15em;
+  margin: 0 0 24px;
   max-width: 64ch;
 }
 
+/* section title on a rule: two cells, two blank cells above */
 .body h2 {
+  --lh: 48px;
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.35rem, 3.2vw, 1.6rem);
+  font-weight: 500;
+  font-size: 24px;
   letter-spacing: -0.015em;
-  margin: 2.4em 0 0.7em;
+  margin: 48px 0 24px;
+}
+
+.body h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(48px - var(--nudge));
+  height: 1px;
+  background: var(--line);
 }
 
 .body a {
@@ -92,29 +97,30 @@
 }
 
 /* a line that carries more weight than the paragraphs around it */
-.pull {
-  margin: 2em 0;
-  padding-left: 20px;
-  border-left: 2px solid var(--accent);
+.body .pull {
+  --k: 0.335;
+  margin: 48px 0;
+  padding-left: 24px;
+  box-shadow: inset 3px 0 0 var(--accent);
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.4vw, 1.3rem);
-  line-height: 1.5;
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
 
 /* ---------- the credo ---------- */
 .credo {
   list-style: none;
-  margin: 0 0 1.15em;
+  margin: 0 0 24px;
   padding: 0;
   counter-reset: credo;
 }
 
 .credo li {
-  position: relative;
   counter-increment: credo;
-  margin: 0 0 1.3em;
-  padding-left: 44px;
+  margin: 0 0 24px;
+  padding-left: 48px;
   max-width: 64ch;
 }
 
@@ -122,7 +128,7 @@
   content: counter(credo, decimal-leading-zero);
   position: absolute;
   left: 0;
-  top: 0.28em;
+  top: 0;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.14em;
@@ -137,50 +143,52 @@
 
 /* ---------- closing ---------- */
 .close {
-  margin: clamp(2rem, 5vw, 2.75rem) 0 0;
+  margin: 48px 0 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  font-size: 15px;
-  color: var(--muted-2);
+  gap: 24px;
 }
 
 .closeCta {
-  padding: 13px 24px;
-  border-radius: var(--r-pill);
-  background: var(--veil-weak);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  border: 1px solid var(--veil-strong);
-  color: var(--ink);
-  font-size: 14.5px;
-  font-weight: 500;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  background: var(--panel);
+  box-shadow: var(--edge);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .closeCta:hover {
   text-decoration: none;
-  background: var(--veil-strong);
-}
-
-.flourish {
-  font-family: var(--font-display);
-  font-style: italic;
-  color: var(--brand-sub);
+  background: var(--card-face);
 }
 
 @media (max-width: 720px) {
+  .wrap {
+    padding-top: 48px;
+  }
+
   .head {
     grid-template-columns: 1fr;
   }
 
   .portrait {
-    max-width: 200px;
+    width: 192px;
     order: -1;
+  }
+
+  .body {
+    padding: 24px;
   }
 
   /* no scroll-reveal on mobile: show the article straight away */
