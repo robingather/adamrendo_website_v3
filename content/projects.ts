@@ -12,7 +12,7 @@ export const PROJECTS: Project[] = [
     logoFit: 'contain',
     kicker: "Writing tracker - web-app",
     tagline:
-      "Authorlytica is a writing tracker that turns daily word counts into streaks, graphs, and more analytics. See what kind of writer you are, cheer on friends, and find the motivation to finish your book. So far over 400 writers have tracked more than 4 million words.",
+      "Authorlytica is a writing tracker that turns daily word counts into streaks, graphs, and more analytics. See what kind of writer you are, cheer on friends, and find the motivation to finish your book. So far over 700 writers have tracked more than 8 million words.",
     body: [
       'A writing companion app turns your daily effort into visible momentum.',
       'Track writing sessions, streaks, and progress through clean graphs, beating personal bests, and achieving milestones. No installs. No setup. Works everywhere.',

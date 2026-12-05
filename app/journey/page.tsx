@@ -3,7 +3,7 @@ import Link from 'next/link';
 import RevealController from '@/lib/components/RevealController';
 import JourneyNode from './JourneyNode';
 import JourneyZoom from './JourneyZoom';
-import { ArrowLeft, ArrowRight, ExternalIcon } from '@/lib/components/icons';
+import { ArrowRight, ExternalIcon } from '@/lib/components/icons';
 import { JOURNEY } from '@/content/journey';
 import styles from './Journey.module.css';
 
@@ -22,19 +22,9 @@ export default function JourneyPage() {
       <RevealController />
       <JourneyZoom />
 
-      <p className={styles.back}>
-        <Link href="/">
-          <ArrowLeft />
-          Home
-        </Link>
-      </p>
 
       <header className={styles.head} data-reveal>
-        <div>
-          <div className="eyebrow">Journey</div>
-          <h1 className={styles.pageTitle}>The story so far</h1>
-        </div>
-        <span className={styles.count}>2023 to now</span>
+        <h1 className={styles.pageTitle}>The story so far</h1>
       </header>
 
       <p className={styles.lede}>

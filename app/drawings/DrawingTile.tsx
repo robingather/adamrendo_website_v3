@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { Flip } from '@/lib/components/icons';
 import type { Drawing } from '@/lib/types';
+import { drawingCode, drawingTilt } from '@/content/drawings';
 import styles from './Drawings.module.css';
 
 /** ms a turned-over tile waits, cursor gone, before turning back on its own */
@@ -30,12 +31,9 @@ const TILE_SIZES =
  */
 export default function DrawingTile({
   drawing,
-  number,
   priority = false,
 }: {
   drawing: Drawing;
-  /** plate number in the set, 1-based, shown in the caption */
-  number: number;
   /** set on the first row: those tiles are the LCP and must not lazy-load */
   priority?: boolean;
 }) {
@@ -43,6 +41,9 @@ export default function DrawingTile({
   const [hovered, setHovered] = useState(false);
   const wip = drawing.wip;
   const matClass = drawing.bare ? `${styles.mat} ${styles.bare}` : styles.mat;
+  /* on the wall, each sheet hangs a little crooked (ignored by the ruled
+     table and the bare style) */
+  const hang = { '--hang': `${drawingTilt(drawing.title)}deg` } as CSSProperties;
 
   // the timer restarts whenever either flag changes, so coming back to the tile
   // cancels the return and leaving again starts a fresh three seconds
@@ -77,11 +78,11 @@ export default function DrawingTile({
   // promoted layer, nothing for the waft to drag around 22 times a frame.
   if (!wip) {
     return (
-      <figure className={matClass} data-reveal>
+      <figure className={matClass} style={hang} data-reveal>
         <div className={`${styles.frame} vignette`} data-waft>
           {front}
         </div>
-        <Caption drawing={drawing} number={number} flipped={false} />
+        <Caption drawing={drawing} flipped={false} />
       </figure>
     );
   }
@@ -92,7 +93,7 @@ export default function DrawingTile({
   const face = `${styles.face} vignette`;
 
   return (
-    <figure className={matClass} data-reveal>
+    <figure className={matClass} style={hang} data-reveal>
       <div
         className={`${styles.frame} ${styles.frameFlip}`}
         data-waft
@@ -141,25 +142,23 @@ export default function DrawingTile({
         </button>
       </div>
 
-      <Caption drawing={drawing} number={number} flipped={flipped} />
+      <Caption drawing={drawing} flipped={flipped} />
     </figure>
   );
 }
 
 function Caption({
   drawing,
-  number,
   flipped,
 }: {
   drawing: Drawing;
-  number: number;
   flipped: boolean;
 }) {
   return (
     <figcaption className={styles.caption}>
       <span className={styles.captionTitle}>
         <span className={styles.plateNo}>
-          Pl. {String(number).padStart(2, '0')}
+          {drawingCode(drawing)}
         </span>
         {drawing.title}
         {flipped ? <span className={styles.wipTag}> in progress</span> : null}

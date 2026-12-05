@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ImprintPage() {
   return (
-    <LegalPage kicker="Legal" title="Imprint">
+    <LegalPage title="Imprint">
       <p>
         <strong>Studio Adam Rendo (Eenmanszaak)</strong>
         <br />

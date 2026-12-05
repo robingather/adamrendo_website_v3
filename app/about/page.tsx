@@ -19,16 +19,9 @@ export default function AboutPage() {
     <article className={styles.wrap}>
       <RevealController />
 
-      <p className={styles.back}>
-        <Link href="/">
-          <ArrowLeft />
-          Home
-        </Link>
-      </p>
 
       <header className={styles.head} data-reveal>
         <div>
-          <div className="eyebrow">About</div>
           <h1 className={styles.title}>Adam Rendo</h1>
           <p className={styles.lede}>
             I'm a European software developer. My favorite thing to do is to take something from nothing to finished, whether it's an app or a drawing. I like making things that delight.

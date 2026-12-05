@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage kicker="Legal" title="Privacy Policy" updated="September 1, 2026">
+    <LegalPage title="Privacy Policy" updated="September 1, 2026">
       <h2>Introduction</h2>
       <p>
         Studio Adam Rendo respects your privacy. This umbrella policy applies to all apps and services that Studio Adam Rendo publishes which don't have their own privacy policy (e.g. Celestial Sounds and the adamrendo.com website).

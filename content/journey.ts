@@ -277,6 +277,13 @@ export const JOURNEY: JourneyNode[] = [
       'I rebuilt the studio website from scratch to match the identity I had been shaping across this whole journey.',
       'It holds the work under one roof: projects, drawings, a monthly logbook, and this roadmap.',
     ],
+    media: {
+      src: '/journey/website-v2.webp',
+      alt: 'The home page of Studio Website 2.0',
+      caption: 'The home page of Studio Website 2.0',
+      width: 2560,
+      height: 1440,
+    },
   },
   {
     kind: 'release',
@@ -295,6 +302,34 @@ export const JOURNEY: JourneyNode[] = [
       width: 1351,
       height: 267,
     },
+  },
+  {
+    kind: 'release',
+    id: 'redesign-again',
+    date: 'November 2026',
+    iso: '2026-11',
+    version: '0.20',
+    title: 'Redesigned, again',
+    body: [
+      'Seven months after the style overhaul, Authorlytica got a new look once more: a calmer home screen, a set of new themes, and a profile page you can decorate.',
+    ],
+    media: {
+      src: '/journey/redesign-020.webp',
+      alt: 'The Authorlytica 0.20 home screen in the default light theme',
+      caption: 'The Authorlytica 0.20 home screen in the default light theme',
+      width: 1920,
+      height: 1080,
+    },
+  },
+  {
+    kind: 'milestone',
+    id: 'site-overhaul',
+    date: 'December 2026',
+    iso: '2026-12',
+    title: 'The studio website, overhauled again',
+    body: [
+      'Three months after 2.0, I rebuilt the studio website once more, this time as a drafting table: graph paper, pencil drawings, and project sheets that unfold like blueprints.',
+    ],
   },
   {
     kind: 'milestone',

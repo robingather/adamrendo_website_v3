@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { ARCHIVE } from '@/content/now';
+import { notePages } from '@/content/notes';
 
 const BASE = 'https://adamrendo.com';
 
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/contact',
     '/then',
+    '/notes',
     '/drawings',
     '/journey',
   ].map(
@@ -47,5 +49,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'yearly' as const,
   }));
 
-  return [...staticRoutes, ...legalRoutes, ...thenRoutes];
+  const noteRoutes = notePages().map((n) => ({
+    url: `${BASE}/notes/${n.slug}/`,
+    lastModified: new Date(`${n.date}T00:00:00Z`),
+    changeFrequency: 'yearly' as const,
+  }));
+
+  return [...staticRoutes, ...legalRoutes, ...thenRoutes, ...noteRoutes];
 }

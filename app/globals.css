@@ -129,6 +129,22 @@
   --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-body: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+
+  /* Notes: a post-it per note, one paper colour per topic. The ink on them is
+     fixed, since the paper stays light in both themes. */
+  --note-book: #f6e27a;
+  --note-film: #f4b6c2;
+  --note-game: #bfe2a8;
+  --note-music: #abd5f2;
+  --note-process: #f7c08a;
+  --note-other: #d6c8ef;
+  --note-ink: #1f242c;
+  --note-ink-soft: rgba(31, 36, 44, 0.62);
+  --note-accent: #2b5797;
+  --note-shadow-rgb: 40, 34, 20;
+  /* the white border of a photo taped to a post-it, and the tape */
+  --note-photo: #fbfaf6;
+  --note-tape: rgba(255, 255, 255, 0.55);
 }
 
 @supports (width: round(down, 100px, 48px)) {
@@ -212,6 +228,15 @@
   --art-tint: #15406f;
   --art-blend: screen;
   --portrait-filter: grayscale(1) contrast(1.1) brightness(1.05);
+
+  /* post-its under the blueprint's dim light: the same papers, a step darker */
+  --note-book: #dcc865;
+  --note-film: #d99dab;
+  --note-game: #a3c78e;
+  --note-music: #8fbcdc;
+  --note-process: #dca673;
+  --note-other: #b9acd6;
+  --note-shadow-rgb: 0, 6, 18;
 }
 
 *,
@@ -506,32 +531,42 @@ img {
   right: -4px;
   bottom: var(--ul-bottom, -6px);
   height: 8px;
-  background: var(--link-ul, currentColor);
+  /* the link's resting colour, not currentColor: on hover the text turns
+     white over the swipe, and the line must stay put */
+  background: var(--link-ul, var(--accent));
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.2 C 30 3.4, 62 6.1, 98 4.3 S 162 3, 198 4.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.2 C 30 3.4, 62 6.1, 98 4.3 S 162 3, 198 4.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center / 100% 100%;
   pointer-events: none;
 }
 
+/* the marker swipe: a fixed stroke shape (slanted chisel ends, softly
+   uneven edges, from the mask) that the ink fills left to right, its
+   leading edge slanted like the pen's tip. The shape never stretches; only
+   the fill moves. */
 .ink-link::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: var(--mk-top, var(--mk-y, -1px)) -5px var(--mk-y, -1px);
-  background: var(--link-marker);
-  /* a marker's ragged ends */
-  clip-path: polygon(0 12%, 100% 0, 99% 88%, 1% 100%);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
+  background: linear-gradient(
+      100deg,
+      var(--link-marker) calc(100% - 12px),
+      transparent
+    )
+    no-repeat 0 0 / 0% 100%;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M5 2.6 C 60 1.2, 140 2.8, 199 1.2 L 196 18.4 C 140 19.2, 62 17.4, 1 19 Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M5 2.6 C 60 1.2, 140 2.8, 199 1.2 L 196 18.4 C 140 19.2, 62 17.4, 1 19 Z'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   pointer-events: none;
 }
 
 @media (hover: hover) {
+  /* the text turns white just behind the ink, not ahead of it */
   .ink-link {
-    transition: color 0.2s ease;
+    transition: color 0.16s ease 0.1s;
   }
 
   .ink-link::before {
-    transition: transform 0.28s cubic-bezier(0.3, 0, 0.2, 1);
+    transition: background-size 0.34s cubic-bezier(0.45, 0, 0.25, 1);
   }
 
   .ink-link:hover {
@@ -539,12 +574,12 @@ img {
   }
 
   .ink-link:hover::before {
-    transform: none;
+    background-size: calc(100% + 14px) 100%;
   }
 }
 
 .ink-link:focus-visible::before {
-  transform: none;
+  background-size: calc(100% + 14px) 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

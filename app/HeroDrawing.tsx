@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Drawing } from "@/lib/types";
 import styles from "./Home.module.css";
+import { drawingCode } from '@/content/drawings';
 
 /* where the flower's ink lies in its square (fractions): the portal opens
    only over the drawing, not over the bare paper around it */
@@ -24,9 +25,8 @@ export default function HeroDrawing({
   drawing: Drawing;
   sizes: string;
 }) {
-  // a drawing-set sheet number from the file name: flower -> FLO-01
-  const slug = drawing.src.split("/").pop()?.split(/[-.]/)[0] ?? "drw";
-  const tag = `${slug.slice(0, 3).toUpperCase()}-01`;
+  // the same catalogue code the drawing carries on /drawings
+  const tag = drawingCode(drawing);
   const ref = useRef<HTMLDivElement>(null);
   const [wanted, setWanted] = useState(false);
   const wip = drawing.wip;

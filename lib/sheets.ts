@@ -4,20 +4,21 @@
  * number is set in one place.
  */
 export interface Sheet {
-  /** sheet number, e.g. "A-03" */
+  /** sheet number, e.g. "P-03" */
   no: string;
   /** sheet title, e.g. "Drawings" */
   title: string;
 }
 
 const SHEETS: Record<string, Sheet> = {
-  '/': { no: 'A-00', title: 'Studio' },
-  '/now': { no: 'A-01', title: 'Now' },
-  '/then': { no: 'A-02', title: 'Then' },
-  '/drawings': { no: 'A-03', title: 'Drawings' },
-  '/journey': { no: 'A-04', title: 'Journey' },
-  '/about': { no: 'A-05', title: 'About' },
-  '/contact': { no: 'A-06', title: 'Contact' },
+  '/': { no: 'P-00', title: 'Studio' },
+  '/now': { no: 'P-01', title: 'Now' },
+  '/then': { no: 'P-02', title: 'Then' },
+  '/notes': { no: 'P-03', title: 'Notes' },
+  '/drawings': { no: 'P-04', title: 'Drawings' },
+  '/journey': { no: 'P-05', title: 'Journey' },
+  '/about': { no: 'P-06', title: 'About' },
+  '/contact': { no: 'P-07', title: 'Contact' },
   '/imprint': { no: 'L-01', title: 'Imprint' },
   '/privacy': { no: 'L-02', title: 'Privacy' },
   '/cookies': { no: 'L-03', title: 'Cookies' },

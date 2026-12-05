@@ -3,22 +3,88 @@ import type { NowEntry } from '@/lib/types';
 /**
  * Newest first. ENTRIES[0] is the live Now page; the rest are the /then archive.
  * Ported from v1: app/now/NowClient.tsx (the live entry) and app/then/data.tsx.
- * 202610 is the live entry (copy of September, to be edited). 202609 is the
- * same content in past tense. The archive continues 202608 -> 202508.
+ * 202612 is the live entry; 202611 and 202610 are archive months. The
+ * archive continues 202609 -> 202508.
  */
 export const ENTRIES: NowEntry[] = [
-  // DRAFT — fill in and delete this comment. ENTRIES[0] is the live /now page,
-  // so whatever is written here is what visitors see. `figure` is optional:
-  // leave it out until there is a real picture for the month.
+  // ENTRIES[0] is the live /now page: whatever is written here is what
+  // visitors see.
+  {
+    period: '202612',
+    label: 'December 2026',
+    // read by the About page ("Currently on repeat / watching / reading")
+    mainArtist: 'Grimes',
+    mainMovie: 'The Double Life of Véronique',
+    mainBook: "Don't Make Me Think",
+    items: [
+      ['Revising how editing and plotting work for Authorlytica v0.21'],
+      ['Watching The Double Life of Véronique (1991)'],
+      ["Reading Don't Make Me Think by Steve Krug (2014)"],
+      [
+        'Listening to ',
+        {
+          text: 'Grimes',
+          href: 'https://www.youtube.com/watch?v=RP-B7N9NNt4&list=RDMM&start_radio=1',
+        },
+        ' and ',
+        {
+          text: 'Ella Boh',
+          href: 'https://www.youtube.com/watch?v=ObWUXRmizjc&list=RDObWUXRmizjc&start_radio=1',
+        },
+      ],
+      ['Going to Germany for Christmas'],
+      ['Celebrating New Year\'s in style'],
+      ['Starting a D&D group'],
+    ],
+    figure: {
+      src: '/now/veronique-cut.webp',
+      cut: true,
+      alt: 'Irène Jacob as Véronique in The Double Life of Véronique (1991)',
+      caption: 'Irène Jacob as Véronique in The Double Life of Véronique (1991)',
+      width: 1920,
+      height: 1080,
+    },
+  },
+  {
+    period: '202611',
+    label: 'November 2026',
+    items: [
+      ["Redesigned Authorlytica's UI again"],
+      ['Watched Moneyball (2011)'],
+      ["Read In Praise of Shadows by Jun'ichirō Tanizaki (1933)"],
+      ['Organized my housewarming'],
+      ['Decided to travel to Georgia next year'],
+      [
+        'Listened to ',
+        {
+          text: 'Isabel LaRosa',
+          href: 'https://www.youtube.com/watch?v=4TVYJAO7vE4',
+        },
+        ' and ',
+        {
+          text: 'Florence Road',
+          href: 'https://open.spotify.com/track/1GZ5KqHOdkU0cZoz1JfQo8?si=8b5c4f73dda940be',
+        },
+      ],
+    ],
+    figure: {
+      src: '/now/moneyball-cut.webp',
+      cut: true,
+      alt: 'Brad Pitt as Billy Beane in Moneyball (2011)',
+      caption: 'Brad Pitt as Billy Beane in Moneyball (2011)',
+      width: 1920,
+      height: 1080,
+    },
+  },
   {
     period: '202610',
     label: 'October 2026',
     items: [
-      ['Releasing Authorlytica v0.19: the Social update part III'],
-      ['Buying a record player and getting into Hi-Fi'],
-      ['Watching the Bear (2022)'],
+      ['Released Authorlytica v0.19: the Social update part III'],
+      ['Bought a record player and got into Hi-Fi'],
+      ['Watched The Bear (2022)'],
       [
-        'Listening to ',
+        'Listened to ',
         {
           text: 'Marilyn Manson',
           href: 'https://www.youtube.com/watch?v=K7l3tIsRM7s&list=RDK7l3tIsRM7s&start_radio=1',
@@ -29,16 +95,16 @@ export const ENTRIES: NowEntry[] = [
           href: 'https://open.spotify.com/track/2JuuDTjgN7FkR6p0QxOuTw?si=913e7b2ef16b4dbe',
         },
       ],
-      ['Taking care of plants and collecting art'],
-      ['Running running running'],
+      ['Took care of plants and collected art'],
+      ['Ran, ran, ran'],
     ],
     figure: {
       src: '/now/thebear-cut.webp',
       cut: true,
-      alt: 'Jeremy Allan White as Carmy in the Bear (2022)',
-      caption: 'Jeremy Allan White as Carmy in the Bear (2022)',
-      width: 1200,
-      height: 675,
+      alt: 'Jeremy Allen White as Carmy in The Bear (2022–2026)',
+      caption: 'Jeremy Allen White as Carmy in The Bear (2022–2026)',
+      width: 1920,
+      height: 1080,
     },
   },
   {
@@ -60,10 +126,10 @@ export const ENTRIES: NowEntry[] = [
     figure: {
       src: '/now/brutalist-cut.webp',
       cut: true,
-      alt: 'Adrien Brody in the Brutalist (2024)',
-      caption: 'Adrien Brody in the Brutalist (2024)',
-      width: 1200,
-      height: 675,
+      alt: 'Adrien Brody as László Tóth in The Brutalist (2024)',
+      caption: 'Adrien Brody as László Tóth in The Brutalist (2024)',
+      width: 1920,
+      height: 1080,
     },
   },
   // DRAFT — fill in and delete this comment.
@@ -91,11 +157,12 @@ export const ENTRIES: NowEntry[] = [
       ['Traveled to Luxembourg City'],
     ],
     figure: {
-      src: '/now/stranding-gray.webp',
-      alt: 'Still from Death Stranding (2019)',
-      caption: 'Still from Death Stranding (2019)',
-      width: 1200,
-      height: 675,
+      src: '/now/stranding-cut.webp',
+      cut: true,
+      alt: 'Léa Seydoux as Fragile in Death Stranding (2019)',
+      caption: 'Léa Seydoux as Fragile in Death Stranding (2019)',
+      width: 1920,
+      height: 1080,
     },
   },
   {
@@ -114,11 +181,12 @@ export const ENTRIES: NowEntry[] = [
       ],
     ],
     figure: {
-      src: '/now/spirited-gray.webp',
-      alt: 'Still from Spirited Away (2001)',
-      caption: 'Still from Spirited Away (2001)',
-      width: 1200,
-      height: 675,
+      src: '/now/spirited-cut.webp',
+      cut: true,
+      alt: 'Rumi Hiiragi as Chihiro in Spirited Away (2001)',
+      caption: 'Rumi Hiiragi as Chihiro in Spirited Away (2001)',
+      width: 1920,
+      height: 1080,
     },
   },
   {
@@ -140,10 +208,10 @@ export const ENTRIES: NowEntry[] = [
     figure: {
       src: '/now/obsession-cut.webp',
       cut: true,
-      alt: 'Inde Navarrette in Obsession (2026)',
-      caption: 'Inde Navarrette in Obsession (2026)',
-      width: 1200,
-      height: 675,
+      alt: 'Inde Navarrette as Nikki Freeman in Obsession (2026)',
+      caption: 'Inde Navarrette as Nikki Freeman in Obsession (2026)',
+      width: 1920,
+      height: 1080,
     },
   },
   {
@@ -167,8 +235,8 @@ export const ENTRIES: NowEntry[] = [
       cut: true,
       alt: 'Ralph Fiennes as Cardinal Lawrence in Conclave (2024)',
       caption: 'Ralph Fiennes as Cardinal Lawrence in Conclave (2024)',
-      width: 1200,
-      height: 675,
+      width: 1920,
+      height: 1080,
     },
   },
   {
@@ -198,8 +266,8 @@ export const ENTRIES: NowEntry[] = [
       cut: true,
       alt: 'Joaquin Phoenix as Napoleon in Napoleon (2023)',
       caption: 'Joaquin Phoenix as Napoleon in Napoleon (2023)',
-      width: 1200,
-      height: 675,
+      width: 1920,
+      height: 1080,
     },
   },
   {
@@ -224,8 +292,8 @@ export const ENTRIES: NowEntry[] = [
       cut: true,
       alt: 'Brad Pitt as Joe Black in Meet Joe Black (1998)',
       caption: 'Brad Pitt as Joe Black in Meet Joe Black (1998)',
-      width: 1200,
-      height: 675,
+      width: 1920,
+      height: 1080,
     },
   },
   {
@@ -252,10 +320,10 @@ export const ENTRIES: NowEntry[] = [
     figure: {
       src: '/now/madmen-cut.webp',
       cut: true,
-      alt: 'Jon Hamm as Don Draper in Mad Men (2007)',
-      caption: 'Jon Hamm as Don Draper in Mad Men (2007)',
-      width: 1200,
-      height: 675,
+      alt: 'Jon Hamm as Don Draper in Mad Men (2007–2015)',
+      caption: 'Jon Hamm as Don Draper in Mad Men (2007–2015)',
+      width: 1920,
+      height: 1080,
     },
   },
   {
@@ -284,8 +352,8 @@ export const ENTRIES: NowEntry[] = [
       cut: true,
       alt: 'Maggie Gyllenhaal as Lee Holloway in Secretary (2002)',
       caption: 'Maggie Gyllenhaal as Lee Holloway in Secretary (2002)',
-      width: 1200,
-      height: 675,
+      width: 1920,
+      height: 1080,
     },
   },
   {
@@ -319,11 +387,12 @@ export const ENTRIES: NowEntry[] = [
       ['Tried not to freeze to death'],
     ],
     figure: {
-      src: '/now/succession-gray.webp',
-      alt: 'Kendall Roy and his dad in Succession',
-      caption: 'Kendall Roy and his dad in Succession',
+      src: '/now/succession-cut.webp',
+      cut: true,
+      alt: 'Jeremy Strong as Kendall Roy in Succession (2018–2023)',
+      caption: 'Jeremy Strong as Kendall Roy in Succession (2018–2023)',
       width: 1920,
-      height: 1295,
+      height: 1080,
     },
   },
   {
@@ -353,10 +422,10 @@ export const ENTRIES: NowEntry[] = [
     figure: {
       src: '/now/conjuring-cut.webp',
       cut: true,
-      alt: 'Mia Tomlinson in The Conjuring: Last Rites (2025)',
-      caption: 'Mia Tomlinson in The Conjuring: Last Rites (2025)',
+      alt: 'Mia Tomlinson as Judy Warren in The Conjuring: Last Rites (2025)',
+      caption: 'Mia Tomlinson as Judy Warren in The Conjuring: Last Rites (2025)',
       width: 1920,
-      height: 1295,
+      height: 1080,
     },
   },
   {
@@ -385,11 +454,12 @@ export const ENTRIES: NowEntry[] = [
       ['Tracked my time'],
     ],
     figure: {
-      src: '/now/lost_in_translation-gray.webp',
-      alt: 'Sofia Coppola and Bill Murray shooting Lost in Translation (2003)',
-      caption: 'Sofia Coppola and Bill Murray, Lost in Translation (2003)',
+      src: '/now/lost_in_translation-cut.webp',
+      cut: true,
+      alt: 'Scarlett Johansson as Charlotte in Lost in Translation (2003)',
+      caption: 'Scarlett Johansson as Charlotte in Lost in Translation (2003)',
       width: 1920,
-      height: 1295,
+      height: 1080,
     },
   },
   {
@@ -419,8 +489,8 @@ export const ENTRIES: NowEntry[] = [
     figure: {
       src: '/now/detachment-cut.webp',
       cut: true,
-      alt: 'Adrien Brody in Detachment (2011)',
-      caption: 'Adrien Brody, Detachment (2011)',
+      alt: 'Adrien Brody as Henry Barthes in Detachment (2011)',
+      caption: 'Adrien Brody as Henry Barthes in Detachment (2011)',
       width: 1920,
       height: 1080,
     },
@@ -463,10 +533,10 @@ export const ENTRIES: NowEntry[] = [
     figure: {
       src: '/now/possession-cut.webp',
       cut: true,
-      alt: 'Isabelle Adjani in Possession (1981)',
-      caption: 'Isabelle Adjani, Possession (1981)',
-      width: 1200,
-      height: 751,
+      alt: 'Isabelle Adjani as Anna in Possession (1981)',
+      caption: 'Isabelle Adjani as Anna in Possession (1981)',
+      width: 1920,
+      height: 1080,
     },
   },
 ];
@@ -474,6 +544,29 @@ export const ENTRIES: NowEntry[] = [
 export const NOW = ENTRIES[0];
 export const ARCHIVE = ENTRIES.slice(1);
 
+/** A month's code, N-01 for the oldest entry. Counted from the oldest, so a
+    month keeps its code when a new one is added. */
+export function nowCode(entry: NowEntry): string {
+  const i = ENTRIES.findIndex((e) => e.period === entry.period);
+  return `N-${String(ENTRIES.length - i).padStart(2, '0')}`;
+}
+
+/** The code the next, still unwritten, month will get. */
+export function nextNowCode(): string {
+  return `N-${String(ENTRIES.length + 1).padStart(2, '0')}`;
+}
+
 export function entryByPeriod(period: string): NowEntry | undefined {
   return ENTRIES.find((e) => e.period === period);
+}
+
+/** The newest month's main artist, film and book: each from the newest entry
+    that sets it, so a month that leaves one out (a draft) falls back to the
+    month before. */
+export function currentMain(): { artist?: string; movie?: string; book?: string } {
+  return {
+    artist: ENTRIES.find((e) => e.mainArtist)?.mainArtist,
+    movie: ENTRIES.find((e) => e.mainMovie)?.mainMovie,
+    book: ENTRIES.find((e) => e.mainBook)?.mainBook,
+  };
 }

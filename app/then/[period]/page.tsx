@@ -18,7 +18,7 @@ export async function generateMetadata({
   const entry = entryByPeriod(period);
   if (!entry) return { title: 'Then' };
   return {
-    title: `Then — ${entry.label}`,
+    title: `Then: ${entry.label}`,
     description: `What Adam was doing in ${entry.label}.`,
     alternates: { canonical: `/then/${period}/` },
   };

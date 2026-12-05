@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/lib/components/LegalPage';
 import AmsterdamStatus from '@/lib/components/AmsterdamStatus';
+import AmsterdamZone from '@/lib/components/AmsterdamZone';
 import { ExternalIcon } from '@/lib/components/icons';
 
 export const dynamic = 'error';
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <LegalPage kicker="Say hello" title="Contact">
+    <LegalPage title="Contact">
       <h2>Email me</h2>
       <p>
         The best way to reach me is email:{' '}
@@ -40,7 +41,7 @@ export default function ContactPage() {
 
 
       <h2>Where I am</h2>
-      <p>I live and work in the Netherlands. My timezone is Central European Summer Time (CEST, GMT+2) in summer and Central European Time (CET, GMT+1) in winter.</p>
+      <AmsterdamZone />
       <AmsterdamStatus />
     </LegalPage>
   );

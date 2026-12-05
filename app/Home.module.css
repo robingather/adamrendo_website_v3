@@ -29,7 +29,8 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: 24px;
+  /* two cells of air between the heading block and its content */
+  margin-bottom: 48px;
 }
 
 .headText {
@@ -109,7 +110,7 @@
   margin: 24px 0 0;
   max-width: 528px;
   font-size: 17px;
-  color: var(--ink-soft);
+  color: var(--ink-deep);
 }
 
 /* two cells tall; width follows the asset's 4.39 ratio */
@@ -388,7 +389,7 @@
   margin: 24px 0 0;
   padding: 0 0 0 24px;
   font-size: 18px;
-  color: var(--ink-soft);
+  color: var(--ink-deep);
   list-style: square;
 }
 
@@ -500,7 +501,9 @@
 /* every plate is the size of an outer column's plate, centred in its cell,
    so the wider middle column does not push its caption a row lower */
 @supports (width: round(down, 1cqw, 24px)) {
-  .drawingThumb {
+  /* .drawingGrid in front: the plain `.drawingThumb { width: 100% }` below
+     comes later in the file and would otherwise win */
+  .drawingGrid .drawingThumb {
     width: round(nearest, round(down, 100cqw / var(--cols) + 0.05px, 24px) - 48px, 24px);
     margin-inline: auto;
   }
@@ -553,6 +556,59 @@
 .thumbBare .drawingThumb[data-zoomed] {
   background: var(--paper);
   outline: 1px solid var(--line);
+}
+
+/* ---------- the wall: same as /drawings in its paper style ----------
+   The originals as taped-up sheets: no table rules, a slight per-piece tilt
+   (--hang, the `rotate` property, which DrawingWaft's inline transform leaves
+   alone), a paper shadow, a strip of tape across each top corner, straight
+   while zoomed. The frame stops clipping so the tape can overlap its edge. */
+.wall .dItem {
+  box-shadow: none;
+}
+
+.wall .drawingThumb {
+  overflow: visible;
+  rotate: var(--hang, 0deg);
+  transition: rotate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 1px 2px rgba(var(--note-shadow-rgb), 0.18),
+    0 12px 22px -12px rgba(var(--note-shadow-rgb), 0.45);
+}
+
+.wall .drawingThumb[data-zoomed] {
+  z-index: 1;
+  rotate: 0deg;
+}
+
+.wall .drawingThumb::before,
+.wall .drawingThumb::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  z-index: 3;
+  width: 56px;
+  height: 16px;
+  background: var(--note-tape);
+  box-shadow: 0 1px 2px rgba(var(--note-shadow-rgb), 0.15);
+  backdrop-filter: blur(1px);
+  pointer-events: none;
+}
+
+.wall .drawingThumb::before {
+  left: -16px;
+  rotate: -45deg;
+}
+
+.wall .drawingThumb::after {
+  right: -16px;
+  rotate: 43deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall .drawingThumb {
+    transition: none;
+  }
 }
 
 /* ---------- responsive ---------- */

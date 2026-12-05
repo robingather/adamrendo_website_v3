@@ -97,15 +97,14 @@
 }
 
 /* each link is a cell of the strip, ruled off on its left */
-.link,
-.cta {
+.link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 0 24px;
   box-shadow: inset 1px 0 0 var(--hairline-strong);
-  color: var(--ink-soft);
+  color: var(--ink-deep);
   white-space: nowrap;
 }
 
@@ -119,19 +118,6 @@
   font-size: 9.5px;
   letter-spacing: 0.06em;
   color: var(--accent);
-}
-
-/* Journey: the inked cell at the end of the strip */
-.cta {
-  box-shadow: none;
-  background: var(--ink);
-  color: var(--cream);
-  font-weight: 500;
-}
-
-.cta:hover {
-  background: var(--ink-deep);
-  text-decoration: none;
 }
 
 .menuBtn {

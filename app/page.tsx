@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -5,7 +6,12 @@ import ProjectCard from '@/lib/components/ProjectCard';
 import RevealController from '@/lib/components/RevealController';
 import DrawingWaft from '@/lib/components/DrawingWaft';
 import { PROJECTS } from '@/content/projects';
-import { DRAWINGS } from '@/content/drawings';
+import {
+  DRAWINGS,
+  DRAWINGS_PAGE,
+  DRAWINGS_PAGE_STYLE,
+  drawingTilt,
+} from '@/content/drawings';
 import { NOW } from '@/content/now';
 import { ArrowRight } from '@/lib/components/icons';
 import Callout from '@/lib/components/Callout';
@@ -14,6 +20,9 @@ import HandArrow from '@/lib/components/HandArrow';
 import Signature from '@/lib/components/Signature';
 import Shaving from '@/lib/components/Shaving';
 import HeroDrawing from './HeroDrawing';
+import PostIt from './notes/PostIt';
+import notesStyles from './notes/Notes.module.css';
+import { allNotes } from '@/content/notes';
 import { sheetFor } from '@/lib/sheets';
 import styles from './Home.module.css';
 
@@ -38,6 +47,12 @@ const HERO_DRAWING = DRAWINGS.find((d) => d.title === 'Wilt') ?? DRAWINGS[0];
 const HOME_DRAWINGS = DRAWINGS.filter(
   (d) => d.title !== 'Wilt' && d !== LATEST_DRAWING
 ).slice(0, 4);
+/* "And the drawings" matches /drawings: taped-up originals when that page is
+   in its paper style (DRAWINGS_PAGE_STYLE), the cut-outs otherwise */
+const ON_WALL = DRAWINGS_PAGE_STYLE === 'paper';
+const GRID_DRAWINGS = ON_WALL
+  ? HOME_DRAWINGS.map((d) => DRAWINGS_PAGE.find((p) => p.title === d.title) ?? d)
+  : HOME_DRAWINGS;
 
 /* Widest each image is ever drawn, from the breakpoints in Home.module.css.
    Note both grids are WIDER once they reflow to one column than they are on
@@ -48,6 +63,9 @@ const THUMB_SIZES =
   '(max-width: 520px) calc(100vw - 5rem), (max-width: 900px) 45vw, 240px';
 
 export default function HomePage() {
+  /* the newest three, as post-its without their photos; the section is left
+     out while there are no notes (drafts only show in `npm run dev`) */
+  const notes = allNotes().slice(0, 3);
   return (
     <>
       <RevealController />
@@ -171,11 +189,12 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <div className={styles.drawingGrid}>
-          {HOME_DRAWINGS.map((d) => (
+        <div className={`${styles.drawingGrid} ${ON_WALL ? styles.wall : ''}`}>
+          {GRID_DRAWINGS.map((d) => (
             <div
               key={d.src}
               className={`${styles.dItem} ${d.bare ? styles.thumbBare : ''}`}
+              style={{ '--hang': `${drawingTilt(d.title)}deg` } as CSSProperties}
               data-reveal
             >
               <div className={`${styles.drawingThumb} vignette`} data-waft>
@@ -194,6 +213,26 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* notes */}
+      {notes.length > 0 && (
+        <section className={styles.section}>
+          <div className={styles.sectionHead} data-reveal>
+            <Callout n="4" sheet={sheetFor('/notes').no} />
+            <div className={styles.headText}>
+              <h2>And the notes</h2>
+              <Link href="/notes" className={`ink-link ${styles.moreLink}`}>
+                Read them all <ArrowRight />
+              </Link>
+            </div>
+          </div>
+          <ol className={notesStyles.board}>
+            {notes.map((note, i) => (
+              <PostIt key={note.slug} note={note} index={i} photo={false} heading="h3" />
+            ))}
+          </ol>
+        </section>
+      )}
     </>
   );
 }

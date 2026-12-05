@@ -15,15 +15,17 @@
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink);
   white-space: nowrap;
   cursor: pointer;
 }
 
-.btn:hover {
-  text-decoration: none;
-  background: var(--card-face);
+/* a month's code (N-01..) in the blue pencil, as the header's sheet numbers */
+.no {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
 }
+
 
 .btn:focus-visible {
   outline: 1px solid var(--accent);
@@ -44,11 +46,20 @@
 .btn:global(.panel) {
   position: relative;
   z-index: 1;
+  /* one width for every month button (ten cells fit the longest label,
+     "N-16 September 2026"), so they do not change size month to month */
+  width: 240px;
   background: var(--paper);
+  box-shadow: var(--edge-ink);
+  color: var(--ink-deep);
+  white-space: nowrap;
 }
 
 .btn:global(.panel):hover {
-  background: var(--card-face);
+  text-decoration: none;
+  color: var(--ink);
+  /* the wash over solid paper, so the grid does not show through */
+  background: linear-gradient(var(--veil-weak), var(--veil-weak)), var(--paper);
 }
 
 /* it hops up a little, hangs for a moment, then drops away under gravity,

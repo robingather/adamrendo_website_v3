@@ -265,3 +265,46 @@ export const DRAWINGS: Drawing[] = [
     bare: true,
   },
 ];
+
+/**
+ * How /drawings shows the pieces (the home page always uses DRAWINGS as is):
+ * - 'paper': the original photos, each a sheet taped to the wall
+ * - 'bare': the cut-out transparent files, drawn straight on the grid sheet
+ * Switch back by setting this to 'bare'; both sets of files stay in
+ * public/drawings/.
+ */
+export const DRAWINGS_PAGE_STYLE: 'paper' | 'bare' = 'paper';
+
+/** "/drawings/flower-bare.webp" -> "/drawings/flower.webp" (same size) */
+const original = (src: string) => src.replace(/-bare(\.webp)$/, '$1');
+
+/** the drawing as its original photo, paper and all */
+function onPaper(d: Drawing): Drawing {
+  return {
+    ...d,
+    src: original(d.src),
+    bare: false,
+    wip: d.wip && { ...d.wip, src: original(d.wip.src) },
+  };
+}
+
+/** the pieces for /drawings, in the style above */
+export const DRAWINGS_PAGE: Drawing[] =
+  DRAWINGS_PAGE_STYLE === 'paper' ? DRAWINGS.map(onPaper) : DRAWINGS;
+
+/** on the wall, each sheet hangs a little crooked: a steady tilt in
+    [-1.4, 1.4] degrees per piece, from its title */
+export function drawingTilt(title: string): number {
+  let h = 2166136261;
+  for (const c of title) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return Number(((((h >>> 0) % 2001) / 1000 - 1) * 1.4).toFixed(2));
+}
+
+/** A drawing's catalogue code, D-01 for the oldest piece up: DRAWINGS is
+    newest first, so the last entry is D-01 and a new drawing gets the next
+    number. Matched by title, so the /drawings copies (DRAWINGS_PAGE) get the
+    same code. Used on /drawings and on the home page hero. */
+export function drawingCode(drawing: { title: string }): string {
+  const i = DRAWINGS.findIndex((d) => d.title === drawing.title);
+  return `D-${String(DRAWINGS.length - i).padStart(2, '0')}`;
+}

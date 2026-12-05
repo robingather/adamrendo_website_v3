@@ -12,12 +12,13 @@
     "deploy:skip-build": "bash deploy.sh --skip-build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "next": "~15.4.6",
-    "react": "~19.1.1",
-    "react-dom": "~19.1.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "next": "~16.5.0",
+    "react": "~19.2.0",
+    "react-dom": "~19.2.0",
     "tegaki": "^1.1.0"
   },
   "devDependencies": {
@@ -25,12 +26,12 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@types/node": "25.1.0",
-    "@types/react": "^19.1.9",
-    "@types/react-dom": "^19.1.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.1.2",
     "eslint": "^9.32.0",
-    "eslint-config-next": "^15.4.6",
-    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-config-next": "^16.5.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^16.3.0",
     "jsdom": "^27.4.0",
     "sharp": "^0.35.4",

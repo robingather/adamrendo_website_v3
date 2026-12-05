@@ -68,6 +68,13 @@
   background: var(--mat);
 }
 
+/* a zoomed piece paints over its own caption: the figcaption is positioned
+   (text on the lines) and comes later in the figure, so at equal z-index it
+   would draw on top of the drawing */
+.frame[data-zoomed] {
+  z-index: 1;
+}
+
 /*
  * Only the tiles that have a work-in-progress side turn over.
  *
@@ -182,7 +189,7 @@
   /* a flat paper fill: no backdrop-filter inside the waft's rAF-driven 3D
      transform, which would re-blur every frame */
   background: var(--paper);
-  color: var(--ink-soft);
+  color: var(--ink-deep);
   cursor: pointer;
   opacity: 0;
   transform: translateY(4px);
@@ -305,6 +312,79 @@
 /* a flip tile zooms the frame; its faces stay transparent over that paper */
 .bare .frameFlip[data-zoomed] {
   background: var(--paper);
+}
+
+/* ---------- the wall: each original taped up as a sheet of paper ----------
+   DRAWINGS_PAGE_STYLE 'paper' (content/drawings.ts). The table rules go; each
+   plate is the photo of its sheet, hung a little crooked (--hang, the `rotate`
+   property, which DrawingWaft's inline `transform` leaves alone), with a
+   paper shadow and a strip of tape across each top corner. It hangs straight while
+   zoomed. The frame stops clipping (the square image fills it anyway). */
+.wall .mat {
+  box-shadow: none;
+}
+
+.wall .frame {
+  overflow: visible;
+  rotate: var(--hang, 0deg);
+  transition: rotate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 1px 2px rgba(var(--note-shadow-rgb), 0.18),
+    0 12px 22px -12px rgba(var(--note-shadow-rgb), 0.45);
+}
+
+.wall .frameFlip {
+  box-shadow: none;
+}
+
+.wall .face {
+  border-radius: 0;
+  box-shadow:
+    0 1px 2px rgba(var(--note-shadow-rgb), 0.18),
+    0 12px 22px -12px rgba(var(--note-shadow-rgb), 0.45);
+}
+
+.wall .frame[data-zoomed] {
+  rotate: 0deg;
+}
+
+/* two strips of tape, one across each top corner, on the diagonal: the
+   same tape as on /notes */
+.wall .frame::before,
+.wall .frame::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  z-index: 3;
+  width: 64px;
+  height: 18px;
+  background: var(--note-tape);
+  box-shadow: 0 1px 2px rgba(var(--note-shadow-rgb), 0.15);
+  backdrop-filter: blur(1px);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.wall .frame::before {
+  left: -18px;
+  rotate: -45deg;
+}
+
+.wall .frame::after {
+  right: -18px;
+  rotate: 43deg;
+}
+
+/* a sheet turned over to its work-in-progress side has come off its tape */
+.wall .frame:has([data-flipped])::before,
+.wall .frame:has([data-flipped])::after {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall .frame {
+    transition: none;
+  }
 }
 
 @media (max-width: 900px) {

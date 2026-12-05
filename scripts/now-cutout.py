@@ -6,10 +6,9 @@ MODEL is a rembg matting model run with onnxruntime, not kept in the repo:
 BiRefNet-portrait-epoch_150.onnx (used; best on hair) or the older
 u2net_human_seg.onnx. The input size is read from the model. For each still in public/now/ that
 has a figure, writes NAME-cut.webp: the person cut out, in gray, lifted to
-a pencil tone, on a transparent background (the page draws the ruled lines
-behind it). The stills with no clear figure (FRAMES) become NAME-gray.webp:
-the whole frame, gray and lightened (lost_in_translation is one: the
-model loses the figure under the white sheets).
+a pencil tone, with the rest of the frame kept as a faint ghost (BG_ALPHA)
+over the ruled lines the page draws behind it. The stills with no clear figure (FRAMES) become NAME-gray.webp:
+the whole frame, gray and lightened.
 """
 import argparse
 import glob
@@ -20,10 +19,12 @@ import onnxruntime as ort
 from PIL import Image, ImageFilter
 
 NOW = 'public/now'
-FRAMES = {'empty', 'lost_in_translation', 'spirited', 'stranding', 'succession'}
+FRAMES = {'empty'}
 # a frame that is light marks on black: inverted first, so it reads as
 # pencil on paper rather than a gray slab
 INVERT = {'empty'}
+# how much of the set behind the figure stays: a faint ghost of the frame
+BG_ALPHA = 0.14
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 STD = np.array([0.229, 0.224, 0.225], np.float32)
 
@@ -80,7 +81,7 @@ def main():
             g = tone(gray, m, 46, 238, 0.75)
             rgba = np.zeros((*gray.shape, 4), np.uint8)
             rgba[..., 0] = rgba[..., 1] = rgba[..., 2] = g.astype(np.uint8)
-            rgba[..., 3] = (m * 255).astype(np.uint8)
+            rgba[..., 3] = ((m + (1 - m) * BG_ALPHA) * 255).astype(np.uint8)
             out = Image.fromarray(rgba, 'RGBA')
             out.save(os.path.join(NOW, f'{name}-cut.webp'), quality=84)
         thumbs.append(out)

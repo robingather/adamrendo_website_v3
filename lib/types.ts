@@ -22,6 +22,12 @@ export interface NowEntry {
   items: NowItem[];
   /** omitted on a month that has no picture yet (a draft entry) */
   figure?: NowFigure;
+  /** the month's main artist, film and book, as plain names. Not shown on
+   *  /now itself: the About page reads the newest month that sets each one
+   *  (currentMain in content/now.ts), so it stays current without edits. */
+  mainArtist?: string;
+  mainMovie?: string;
+  mainBook?: string;
 }
 
 /** An earlier stage of the same piece, shown on the back of the tile. */
@@ -157,4 +163,34 @@ export interface Story {
   blurb: string;
   /** body parsed from the markdown file: paragraphs and scene breaks */
   blocks: StoryBlock[];
+}
+
+/** one block of a note's body, parsed from its markdown file */
+export type NoteBlock =
+  | { type: 'p'; text: string }
+  | { type: 'h'; text: string }
+  | { type: 'hr' }
+  | {
+      type: 'img';
+      src: string;
+      alt: string;
+      caption?: string;
+      width: number;
+      height: number;
+    };
+
+export interface Note {
+  slug: string;
+  title: string;
+  /** "YYYY-MM-DD" */
+  date: string;
+  /** what it is about, free text: "Film", "Book", "Process", ... */
+  topic?: string;
+  /** a photo taped onto the post-it (and shown at the top of the note page) */
+  image?: { src: string; alt: string; width: number; height: number };
+  /** shown whole on its post-it, with no page of its own; a long note shows
+      an excerpt and links to its page */
+  short: boolean;
+  draft: boolean;
+  blocks: NoteBlock[];
 }

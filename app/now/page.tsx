@@ -4,7 +4,7 @@ import NowEntryView from '@/lib/components/NowEntryView';
 import FutureButton from '@/lib/components/FutureButton';
 import PrefetchRoutes from '@/lib/components/PrefetchRoutes';
 import RevealController from '@/lib/components/RevealController';
-import { NOW, ARCHIVE } from '@/content/now';
+import { NOW, ARCHIVE, nowCode } from '@/content/now';
 import { ArrowRight, ArrowLeft } from '@/lib/components/icons';
 import styles from './Now.module.css';
 
@@ -36,7 +36,9 @@ export default function NowPage() {
 
       <header className={styles.head} data-reveal data-anchor="head">
         <h1 className={styles.title}>Now</h1>
-        <span className="eyebrow">Updated {NOW.label}</span>
+        <span className="eyebrow">
+          <span className={styles.no}>{nowCode(NOW)}</span> Updated {NOW.label}
+        </span>
         {previous && (
           <AnchorLink
             className={`${styles.headPrev} ${styles.prev} panel`}
@@ -44,6 +46,7 @@ export default function NowPage() {
             href={`/then/${previous.period}`}
           >
             <ArrowLeft />
+            <span className={styles.no}>{nowCode(previous)}</span>
             {previous.label}
           </AnchorLink>
         )}
@@ -62,6 +65,7 @@ export default function NowPage() {
             href={`/then/${previous.period}`}
           >
             <ArrowLeft />
+            <span className={styles.no}>{nowCode(previous)}</span>
             {previous.label}
           </AnchorLink>
         ) : (

@@ -33,10 +33,10 @@
   margin-top: 9px;
 }
 
+/* the global .ink-link draws the hand underline and the blue marker swipe
+   on hover, as on the home page links */
 .link {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  --ul-bottom: -5px;
 }
 
 .figure {
@@ -50,7 +50,6 @@
   height: auto;
   object-fit: cover;
   display: block;
-  box-shadow: var(--edge);
 }
 
 /* the stills are gray cut-outs (scripts/now-cutout.py): the figure stands

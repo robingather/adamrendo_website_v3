@@ -101,17 +101,12 @@ export const metadata: Metadata = {
   },
 };
 
-/* Static SSR default (light — the site's default). The theme deliberately
-   ignores prefers-color-scheme, so a media-variant list here would desync
-   from a toggled page; ThemeToggle keeps this <meta> in step on mount + click. */
+/* Light, always: every page load starts light (prefers-color-scheme and any
+   earlier choice are ignored), so a media-variant list here would be wrong;
+   ThemeToggle keeps this <meta> in step when the visitor switches. */
 export const viewport: Viewport = {
   themeColor: '#f3f2ec',
 };
-
-/* Applied before first paint so a returning dark-mode visitor never sees a
-   flash of the light theme. Light is the default, so this only ever adds the
-   attribute — never removes it. Static export: no server, no cookie. */
-const themeInit = `try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -120,9 +115,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable} ${hand.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
-      </head>
       <body>
         <script
           type="application/ld+json"

@@ -48,14 +48,34 @@
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink);
+}
+
+/* styled as the header strip's cells: ink edge on paper, a light wash on
+   hover. :global(.panel) lifts these over the global .panel edge. */
+.prev:global(.panel) {
+  /* one width for every month button (ten cells fit the longest label,
+     "N-16 September 2026"), so they do not change size month to month */
+  width: 240px;
+  background: var(--paper);
+  box-shadow: var(--edge-ink);
+  color: var(--ink-deep);
   white-space: nowrap;
 }
 
-.prev:hover {
+.prev:global(.panel):hover {
   text-decoration: none;
-  background: var(--card-face);
+  color: var(--ink);
+  /* the wash over solid paper, so the grid does not show through */
+  background: linear-gradient(var(--veil-weak), var(--veil-weak)), var(--paper);
 }
+
+/* a month's code (N-01..) in the blue pencil, as the header's sheet numbers */
+.no {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
 
 /* the "previous month" button moves under the title on mobile only */
 .headPrev {

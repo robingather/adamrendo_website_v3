@@ -1,0 +1,594 @@
+/* DRAFT /about as a drawing sheet: an annotated portrait, the history as a
+   dimension line, and "how I work" as general notes. */
+
+.head {
+  margin-bottom: 24px;
+}
+
+/* ---------- Fig. 1: the portrait, with buttons that open facts ----------
+   The portrait on the left, a column of square buttons to its right, the
+   figure number under the portrait. */
+.elevation {
+  display: grid;
+  grid-template-columns: 288px 1fr;
+  column-gap: 24px;
+  align-items: start;
+  margin: 0 0 72px;
+}
+
+.portraitWrap {
+  position: relative;
+  width: 288px;
+}
+
+.portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  /* the cut-out on fine diagonal ink lines inside a hairline frame, like the
+     byline portrait on the home page */
+  box-shadow: 0 0 0 1px var(--ink);
+  background: repeating-linear-gradient(-45deg,
+      color-mix(in srgb, var(--ink) 45%, transparent) 0 1px,
+      transparent 1px 5px);
+}
+
+
+/* ---------- the buttons: squares that slide a fact out ----------
+   Two columns of squares. Hovering a square (a tap or Enter, on touch and
+   keyboard) slides its fact out of the square's right side as a panel joined
+   to it, over the column beside it: revealed left to right with a
+   clip-path. Long facts wrap at --panel-max.
+   The panel never takes the pointer: only the square is the hover target, so
+   moving from a left square to the right one, under the open panel, opens
+   that one instead of holding the first. */
+.hotspots {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 40px);
+  grid-auto-flow: column;
+  /* six squares down, spread over the portrait's 288px height */
+  grid-template-rows: repeat(6, 40px);
+  row-gap: calc((288px - 6 * 40px) / 5);
+  column-gap: 8px;
+  align-content: start;
+}
+
+.spot {
+  position: relative;
+}
+
+.spotButton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.faIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.spot[data-open] .spotButton {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* only where hover is real: on touch a tapped square would stay filled */
+@media (hover: hover) {
+  .spotButton:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.spotButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.spot[data-open] {
+  z-index: 3;
+}
+
+.spotPanel {
+  --panel-max: 440px;
+  position: absolute;
+  /* joined to the square: its left edge overlaps the square's right rule */
+  left: calc(100% - 1px);
+  top: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: var(--panel-max);
+  min-height: 40px;
+  margin: 0;
+  padding: 9px 16px 9px 14px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1px var(--ink),
+    0 4px 12px -6px rgba(var(--shadow-ink-rgb), 0.2);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-deep);
+  pointer-events: none;
+  /* shut: clipped to nothing at its left edge. It closes faster than it
+     opens, so a closing panel is gone before the next one is half out. */
+  clip-path: inset(-1px 100% -40px -1px);
+  visibility: hidden;
+  transition:
+    clip-path 0.16s ease-in,
+    visibility 0s linear 0.16s;
+}
+
+.spot[data-open] .spotPanel {
+  clip-path: inset(-1px -40px -40px -1px);
+  visibility: visible;
+  transition:
+    clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotButton,
+  .spotPanel,
+  .spot[data-open] .spotPanel {
+    transition: none;
+  }
+}
+
+/* ---------- a block on the sheet ---------- */
+.block {
+  margin: 0 0 72px;
+}
+
+/* a section heading like the home page's: display type on a 2px ink rule.
+   Over a ruled list the rule stands in for the list's own top line. The h2
+   is dropped by --nudge, so the rule takes that back to sit on the unmoved
+   box's bottom edge. */
+.blockTitle {
+  --lh: 48px;
+  position: relative;
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+}
+
+.blockTitle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--nudge) - 2px);
+  height: 2px;
+  transform-origin: left center;
+  background: var(--ink);
+}
+
+/* ruled in, left to right, as the block reveals */
+.block:global(.is-revealed) .blockTitle::after,
+.partHead:global(.is-revealed) .blockTitle::after {
+  animation: rule-in 0.6s cubic-bezier(0.45, 0.05, 0.3, 1) var(--ink-delay, 0ms) both;
+}
+
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block:global(.is-revealed) .blockTitle::after,
+  .partHead:global(.is-revealed) .blockTitle::after {
+    animation: none;
+  }
+}
+
+/* air between the heading rule and a ruled list, measured so each row's
+   bottom rule lands on a line of the paper (rows are 48px) */
+.blockTitle + .works {
+  margin-top: 21px;
+}
+
+.blockTitle + .history {
+  margin-top: 24px;
+}
+
+/* running text straight on the sheet, a cell under the heading rule */
+.prose {
+  margin-top: 24px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink-deep);
+}
+
+.prose p {
+  margin: 0 0 24px;
+  max-width: 64ch;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- the history: one ruled line over two rows ----------
+   Row one's line runs right, turns down at its end (the frame's ::after),
+   comes back along the gap and turns down into row two (row two's ::after,
+   whose bottom edge is row two's line), which ends in a closing tick. The
+   pieces meet but never overlap, so the translucent --line never doubles.
+   The year sits above the line, what happened below it. */
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* row one's line, up to the turn */
+.rowFirst::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 24px;
+  top: 36px;
+  height: 1px;
+  background: var(--line);
+}
+
+/* the turn at row one's right end, down to the middle of the gap */
+.rowFirst::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 36px;
+  bottom: -24px;
+  width: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 0 16px 16px 0;
+}
+
+/* back along the gap, down at the left, and on as row two's line */
+.rowLast::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 24px;
+  top: -24px;
+  height: 61px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: 16px 0 0 16px;
+  pointer-events: none;
+}
+
+/* the last stretch of row two, closed with a tick */
+.rowLast::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 30px;
+  width: 24px;
+  height: 13px;
+  background: linear-gradient(var(--line), var(--line)) left center / 100% 1px no-repeat;
+  box-shadow: inset -1px 0 0 var(--ink);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 32px;
+}
+
+/* the tick on the line */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: 1px;
+  height: 13px;
+  background: var(--ink);
+}
+
+.when {
+  display: block;
+  height: 24px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 24px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.what {
+  display: block;
+  margin-top: 30px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-deep);
+}
+
+/* the buttons that close the page, styled as the header strip
+   (Nav.module.css): each a 48px cell in the ink edge on paper, mono, with its
+   sheet number in the blue pencil, a cell apart. Widths are rounded to whole
+   grid cells (data-snap-w). */
+.nextActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nextLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  background: var(--paper);
+  box-shadow: var(--edge-ink);
+  color: var(--ink-deep);
+  white-space: nowrap;
+}
+
+.nextLink:hover {
+  color: var(--ink);
+  /* the wash over solid paper, so the grid does not show through */
+  background: linear-gradient(var(--veil-weak), var(--veil-weak)), var(--paper);
+  text-decoration: none;
+}
+
+.nextNo {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+/* ---------- the studio's particulars, as a title block ---------- */
+.spec {
+  display: grid;
+  grid-template-columns: 136px repeat(3, 1fr);
+  margin: 0 0 72px;
+  /* hairline rules between cells and round the block, as in the footer */
+  gap: 1px;
+  background: var(--line);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.specLogo {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.specMark {
+  width: 72px;
+  height: 72px;
+}
+
+.specCell {
+  padding: 12px 16px 16px;
+  background: var(--paper);
+}
+
+.specCell dt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 20px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.specCell dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-deep);
+}
+
+/* ---------- register of works ---------- */
+.works {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* rows two grid cells tall (more, in whole cells, when text wraps: the li
+   carries data-snap), so each row's rule lands on a line of the paper */
+.works li {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.workNo {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.workName {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.workKind {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* ---------- design principles: the register's rules, with a line of text
+   in place of the kind ---------- */
+.principles li {
+  grid-template-columns: 72px 176px 1fr;
+}
+
+.principleText {
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--ink-deep);
+}
+
+/* ---------- part 2: the person ----------
+   Its title uses .blockTitle, the same ruled heading as the blocks. */
+.partHead {
+  margin: 0 0 24px;
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 760px) {
+  /* the portrait first, the buttons under it, full width */
+  .elevation {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    justify-items: center;
+  }
+
+  .portraitWrap {
+    width: 240px;
+  }
+
+  /* the squares in one row of five (two rows for ten) under the portrait;
+     a fact opens under the squares, full width */
+  .hotspots {
+    position: relative;
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: stretch;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, 40px);
+    grid-template-rows: none;
+    justify-content: center;
+  }
+
+  .spot {
+    position: static;
+  }
+
+  .spotPanel {
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    width: auto;
+    max-width: none;
+  }
+
+
+  .history {
+    gap: 16px;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-left: 24px;
+  }
+
+  /* each row's ::before becomes a straight line down its left side; the
+     turns are not needed */
+  .rowFirst::before,
+  .rowLast::before {
+    left: 6px;
+    right: auto;
+    top: 0;
+    bottom: -16px;
+    width: 1px;
+    height: auto;
+    background: var(--line);
+    box-shadow: none;
+  }
+
+  .rowLast::before {
+    bottom: 0;
+  }
+
+  .rowFirst::after,
+  .rowLast::after {
+    display: none;
+  }
+
+  .timeline li {
+    padding: 0;
+  }
+
+  .timeline li::before {
+    left: -24px;
+    top: 11px;
+    width: 13px;
+    height: 1px;
+  }
+
+  .when,
+  .what {
+    text-align: left;
+  }
+
+  .what {
+    margin-top: 0;
+  }
+
+  .spec {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .specLogo {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    padding: 24px 0;
+  }
+
+  .works li {
+    grid-template-columns: 56px 1fr;
+  }
+
+  .workKind,
+  .principleText {
+    grid-column: 2;
+  }
+
+  .principles li {
+    grid-template-columns: 56px 1fr;
+  }
+}

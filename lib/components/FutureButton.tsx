@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowRight } from './icons';
+import { nextNowCode } from '@/content/now';
 import styles from './FutureButton.module.css';
 
 /**
@@ -38,6 +39,7 @@ export default function FutureButton() {
         }}
         onAnimationEnd={() => setPhase('gone')}
       >
+        <span className={styles.no}>{nextNowCode()}</span>
         See the Future <ArrowRight />
       </button>
     </span>

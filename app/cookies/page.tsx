@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalPage kicker="Legal" title="Cookie Policy" updated="September 1, 2026">
+    <LegalPage title="Cookie Policy" updated="September 1, 2026">
       <h2>Introduction</h2>
       <p>
         This Cookie Policy explains how the website adamrendo.com uses cookies and similar

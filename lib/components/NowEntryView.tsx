@@ -14,7 +14,7 @@ function Segments({ item }: { item: NowEntry['items'][number] }) {
             href={seg.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.link}
+            className={`ink-link ${styles.link}`}
           >
             {seg.text}
           </a>

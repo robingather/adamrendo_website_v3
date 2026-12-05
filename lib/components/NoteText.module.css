@@ -1,0 +1,9 @@
+/* a link inside a note: the note's own ink, semibold and underlined, not the
+   site's blue ink-link swipe */
+.link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}

@@ -1,24 +1,19 @@
 .wrap {
-  width: var(--col-text);
+  width: var(--col-mid);
   margin: 0 auto;
   padding-top: 72px;
-}
-
-.back {
-  margin: 0 0 24px;
-  font-size: 14px;
 }
 
 .head {
   margin-bottom: 24px;
 }
 
-/* eyebrow, a two-cell title, then the date line */
+/* the page title: three cells, the same on every top-level page */
 .title {
-  --lh: 48px;
+  --lh: 72px;
   font-weight: 500;
-  font-size: clamp(2rem, 5vw, 2.5rem);
-  letter-spacing: -0.025em;
+  font-size: clamp(2.75rem, 7vw, 3.75rem);
+  letter-spacing: -0.03em;
 }
 
 .updated {

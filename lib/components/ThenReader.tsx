@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import NowEntryView from './NowEntryView';
 import { restoreAnchor, saveAnchor } from '@/lib/navAnchor';
 import { ArrowRight, ArrowLeft } from './icons';
-import { ENTRIES, entryByPeriod } from '@/content/now';
+import { ENTRIES, entryByPeriod, nowCode } from '@/content/now';
 import styles from '@/app/then/Then.module.css';
 
 const LIVE = ENTRIES[0].period;
@@ -81,11 +81,13 @@ export default function ThenReader({ initialPeriod }: { initialPeriod: string })
     <div className={styles.wrap}>
       <header className={styles.head} data-anchor="head">
         <h1 className={styles.title}>{entry.label}</h1>
-        <Link href="/then" className={styles.pastLink}>
+        <Link href="/then" className={`ink-link ${styles.pastLink}`}>
           Explore the past <ArrowRight />
         </Link>
       </header>
-      <p className={styles.lede}>What I've done in the past, that month.</p>
+      <p className={styles.lede}>
+        <span className={styles.no}>{nowCode(entry)}</span> What I've done in the past, that month.
+      </p>
 
       <div key={entry.period} className={styles.swap}>
         <NowEntryView entry={entry} reveal={false} />
@@ -103,6 +105,7 @@ export default function ThenReader({ initialPeriod }: { initialPeriod: string })
             }}
           >
             <ArrowLeft />
+            <span className={styles.no}>{nowCode(older)}</span>
             {older.label}
           </a>
         ) : (
@@ -119,6 +122,7 @@ export default function ThenReader({ initialPeriod }: { initialPeriod: string })
               go(newer.period, e.currentTarget);
             }}
           >
+            <span className={styles.no}>{nowCode(newer)}</span>
             {idx - 1 === 0 ? 'Now' : newer.label} <ArrowRight />
           </a>
         ) : (

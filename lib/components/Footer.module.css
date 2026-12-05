@@ -90,6 +90,13 @@
   color: var(--ink);
 }
 
+/* the name is set larger than the other cells' values, so on the same line box
+   its capitals rise toward the label; this drops them to the same gap below
+   the label that the Index, Sheet and Rev. values have */
+.identity .studio {
+  margin-top: 5px;
+}
+
 .studio:hover {
   text-decoration: none;
 }
@@ -106,7 +113,9 @@
 
 .blurb {
   max-width: 52ch;
+  margin-top: 8px;
   font-size: 14px;
+  line-height: 1.5;
   color: var(--muted-3);
 }
 

@@ -1,31 +1,10 @@
-/* Page frame: 44 cells, so the two card columns and the 48px spine column
-   between them are whole cells and the spine lands on the page centre line. */
+/* Page frame: --col-mid like About and Contact. 36 cells, so the two card
+   columns and the 48px spine column between them are whole cells and the
+   spine lands on the page centre line. */
 .wrap {
-  width: var(--col-journey);
+  width: var(--col-mid);
   margin: 0 auto;
   padding-top: 72px;
-}
-
-.back {
-  /* the inline-flex link and its icon would otherwise stretch the line box
-     past one cell */
-  height: 24px;
-  margin-bottom: 24px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.back a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-}
-
-.back a:hover {
-  text-decoration: none;
 }
 
 .head {
@@ -40,18 +19,6 @@
   font-weight: 500;
   font-size: clamp(2.75rem, 7vw, 3.75rem);
   letter-spacing: -0.03em;
-}
-
-.count {
-  position: relative;
-  top: var(--nudge);
-  line-height: 24px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted-3);
-  white-space: nowrap;
 }
 
 .lede {
@@ -248,7 +215,7 @@
   font-weight: 500;
   font-size: clamp(1.4rem, 4vw, 1.625rem);
   letter-spacing: -0.01em;
-  color: var(--ink-soft);
+  color: var(--ink-deep);
   /* table, not inline-block: shrink-wraps for the paper chip without sitting
      in a line box, which would add height and push every node off the grid */
   display: table;

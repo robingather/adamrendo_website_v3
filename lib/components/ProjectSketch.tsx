@@ -142,7 +142,7 @@ function Nib() {
       <>
         {note(['streaks & graphs'], [270, 206], [[322, 214], [346, 276]])}
         {note(['write a little', 'every day'], [4, 196], [[78, 214], [116, 236]])}
-        {note(['400+ writers,', '4M+ words'], [22, 464])}
+        {note(['700+ writers,', '8M+ words'], [22, 464])}
         {note(['one day of words'], [478, 428], undefined, -90)}
       </>
     ),

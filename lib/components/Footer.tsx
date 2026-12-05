@@ -32,6 +32,7 @@ export default function Footer() {
         <nav className={`${styles.cell} ${styles.index}`} aria-label="Footer">
           <span className={styles.label}>Index</span>
           <Link href="/now">Now</Link>
+          <Link href="/notes">Notes</Link>
           <Link href="/drawings">Drawings</Link>
           <Link href="/journey">Journey</Link>
         </nav>

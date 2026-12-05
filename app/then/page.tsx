@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import RevealController from '@/lib/components/RevealController';
-import { ARCHIVE } from '@/content/now';
+import { ARCHIVE, nowCode } from '@/content/now';
 import { ArrowRight } from '@/lib/components/icons';
 import styles from './Then.module.css';
 
@@ -20,7 +20,6 @@ export default function ThenIndexPage() {
 
       <header className={styles.head} data-reveal>
         <h1 className={styles.title}>Then</h1>
-        <span className="eyebrow">{ARCHIVE.length} months</span>
       </header>
       <p className={styles.lede}>
         An archive of monthly updates; what I've done over the years.
@@ -30,6 +29,7 @@ export default function ThenIndexPage() {
         {ARCHIVE.map((entry) => (
           <li key={entry.period} data-reveal>
             <Link href={`/then/${entry.period}`} className={`${styles.row} panel`}>
+              <span className={styles.no}>{nowCode(entry)}</span>
               <span className={styles.rowLabel}>{entry.label}</span>
               <span className={styles.rowFirst}>
                 {entry.items[0]

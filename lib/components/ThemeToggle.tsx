@@ -17,25 +17,21 @@ function syncMeta(dark: boolean) {
 /**
  * Sun / moon button in the nav pill, immediately right of the brand.
  *
- * The <head> script in app/layout.tsx has already set
- * <html data-theme="dark"> (or not) before first paint. This component only
- * flips it on click and remembers the choice. Both icons are always in the
- * DOM; CSS shows one per data-theme, so the server-rendered markup is
- * theme-agnostic and there is no hydration mismatch or icon flicker.
+ * Every page load starts in the light theme; dark is only ever a click away
+ * and is not remembered, so a fresh visit or a reload is light again. Moving
+ * between pages keeps it (the nav, and <html>, stay mounted). Both icons are
+ * always in the DOM; CSS shows one per data-theme.
  */
 export default function ThemeToggle() {
-  // lazy init reads the attribute the head script set, so the label is right
-  // from the first client paint; server renders the light-default label
-  const [isDark, setIsDark] = useState(
-    () =>
-      typeof document !== 'undefined' &&
-      document.documentElement.dataset.theme === 'dark'
-  );
+  const [isDark, setIsDark] = useState(false);
 
+  // the site used to remember the choice; clear what earlier visits stored
   useEffect(() => {
-    const dark = document.documentElement.dataset.theme === 'dark';
-    setIsDark(dark);
-    syncMeta(dark);
+    try {
+      localStorage.removeItem('theme');
+    } catch {
+      /* storage disabled: nothing to clear */
+    }
   }, []);
 
   const toggle = () => {
@@ -43,11 +39,6 @@ export default function ThemeToggle() {
     const root = document.documentElement;
     if (next) root.dataset.theme = 'dark';
     else delete root.dataset.theme;
-    try {
-      localStorage.setItem('theme', next ? 'dark' : 'light');
-    } catch {
-      /* private mode / storage disabled — the toggle still works for this visit */
-    }
     syncMeta(next);
     setIsDark(next);
   };

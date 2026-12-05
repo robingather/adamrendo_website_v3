@@ -7,7 +7,7 @@ at v2 commit 87e6170. v1 at `../adamrendo_website` still serves production.
 
 ## Stack
 
-- Next.js 15.4 (App Router) + React 19 + TypeScript
+- Next.js 16.5 (App Router, Turbopack for dev and build) + React 19.2 + TypeScript
 - CSS Modules only — no UI framework, no Tailwind
 - `next/font/google`: **Archivo** (display, technical grotesk), **IBM Plex
   Sans** (body), **IBM Plex Mono** (every label on the sheet)
@@ -29,7 +29,7 @@ gets wedged.
 npm run dev      # http://localhost:3000
 npm run build    # static export -> ./build
 npm test         # vitest (currently no test files)
-npm run lint     # BROKEN: "Plugin next not found" — inherited from v1, not a regression
+npm run lint     # eslint . (flat config from eslint-config-next 16; `next lint` is gone in 16)
 ```
 
 `npm run deploy` runs `deploy.sh` (S3 `s3://adamrendo.com` + CloudFront
@@ -55,7 +55,7 @@ lib/
   components/  SheetFrame, Callout, SheetName, Nav, Footer, ProjectCard, NowEntryView, RevealController, DrawingWaft
   hooks/useReveal.ts   IntersectionObserver reveal, no-op under prefers-reduced-motion
   types.ts
-  sheets.ts            route -> sheet number map (nav, footer title block, home callouts, /drawings eyebrow)
+  sheets.ts            route -> sheet number map (nav, footer title block, home callouts)
 content/               all site copy lives here (typed), not in JSX
   now.ts               NowEntry[] newest-first; ENTRIES[0] = live, rest = archive. period = "YYYYMM"
   drawings.ts          Drawing[] — every image is square (1:1); array order = display order
@@ -76,10 +76,10 @@ through a token.
   noise layer is the background of `<body>` (see the grid section below).
   `<SheetFrame/>` (`lib/components/SheetFrame.tsx`) is the sheet border with
   zone letters/numbers and corner registration marks.
-- **Sheet numbers**: `lib/sheets.ts` maps each route to a sheet (`/` A-00,
-  `/now` A-01, `/then` A-02, `/drawings` A-03, `/journey` A-04, `/about` A-05,
-  `/contact` A-06, legal L-01..03). The nav, the footer title block and page
-  home section callouts and the `/drawings` eyebrow read from it.
+- **Sheet numbers**: `lib/sheets.ts` maps each route to a sheet (`/` P-00,
+  `/now` P-01, `/then` P-02, `/notes` P-03, `/drawings` P-04, `/journey` P-05, `/about` P-06,
+  `/contact` P-07, legal L-01..03). The nav, the footer title block and page
+  home section callouts read from it.
 - **`.panel`** (global class, replaced v2's `.glass`): `--panel` fill (half
   translucent, like vellum, so the grid shows through and text reads as
   written on it) + `--edge` rule, square corners. No backdrop-filter anywhere.
@@ -95,6 +95,8 @@ through a token.
   prints as a blueprint. On vellum both are neutral. `.vignette` no longer
   masks; it only isolates that blend.
 - **eyebrow**: `.eyebrow` = mono 11px, `0.2em` tracking, uppercase, `--eyebrow`.
+  Page titles carry no eyebrow above or beside them (removed Dec 2026), except
+  `/now`'s "Updated <month>".
 - Buttons and small links are mono, uppercase, `0.12em` tracking, square.
 - Motion respects `@media (prefers-reduced-motion: reduce)` everywhere.
 - No em dashes in UI copy. No emoji.
@@ -108,7 +110,10 @@ the page top. Rules that keep boxes on it:
 - **Columns**: `width: var(--col-wide | --col-journey | --col-mid | --col-text
   | --col-narrow)` + `margin-inline: auto`. Each is `round(down, 100% - 2 *
   gutter, 48px)` capped at 1200/1056/864/768/624, so both edges land on lines. 1200 puts the
-  wide column's edges on the heavy 120px lines (center +-600).
+  wide column's edges on the heavy 120px lines (center +-600). Top-level
+  text pages (Now, Then, Journey, About, Contact, legal) all use `--col-mid`
+  and the same three-cell title (`--lh: 72px`, `clamp(2.75rem, 7vw, 3.75rem)`),
+  with no back link above it. `/notes` uses `--col-wide` for the board.
   Inner tracks use whole cells (`round(down, 25%, 24px)`, fixed px in 24s, or
   `1fr` next to whole-cell tracks). A third needs `100% / 3 + 0.05px` or it
   rounds a cell short.
@@ -258,11 +263,11 @@ original on the paper colour before wiring it in.
 
 ### Light / dark theme
 
-`<html data-theme="dark">` drives everything. Light is the default for every
-first visit (`prefers-color-scheme` is deliberately NOT honoured); the choice
-persists in `localStorage['theme']`. A blocking inline script in
-`app/layout.tsx` `<head>` sets the attribute before first paint.
-`lib/components/ThemeToggle.tsx` flips it and keeps `<meta name=theme-color>`
+`<html data-theme="dark">` drives everything. Every page load is light: dark
+is never remembered (no storage, no head script) and `prefers-color-scheme`
+is not honoured, so the visitor always clicks for dark. Moving between pages
+keeps it (client navigation). ThemeToggle clears the `localStorage['theme']`
+key older versions stored. `lib/components/ThemeToggle.tsx` flips it and keeps `<meta name=theme-color>`
 in step (`#f3f2ec` / `#15406f`).
 
 ## Drawings interaction — `lib/components/DrawingWaft.tsx`
@@ -323,11 +328,42 @@ while the flip is plainly working. Do not debug this from computed styles.
 
 ## Content notes
 
-- **Now dating**: `ENTRIES[0]` is "September 2026" and `ENTRIES[1]` "August
-  2026"; **both are empty drafts with TODO items and no `figure`** (August
-  therefore renders as a blank `/then/202608` page until filled). The last real
-  entry is 202607 "July 2026" (it was mislabelled August). Archive continues
-  202606 → 202508. `figure` is optional on `NowEntry`; `NowEntryView`,
+- **Notes** (`/notes`, `/notes/[slug]`): one markdown file per note in
+  `content/notes/*.md`, loaded by `content/notes.ts`. Format is documented in
+  `content/notes/_template.md` (files starting with `_` are skipped). Frontmatter
+  `title`, `date` (YYYY-MM-DD, required), optional `topic` and `draft: true`
+  (drafts show in `npm run dev`, or in a build with `NOTES_DRAFTS=1`; never deploy with it). Body: paragraphs, `## heading`, `---`,
+  `![alt](/notes/x.webp "caption")` (WebP under `public/`; size read from the
+  file header), inline `[link](url)`, `*em*`, `**bold**`. A note of at most two
+  paragraphs, 480 chars, no images or headings is shown whole in the list;
+  longer ones show a clamped first paragraph. `/notes` is a board of post-its
+  (grid, `align-items: start`), each tilted and dropped a little by a hash of
+  its slug (`noteJitter`). Paper colour by topic via `noteTone`/`TONES` in
+  `content/notes.ts` (Books yellow, Film and TV pink, Games green, Music blue,
+  Process orange, anything else lavender); tokens `--note-*` in `globals.css`,
+  a step darker in Blueprint. A key above the board lists only the colours in
+  use. Optional frontmatter `image` (WebP under `public/`) + `image_alt`: a
+  photo taped to the board BESIDE its post-it (never on it). Notes with images in the body or over 4 paragraphs / 900 chars get
+  their own page (`notePages()`; `allNotes()` re-reads `content/notes/` per call so `npm run dev` picks up new files without a restart); the rest live only on their post-it.
+  Upright photo at most one post-it wide, landscape at most two, and never
+  taller than one post-it (`--col`, from `100cqw` of the board, a size
+  container). The board is a centred `flex-wrap` row, so partial rows sit in
+  the middle: 3 post-its a row, 2 below 1140px, 1 below 760px (photo stacks
+  under its post-it). One strip of tape on an upright photo, two across the
+  top corners of a landscape one. Reveal on `/notes` is the site's ink-in
+  fade, like the drawings; stagger 110ms per column via `data-reveal-delay`.
+  Loose tape strips (`LOOSE_TAPE` in `app/notes/page.tsx`, CSS-only, the same
+  `--note-tape` as on the photos) sit in the side margins like the home
+  page shavings, shown only above 1480px. With zero notes the `[slug]`
+  route emits a placeholder `/notes/_none/` (static export rejects an empty
+  `generateStaticParams`); it renders the 404 content.
+- **Now main tags**: a `NowEntry` may set `mainArtist`, `mainMovie`,
+  `mainBook` (plain names, not shown on `/now`). `currentMain()` in
+  `content/now.ts` takes each from the newest entry that sets it; the About
+  draft's music/film/book facts read it, so updating the Now entry updates
+  About. Set them on each new month.
+- **Now dating**: `ENTRIES[0]` is "December 2026" (live, `/now`), then
+  November and October 2026 in the archive. Archive runs 202612 -> 202508. `figure` is optional on `NowEntry`; `NowEntryView`,
   `app/now/page.tsx` and `ThenReader` all guard for it.
 - **See the Future** (`FutureButton.tsx`): the answer "I guess we can't" is
   on the page under the button all along; pressed, the button hops up 18px,
@@ -342,10 +378,26 @@ while the flip is plainly working. Do not debug this from computed styles.
   `scripts/now-cutout.py` (needs `BiRefNet-portrait-epoch_150.onnx` from
   rembg's releases, ~930 MB, kept outside the repo; u2net was tried and is
   worse on hair and furniture): `NAME-cut.webp` is the person cut out in
-  gray on transparency (`cut: true`; `.cut` in NowEntryView draws diagonal
-  ink lines behind it); `NAME-gray.webp` is the whole frame gray and lifted,
-  for stills with no clear figure (empty, inverted; spirited, stranding,
-  succession, lost_in_translation). The original stills stay in public/now/.
+  gray, the rest of the frame a 14% ghost (`BG_ALPHA`) (`cut: true`;
+  `.cut` in NowEntryView draws diagonal ink lines behind it); `NAME-gray.webp` is the whole frame gray and lifted,
+  for stills with no clear figure (only `empty`, inverted). The original stills stay in public/now/.
+- **Home "And the drawings"** follows `DRAWINGS_PAGE_STYLE`: in 'paper' the
+  four thumbs are the originals as taped sheets (`.wall` in Home.module.css,
+  `drawingTilt()` shared with /drawings). **Home "And the notes"** (callout 4):
+  the newest three notes as post-its without photos (`app/notes/PostIt.tsx`,
+  shared with /notes, `photo={false}`); the section is omitted when there are
+  no published notes, so a production build without notes shows nothing.
+- **Drawings page style**: `DRAWINGS_PAGE_STYLE` in `content/drawings.ts`,
+  `'paper'` (now) or `'bare'`. Paper maps every `-bare.webp` to its original
+  photo (`DRAWINGS_PAGE`) and adds `.wall` to the table: no table rules, each
+  plate a taped-up sheet with a per-title tilt (`--hang` via the CSS `rotate`
+  property, which DrawingWaft's inline `transform` does not touch), straight
+  while zoomed, held by two strips of `--note-tape` across the top corners
+  (frame ::before/::after), which fade when a WIP tile is turned over. Plates
+  are numbered oldest first as D-01.. (D-01 = last in the array; `drawingCode()`,
+  also used for the home hero's tag). Home page always
+  uses the bare files. A zoomed frame gets `z-index: 1` so its own caption no
+  longer paints over it.
 - **Drawings**: titles/alts are best-guess — safe to rename. Each entry has a
   `year: ''` slot; a non-empty year renders right-aligned in the `/drawings`
   caption row, empty renders nothing. An optional `wip` (src/alt/width/height)
@@ -375,7 +427,7 @@ while the flip is plainly working. Do not debug this from computed styles.
   funded, what happens if he stops) written to be rewritten.
 - **Text pages**: `/imprint`, `/privacy`, `/cookies`, `/contact`
   share `lib/components/LegalPage.tsx` (+ `.module.css`) — ruled panel, back
-  link, eyebrow kicker prop, optional `updated` prop. Legal copy ported from v1
+  link, optional `updated` prop. Legal copy ported from v1
   EXCEPT the Cookie Policy (rewritten: v2 Umami is cookieless, so "no cookies")
   and the Privacy Policy (email-collection / newsletter sections removed, since
   v2 has no sign-up; `updated` bumped). Footer links imprint/privacy/cookies.
@@ -386,9 +438,9 @@ while the flip is plainly working. Do not debug this from computed styles.
   24px in the footer title block before "Studio Adam Rendo" (not in the nav).
 - **Nav** (`lib/components/Nav.tsx`): sticky (`.wrap` `top: -24px`, so the strip rides one
   cell below the window top; near-solid paper + blur so it reads over the
-  sheets). a ruled strip. Links are Now / Drawings /
-  About / Contact, each prefixed with its sheet number; the inked end cell is
-  the Journey CTA -> `/journey`.
+  sheets). a ruled strip. Links are Now / Notes /
+  Drawings / Journey / About / Contact, each prefixed with its sheet number.
+  No CTA cell: the home page is the work, so nothing needs a "start here".
 
 ## Not ported from v1 (do before this replaces v1 on S3)
 

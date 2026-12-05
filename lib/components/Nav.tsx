@@ -3,19 +3,17 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import ThemeToggle from './ThemeToggle';
-import { ArrowRight } from './icons';
 import { sheetFor } from '@/lib/sheets';
 import styles from './Nav.module.css';
 
 const LINKS = [
   { href: '/now', label: 'Now' },
+  { href: '/notes', label: 'Notes' },
   { href: '/drawings', label: 'Drawings' },
+  { href: '/journey', label: 'Journey' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
-
-/** pulled out of the row and shown as a pill button — the "start here" link */
-const JOURNEY_LINK = { href: '/journey', label: 'Journey' };
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -57,10 +55,6 @@ export default function Nav() {
               {l.label}
             </Link>
           ))}
-          <Link href={JOURNEY_LINK.href} className={styles.cta} data-snap-w>
-            {JOURNEY_LINK.label}
-            <ArrowRight />
-          </Link>
         </div>
 
         <button
@@ -77,7 +71,7 @@ export default function Nav() {
 
       {open && (
         <div id="mobile-menu" className={`${styles.sheet} panel`}>
-          {[JOURNEY_LINK, ...LINKS].map((l) => (
+          {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
