@@ -7,24 +7,9 @@
   padding-top: 72px;
 }
 
+/* the title and lede come from About.module.css, as on /about and /contact */
 .head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.pageTitle {
-  --lh: 72px;
-  font-weight: 500;
-  font-size: clamp(2.75rem, 7vw, 3.75rem);
-  letter-spacing: -0.03em;
-}
-
-.lede {
-  margin: 24px 0 0;
-  max-width: 46ch;
-  color: var(--muted-3);
+  margin-bottom: 24px;
 }
 
 /* ---- the spine ---------------------------------------------------------- */
@@ -66,8 +51,9 @@
 }
 
 /* left/right is set explicitly from the node's index among non-era nodes
-   (JourneyNode.tsx), not by :nth-child — era bands are also <li> children and
-   would otherwise shift the parity of every node after them. */
+   (JourneyNode.tsx), not by :nth-child: era bands are also <li> children and
+   would otherwise shift the parity of every node after them. The entry is
+   text straight on the paper, like /about and /now: no card. */
 .node .card {
   width: 100%;
   max-width: 432px;
@@ -103,27 +89,29 @@
   transform: translateX(0.5px);
 }
 
-.card {
-  padding: 24px;
-  border-radius: var(--r-panel);
-}
-
 .meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
+/* the date and the release tag: mono caps in the blue pencil, like the
+   history's years on /about */
+.date,
 .chip {
   position: relative;
   top: var(--nudge);
   line-height: 24px;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--eyebrow);
-  padding: 0 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.chip {
+  color: var(--muted-2);
 }
 
 .title {
@@ -131,6 +119,7 @@
   font-weight: 500;
   font-size: 21px;
   letter-spacing: -0.01em;
+  color: var(--ink);
   margin: 0 0 24px;
 }
 
@@ -139,8 +128,9 @@
 }
 
 .body {
-  font-size: 14.5px;
-  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink-deep);
   margin: 0 0 24px;
 }
 
@@ -162,10 +152,15 @@
 
 .statUnit {
   margin: 0 0 24px;
-  color: var(--eyebrow);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-2);
 }
 
-/* ---- attached screenshot ------------------------------------------------ */
+/* ---- attached screenshot: on the paper in a hairline frame, like the
+   stills on /now ---------------------------------------------------------- */
 
 .figure {
   margin: 0;
@@ -178,8 +173,7 @@
   width: 100%;
   height: auto;
   object-fit: cover;
-  border-radius: var(--r-thumb);
-  box-shadow: var(--edge);
+  box-shadow: 0 0 0 1px var(--ink);
   cursor: zoom-in;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -194,92 +188,75 @@
 }
 
 .caption {
-  font-size: 12.5px;
-  color: var(--muted-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-deep);
+}
+
+.figNo {
+  color: var(--accent);
 }
 
 /* ---- era band -------------------------------------------------------- */
 
-/* a plain block <li>: it is not a grid item (only .node sets display:grid), so
-   it spans the full list width on its own and the spine passes behind it. */
+/* a plain block <li>: it is not a grid item (only .node sets display:grid),
+   so it spans the full list width. The label is a heading on a 2px ink rule,
+   like the block titles on /about, ruled in left to right as it reveals; the
+   spine passes behind on its paper. */
 .era {
-  text-align: center;
-  padding: 48px 0 24px;
+  padding: 72px 0 24px;
   top: 0;
+  background: linear-gradient(var(--paper), var(--paper)) center / 48px 100% no-repeat;
 }
 
-/* the label sits on a paper chip so the spine reads as passing behind it */
 .eraLabel {
   --lh: 48px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.4rem, 4vw, 1.625rem);
-  letter-spacing: -0.01em;
-  color: var(--ink-deep);
-  /* table, not inline-block: shrink-wraps for the paper chip without sitting
-     in a line box, which would add height and push every node off the grid */
-  display: table;
-  background: var(--paper);
-  padding: 0 24px;
-  margin: 0 auto;
+  position: relative;
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+}
+
+.eraLabel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--nudge) - 2px);
+  height: 2px;
+  transform-origin: left center;
+  background: var(--ink);
+}
+
+.era:global(.is-revealed) .eraLabel::after {
+  animation: rule-in 0.6s cubic-bezier(0.45, 0.05, 0.3, 1) var(--ink-delay, 0ms) both;
+}
+
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .era:global(.is-revealed) .eraLabel::after {
+    animation: none;
+  }
 }
 
 .eraNote {
-  max-width: 40ch;
-  margin: 0 auto;
-  font-size: 14px;
-  color: var(--muted-3);
+  max-width: 64ch;
+  margin: 24px 0 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink-deep);
 }
 
-/* ---- closing buttons --------------------------------------------------- */
+/* ---- closing buttons: AboutSheet's .nextActions/.nextLink -------------- */
 
 .close {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 24px;
   margin-top: 48px;
-  padding: 48px 0 0;
-}
-
-/* two cells tall, width rounded to whole cells (GridSnap) */
-.closePrimary,
-.closeSecondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 48px;
-  padding: 0 24px;
-  border-radius: 0;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* solid ink fill: high contrast in both themes */
-.closePrimary {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.closePrimary:hover {
-  background: var(--ink-deep);
-  text-decoration: none;
-}
-
-.closeSecondary {
-  background: var(--panel);
-  box-shadow: var(--edge);
-  color: var(--ink);
-}
-
-.closeSecondary:hover {
-  background: var(--card-face);
-  text-decoration: none;
 }
 
 /* ---- mobile: one left spine, every card on the same side ------------- */
@@ -314,29 +291,8 @@
   }
 
   .era {
-    text-align: left;
     padding: 48px 0 24px;
-  }
-
-  .eraLabel {
     background: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .eraNote {
-    margin-left: 0;
-  }
-
-  .close {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 24px;
-  }
-
-  .closePrimary,
-  .closeSecondary {
-    justify-content: center;
   }
 }
 

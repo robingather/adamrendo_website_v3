@@ -19,7 +19,9 @@ function Media({ media }: { media: JourneyMedia }) {
         data-full={media.src}
       />
       {media.caption && (
-        <figcaption className={styles.caption}>{media.caption}</figcaption>
+        <figcaption className={styles.caption}>
+          <span className={styles.figNo}>Fig.</span> {media.caption}
+        </figcaption>
       )}
     </figure>
   );
@@ -39,12 +41,12 @@ export default function JourneyNode({
   node: Node;
   /** raw position in JOURNEY, drives the reveal stagger */
   index: number;
-  /** which side of the spine the card sits on; ignored for era bands */
+  /** which side of the spine the entry sits on; ignored for era bands */
   side: 'left' | 'right';
 }) {
   if (node.kind === 'era') {
     return (
-      <li id={node.id} className={styles.era}>
+      <li id={node.id} className={styles.era} data-reveal>
         <h2 className={styles.eraLabel}>{node.label}</h2>
         {node.note && <p className={styles.eraNote}>{node.note}</p>}
       </li>
@@ -62,11 +64,11 @@ export default function JourneyNode({
       data-reveal-delay={delay}
     >
       <span className={styles.marker} aria-hidden="true" />
-      <div className={`${styles.card} panel`}>
+      <div className={styles.card}>
         {(node.date || node.kind === 'release') && (
           <div className={styles.meta}>
             {node.date && (
-              <time className="eyebrow" dateTime={node.iso}>
+              <time className={styles.date} dateTime={node.iso}>
                 {node.date}
               </time>
             )}
@@ -79,7 +81,7 @@ export default function JourneyNode({
         {node.kind === 'stat' ? (
           <>
             <p className={styles.statValue}>{node.value}</p>
-            <p className={`${styles.statUnit} eyebrow`}>{node.unit}</p>
+            <p className={styles.statUnit}>{node.unit}</p>
             {node.body.map((p, i) => (
               <p key={i} className={styles.body}>
                 {p}

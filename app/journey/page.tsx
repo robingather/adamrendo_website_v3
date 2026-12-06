@@ -5,6 +5,9 @@ import JourneyNode from './JourneyNode';
 import JourneyZoom from './JourneyZoom';
 import { ArrowRight, ExternalIcon } from '@/lib/components/icons';
 import { JOURNEY } from '@/content/journey';
+import { sheetFor } from '@/lib/sheets';
+import base from '../about/About.module.css';
+import sheet from '../about/AboutSheet.module.css';
 import styles from './Journey.module.css';
 
 export const dynamic = 'error';
@@ -16,6 +19,16 @@ export const metadata: Metadata = {
   alternates: { canonical: '/journey/' },
 };
 
+/* alternate left/right across non-era nodes only, so an era band never
+   doubles a side */
+const SIDES: ('left' | 'right')[] = (() => {
+  let seq = -1;
+  return JOURNEY.map((node) => {
+    if (node.kind !== 'era') seq += 1;
+    return seq % 2 === 0 ? 'left' : 'right';
+  });
+})();
+
 export default function JourneyPage() {
   return (
     <div className={styles.wrap}>
@@ -24,46 +37,35 @@ export default function JourneyPage() {
 
 
       <header className={styles.head} data-reveal>
-        <h1 className={styles.pageTitle}>The story so far</h1>
+        <h1 className={base.title}>The story so far</h1>
       </header>
 
-      <p className={styles.lede}>
-        Studio Adam Rendo is my business and passion. I realised building software is what I love to do, so I'm still showing up here every week to build. Here is the story.
+      <p className={base.lede}>
+        Studio Adam Rendo is my business and passion. I realised building software is what I love to do, so I&apos;m still showing up here every week to build. Here is the story.
       </p>
 
       <ol className={styles.list}>
-        {(() => {
-          // alternate left/right across non-era nodes only, so an era band
-          // never doubles a side
-          let nodeSeq = -1;
-          return JOURNEY.map((node, i) => {
-            if (node.kind !== 'era') nodeSeq += 1;
-            return (
-              <JourneyNode
-                key={node.id}
-                node={node}
-                index={i}
-                side={nodeSeq % 2 === 0 ? 'left' : 'right'}
-              />
-            );
-          });
-        })()}
+        {JOURNEY.map((node, i) => (
+          <JourneyNode key={node.id} node={node} index={i} side={SIDES[i]} />
+        ))}
       </ol>
 
-      <div className={styles.close}>
+      {/* the way on, in the header strip's style like /about's close */}
+      <nav className={`${sheet.nextActions} ${styles.close}`} aria-label="What next">
         <a
           href="https://authorlytica.com"
           target="_blank"
           rel="noopener noreferrer"
-          className={styles.closePrimary}
+          className={sheet.nextLink}
           data-snap-w
         >
           Go to Authorlytica <ExternalIcon />
         </a>
-        <Link href="/now" className={styles.closeSecondary} data-snap-w>
+        <Link href="/now" className={sheet.nextLink} data-snap-w>
+          <span className={sheet.nextNo}>{sheetFor('/now').no}</span>
           What&apos;s happening now <ArrowRight />
         </Link>
-      </div>
+      </nav>
     </div>
   );
 }

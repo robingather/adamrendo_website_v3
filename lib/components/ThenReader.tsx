@@ -85,9 +85,12 @@ export default function ThenReader({ initialPeriod }: { initialPeriod: string })
           Explore the past <ArrowRight />
         </Link>
       </header>
-      <p className={styles.lede}>
-        <span className={styles.no}>{nowCode(entry)}</span> What I've done in the past, that month.
-      </p>
+      <div className={styles.ledeRow}>
+        <p className={styles.lede}>What I&apos;ve done in the past, that month.</p>
+        <p className={`eyebrow ${styles.tag}`}>
+          <span className={styles.tagNo}>{nowCode(entry)}</span> {entry.label}
+        </p>
+      </div>
 
       <div key={entry.period} className={styles.swap}>
         <NowEntryView entry={entry} reveal={false} />

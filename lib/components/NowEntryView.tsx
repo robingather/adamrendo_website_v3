@@ -9,13 +9,7 @@ function Segments({ item }: { item: NowEntry['items'][number] }) {
         typeof seg === 'string' ? (
           <span key={i}>{seg}</span>
         ) : (
-          <a
-            key={i}
-            href={seg.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`ink-link ${styles.link}`}
-          >
+          <a key={i} href={seg.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
             {seg.text}
           </a>
         )
@@ -24,30 +18,29 @@ function Segments({ item }: { item: NowEntry['items'][number] }) {
   );
 }
 
+/* One Now month, straight on the sheet: the items as numbered ruled lines,
+   then the still on its diagonal hatching with a mono caption under it. */
 export default function NowEntryView({
   entry,
   reveal = true,
 }: {
   entry: NowEntry;
-  /** gate the card behind the scroll-reveal animation (off for in-place swaps) */
+  /** gate the entry behind the scroll-reveal animation (off for in-place swaps) */
   reveal?: boolean;
 }) {
   const { figure } = entry;
   return (
-    <div
-      className={`${styles.card} panel`}
-      {...(reveal ? { 'data-reveal': '' } : {})}
-    >
-      <ul className={styles.list}>
-        {entry.items.map((item, i) => (
-          <li key={i} className={styles.item}>
-            <span className={styles.dot} aria-hidden="true" />
-            <span>
+    <div {...(reveal ? { 'data-reveal': '' } : {})} data-snap>
+      <ol className={styles.items}>
+        {entry.items.map((item, n) => (
+          <li key={n} data-snap>
+            <span className={styles.no}>{String(n + 1).padStart(2, '0')}</span>
+            <span className={styles.text}>
               <Segments item={item} />
             </span>
           </li>
         ))}
-      </ul>
+      </ol>
 
       {figure && (
         <figure className={styles.figure}>
@@ -56,14 +49,15 @@ export default function NowEntryView({
             alt={figure.alt}
             width={figure.width}
             height={figure.height}
-            /* .wrap on /now and /then caps at 864px and .card pads two cells
-               inside it */
-            sizes="min(768px, calc(100vw - 3rem))"
+            /* .wrap on /now and /then caps at 864px */
+            sizes="min(864px, calc(100vw - 3rem))"
             className={`${styles.image} ${figure.cut ? styles.cut : ''}`}
             data-snap
             priority
           />
-          <figcaption className={styles.caption}>{figure.caption}</figcaption>
+          <figcaption className={styles.caption}>
+            <span className={styles.no}>Fig.</span> {figure.caption}
+          </figcaption>
         </figure>
       )}
     </div>

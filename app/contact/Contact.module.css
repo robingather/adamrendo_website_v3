@@ -1,0 +1,43 @@
+/* /contact on the sheet, like /about: the frame and blocks come from
+   About.module.css and AboutSheet.module.css; this file holds only what
+   differs here. */
+
+/* the email address keeps its own case inside the mono caps button */
+.mail {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+/* YouTube and Instagram beside the email button: two-cell squares in the
+   button's ink edge */
+.social {
+  width: 48px;
+  padding: 0;
+}
+
+.socialIcon {
+  width: 18px;
+  height: 18px;
+}
+
+/* the open-to register: number and one line of text, no kind column */
+.openTo li {
+  grid-template-columns: 72px 1fr;
+}
+
+.openText {
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--ink-deep);
+}
+
+/* the prose after a ruled list starts a cell below its last rule */
+.after {
+  margin-top: 24px;
+}
+
+@media (max-width: 760px) {
+  .openTo li {
+    grid-template-columns: 56px 1fr;
+  }
+}

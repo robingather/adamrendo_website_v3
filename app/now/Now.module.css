@@ -4,6 +4,14 @@
   padding-top: 72px;
 }
 
+/* paging between Now and Then should feel like turning a page in place: a
+   quick fade, all at once, not the site's slower staggered reveal */
+.wrap :global([data-reveal].is-revealed) {
+  animation-duration: 0.12s;
+  /* useReveal staggers with an inline --ink-delay; drop it here */
+  animation-delay: 0ms;
+}
+
 /* title (three cells) with the eyebrow on its last line */
 .head {
   display: flex;
@@ -24,15 +32,37 @@
   color: var(--muted-3);
 }
 
-/* a ruled line one cell above the buttons */
-.foot {
-  margin-top: 48px;
+/* the lede, with the month's code and name at the right end of its line */
+.ledeRow {
   display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin: 0 0 24px;
+}
+
+.ledeRow .lede {
+  margin: 0;
+  color: var(--ink-deep);
+}
+
+.tag {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tagNo {
+  color: var(--accent);
+}
+
+/* the month buttons, a cell under the still */
+.foot {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding-top: 24px;
-  box-shadow: inset 0 1px 0 var(--line);
 }
 
 /* two cells tall, width rounded to whole cells (GridSnap) */
@@ -77,29 +107,9 @@
 }
 
 
-/* the "previous month" button moves under the title on mobile only */
-.headPrev {
-  display: none;
-}
-
 @media (max-width: 720px) {
   .wrap {
     padding-top: 48px;
-  }
-
-  .head {
-    flex-wrap: wrap;
-  }
-
-  .headPrev {
-    display: inline-flex;
-    flex-basis: 100%;
-    max-width: max-content;
-    margin-top: 24px;
-  }
-
-  .footPrev {
-    display: none;
   }
 
   .lede {
@@ -107,6 +117,11 @@
   }
 
   .foot {
-    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .ledeRow {
+    flex-direction: column;
+    gap: 0;
   }
 }

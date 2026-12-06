@@ -46,9 +46,10 @@ app/
   now/                live Now entry (ENTRIES[0])
   then/ , then/[period]/   Now archive (ENTRIES[1..])
   drawings/           masonry gallery, has DrawingWaft
-  journey/            /journey timeline spine, has JourneyZoom
+  journey/            /journey timeline spine, has JourneyZoom. No cards: entries on the paper,
+                      era heads on a 2px ink rule, title/lede/buttons from the About modules
   about/              own layout (About.module.css), long-form
-  contact/            static text page via lib/components/LegalPage
+  contact/            drawing sheet like /about (reuses About + AboutSheet modules)
   imprint/ , privacy/ , cookies/   also via LegalPage
   sitemap.ts
 lib/
@@ -88,8 +89,12 @@ through a token.
 - **`.dim`** (global): a dimension line, `<div class="dim"><span>label</span></div>`.
 - **`<Callout n sheet/>`**: split-circle detail callout; home section heads use
   it beside an h2 on a heavy rule.
-- **Footer** = the drawing's title block (Studio, Index, Sheet, Rev., Drawn by,
-  Date). `SheetName` is a client component reading `usePathname`.
+- **Footer** = the drawing's title block (Studio, Index, Sheet, Connect, Drawn
+  by, Date). `SheetName` is a client component reading `usePathname`. Connect
+  is a row of Font Awesome icon links (`CONNECT` in `Footer.tsx`: email,
+  YouTube, Instagram; one with an empty `href` is left out). Brand icons come
+  from `@fortawesome/free-brands-svg-icons`, drawn as raw SVG like the About
+  fact squares.
 - **Drawings in blueprint**: `--art-filter` inverts the charcoal to white line
   and the `.tint` span screen-blends `--art-tint` blue over it, so each drawing
   prints as a blueprint. On vellum both are neutral. `.vignette` no longer
@@ -98,6 +103,9 @@ through a token.
   Page titles carry no eyebrow above or beside them (removed Dec 2026), except
   `/now`'s "Updated <month>".
 - Buttons and small links are mono, uppercase, `0.12em` tracking, square.
+- Never a card inside a card. Pages are text on the paper (About, Contact,
+  Now, Journey); a framed thing inside them (screenshot, still) gets a
+  hairline ink frame, not a `.panel`.
 - Motion respects `@media (prefers-reduced-motion: reduce)` everywhere.
 - No em dashes in UI copy. No emoji.
 
@@ -360,7 +368,7 @@ while the flip is plainly working. Do not debug this from computed styles.
 - **Now main tags**: a `NowEntry` may set `mainArtist`, `mainMovie`,
   `mainBook` (plain names, not shown on `/now`). `currentMain()` in
   `content/now.ts` takes each from the newest entry that sets it; the About
-  draft's music/film/book facts read it, so updating the Now entry updates
+  page's music/film/book facts read it, so updating the Now entry updates
   About. Set them on each new month.
 - **Now dating**: `ENTRIES[0]` is "December 2026" (live, `/now`), then
   November and October 2026 in the archive. Archive runs 202612 -> 202508. `figure` is optional on `NowEntry`; `NowEntryView`,
@@ -420,12 +428,25 @@ while the flip is plainly working. Do not debug this from computed styles.
   copy is worded to stay truthful about it.
 - **Metadata**: `metadataBase` `https://adamrendo.com`, title template
   `%s | Adam Rendo`, OG/Twitter card `/identity/banner_mini.webp`.
-- **`/about`** has its **own** layout (`app/about/page.tsx` +
-  `About.module.css`), not `LegalPage`: portrait beside the lede, long-form
-  prose in a ruled panel, `.pull` quote rule, a numbered `.credo` list, and a
-  closing "Say hello" CTA. Copy is a draft (origin story, beliefs, how it is
-  funded, what happens if he stops) written to be rewritten.
-- **Text pages**: `/imprint`, `/privacy`, `/cookies`, `/contact`
+- **`/about`** is a drawing sheet (`app/about/page.tsx` +
+  `AboutSheet.module.css`; `About.module.css` keeps only the frame: wrap,
+  title, lede, portraitImg). Top to bottom: studio header, title block (`dl`
+  with the logo cell), Register of works (W-01..), A thing of beauty (prose on
+  the paper), Design Tenets (T-01..07, in priority order), The person behind
+  it, the portrait with `PortraitHotspots` (14 fact squares in two columns of
+  seven; hover opens on mouse, tap/Enter on touch and keyboard; the panel takes
+  no pointer events so the next square stays reachable), A short personal
+  history (a line over two rows), What's Next? (two header-style buttons to
+  /journey and /contact). Section headings are `.blockTitle`: an h2 with a 2px
+  ink rule that lands on a grid line.
+- **Now / Then entries** (`NowEntryView`): no card. Items are numbered ruled
+  rows (48px), the still sits on the paper in a hairline frame with a mono
+  "Fig." caption. The lede line carries the month code (`nowCode()`, N-01 =
+  oldest) at its right end. Month buttons and See the Future are 240px,
+  header-style (ink edge on paper, opaque wash on hover, no transition: a
+  background fade made the text flicker). Switching months in `ThenReader`
+  fades in place, no rise.
+- **Text pages**: `/imprint`, `/privacy`, `/cookies`
   share `lib/components/LegalPage.tsx` (+ `.module.css`) — ruled panel, back
   link, optional `updated` prop. Legal copy ported from v1
   EXCEPT the Cookie Policy (rewritten: v2 Umami is cookieless, so "no cookies")

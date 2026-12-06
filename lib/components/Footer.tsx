@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import Logo from './Logo';
 import SheetName from './SheetName';
+import FaIcon from './FaIcon';
+import { CONNECT, externalProps } from '@/lib/connect';
 import styles from './Footer.module.css';
-
-/** Revision of the drawing set. v3 is the blueprint redesign. */
-const REVISION = '03';
 
 /**
  * The footer is the sheet's title block: the ruled box in the bottom corner of
@@ -45,8 +44,14 @@ export default function Footer() {
         </div>
 
         <div className={styles.cell}>
-          <span className={styles.label}>Rev.</span>
-          <span className={styles.value}>{REVISION}</span>
+          <span className={styles.label}>Connect</span>
+          <span className={`${styles.value} ${styles.connect}`}>
+            {CONNECT.map((c) => (
+              <a key={c.label} href={c.href} aria-label={c.label} title={c.label} {...externalProps(c.href)}>
+                <FaIcon icon={c.icon} className={styles.icon} />
+              </a>
+            ))}
+          </span>
         </div>
 
         <div className={styles.cell}>

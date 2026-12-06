@@ -1,44 +1,44 @@
-/* two cells of margin inside the ruled panel (one on phones) */
-.card {
-  padding: 48px;
-}
-
-/* items written one per line group, a blank line between them */
-.list {
-  list-style: none;
+/* the items as numbered ruled lines, each two cells tall, ruled above the
+   first one too (the same rows as the About page's register of works) */
+.items {
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  font-family: var(--font-display);
-  font-size: 19px;
-  letter-spacing: -0.01em;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.items li {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.no {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.text {
+  font-size: 15px;
+  line-height: 23px;
   color: var(--ink-deep);
 }
 
-.item {
-  --k: 0.335;
-  display: flex;
-  gap: 16px;
-}
-
-/* a survey point: small open square with a centre dot, on the first line */
-.dot {
-  flex: none;
-  width: 9px;
-  height: 9px;
-  box-shadow: inset 0 0 0 1px var(--accent);
-  background: radial-gradient(circle, var(--accent) 0 1.5px, transparent 2px);
-  margin-top: 9px;
-}
-
-/* the global .ink-link draws the hand underline and the blue marker swipe
-   on hover, as on the home page links */
 .link {
-  --ul-bottom: -5px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
+/* the still straight on the paper: a hairline frame round the cut-out on
+   its diagonal hatching, the caption a mono line under it */
 .figure {
   margin: 48px 0 0;
 }
@@ -46,32 +46,32 @@
 /* GridSnap rounds the image height up to whole cells; cover crops the few
    extra pixels instead of stretching */
 .image {
+  display: block;
   width: 100%;
   height: auto;
   object-fit: cover;
-  display: block;
+  box-shadow: 0 0 0 1px var(--ink);
 }
 
-/* the stills are gray cut-outs (scripts/now-cutout.py): the figure stands
-   on fine diagonal ink lines, the same hatching as the byline portrait,
-   instead of the film's dark set */
+/* the stills are gray cut-outs (scripts/now-cutout.py) */
 .cut {
   background: repeating-linear-gradient(-45deg,
-      color-mix(in srgb, var(--ink) 32%, transparent) 0 1px,
-      transparent 1px 6px);
+      color-mix(in srgb, var(--ink) 45%, transparent) 0 1px,
+      transparent 1px 5px);
 }
 
 .caption {
   margin-top: 0;
   font-family: var(--font-mono);
   font-size: 11px;
+  line-height: 24px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted-2);
+  color: var(--ink-deep);
 }
 
-@media (max-width: 620px) {
-  .card {
-    padding: 24px;
+@media (max-width: 760px) {
+  .items li {
+    grid-template-columns: 48px 1fr;
   }
 }

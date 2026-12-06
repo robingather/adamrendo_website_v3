@@ -23,13 +23,40 @@
   color: var(--muted-3);
 }
 
-/* link back to the archive index, on the title's last line */
+/* the lede, with the month's code and name at the right end of its line */
+.ledeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin: 0 0 24px;
+}
+
+.ledeRow .lede {
+  margin: 0;
+  color: var(--ink-deep);
+}
+
+.tag {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tagNo {
+  color: var(--accent);
+}
+
+/* link back to the archive index, level with the top of the title */
 .pastLink {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   position: relative;
-  top: var(--nudge);
+  /* lifts its capitals level with the title's: measured at the 60px title
+     (title caps start 13.5px into the head, the link's 8.5px into its box,
+     net of the title's -12.5px baseline nudge: -7px) */
+  top: -7px;
   line-height: 24px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -68,10 +95,10 @@
   background: var(--card-face);
 }
 
+/* no baseline nudge here: the row centres every cell (code, month, first
+   item, arrow) on its middle, and a nudge would drop two of them lower */
 .rowLabel,
 .rowFirst {
-  position: relative;
-  top: var(--nudge);
   line-height: 24px;
 }
 
@@ -94,19 +121,18 @@
   color: var(--accent);
 }
 
-/* wraps the swappable entry in the client reader; replays on each step */
+/* wraps the swappable entry in the client reader; replays on each step.
+   A fade in place, no rise: moving up from below looked jittery. */
 .swap {
-  animation: thenSwap 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: thenSwap 0.12s ease-out;
 }
 
 @keyframes thenSwap {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -117,13 +143,12 @@
 }
 
 .entryNav {
-  margin-top: 48px;
+  margin-top: 24px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding-top: 24px;
-  box-shadow: inset 0 1px 0 var(--line);
 }
 
 .navBtn {
@@ -170,6 +195,11 @@
 @media (max-width: 720px) {
   .wrap {
     padding-top: 48px;
+  }
+
+  .ledeRow {
+    flex-direction: column;
+    gap: 0;
   }
 }
 

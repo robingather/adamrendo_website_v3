@@ -9,14 +9,16 @@ import {
   faFilm,
   faGamepad,
   faKitchenSet,
+  faMugHot,
   faMountainSun,
+  faPalette,
   faPenNib,
   faPencil,
   faPersonRunning,
   faRecordVinyl,
   faSeedling,
 } from '@fortawesome/free-solid-svg-icons';
-import styles from './AboutDraft.module.css';
+import styles from './AboutSheet.module.css';
 
 /* Icons: Font Awesome Free (https://fontawesome.com), CC BY 4.0. Drawn
    straight from the icon definition, so no Font Awesome CSS is needed. */
@@ -59,6 +61,12 @@ function spots(main: Main): Spot[] {
       text: "I've written short stories and a single 80K draft of a novel I want to finish someday.",
     },
     {
+      id: 'painter',
+      label: 'Painting',
+      icon: faPalette,
+      text: 'My favorite painter is John Singer Sargent.',
+    },
+    {
       id: 'cooking',
       label: 'Cooking',
       icon: faKitchenSet,
@@ -69,6 +77,12 @@ function spots(main: Main): Spot[] {
       label: 'Chocolate',
       icon: faCookieBite,
       text: 'My favorite chocolate is Lindt, especially Lindor.',
+    },
+    {
+      id: 'coffee',
+      label: 'Coffee',
+      icon: faMugHot,
+      text: 'I drink Moka coffee, black.',
     },
     !!main.artist && {
       id: 'vinyl',

@@ -99,6 +99,14 @@ function snapHeights() {
   if (t !== null) document.body.style.minHeight = `${t}px`;
 }
 
+/** Snap every box now, synchronously. For code that is about to measure
+    where something sits (lib/navAnchor), so it measures the final layout and
+    nothing moves a frame later. */
+export function snapGrid() {
+  snapWidths();
+  snapHeights();
+}
+
 /**
  * Keeps content-sized boxes on the 24px grid.
  *
@@ -117,7 +125,10 @@ export default function GridSnap() {
   useEffect(() => {
     let raf = 0;
 
-    const ro = new ResizeObserver(() => queue());
+    /* a box that changed size, or boxes added to the page, snap before the
+       next paint: through a rAF they would paint unsnapped for one frame
+       and then jump (the month buttons under a swapped /then entry) */
+    const ro = new ResizeObserver(() => flush());
     const watched = new WeakSet<Element>();
     const watch = () => {
       document
@@ -140,6 +151,11 @@ export default function GridSnap() {
     function queue() {
       if (alive && !raf) raf = requestAnimationFrame(run);
     }
+    function flush() {
+      if (!alive) return;
+      if (raf) cancelAnimationFrame(raf);
+      run();
+    }
 
     run();
     document.fonts?.ready.then(queue);
@@ -148,7 +164,7 @@ export default function GridSnap() {
 
     // new boxes anywhere in the page: childList only, so our own style
     // writes never trigger it
-    const mo = new MutationObserver(queue);
+    const mo = new MutationObserver(flush);
     mo.observe(document.body, { childList: true, subtree: true });
 
     return () => {

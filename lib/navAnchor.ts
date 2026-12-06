@@ -7,6 +7,8 @@
  * same nav sits at the same height again (entries differ in length, so the
  * scroll offset alone would not do).
  */
+
+import { snapGrid } from '@/lib/components/GridSnap';
 const KEY = 'nav-anchor';
 
 interface Anchor {
@@ -47,6 +49,9 @@ export function restoreAnchor() {
   }
   if (!anchor) return;
   const a = anchor;
+  // round the new month's boxes onto the grid first, so the nav is placed
+  // where it ends up, not where it sits for one frame before GridSnap runs
+  snapGrid();
   align(a);
   requestAnimationFrame(() => requestAnimationFrame(() => align(a)));
 }

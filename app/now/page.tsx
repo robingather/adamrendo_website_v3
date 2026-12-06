@@ -36,31 +36,20 @@ export default function NowPage() {
 
       <header className={styles.head} data-reveal data-anchor="head">
         <h1 className={styles.title}>Now</h1>
-        <span className="eyebrow">
-          <span className={styles.no}>{nowCode(NOW)}</span> Updated {NOW.label}
-        </span>
-        {previous && (
-          <AnchorLink
-            className={`${styles.headPrev} ${styles.prev} panel`}
-            data-snap-w
-            href={`/then/${previous.period}`}
-          >
-            <ArrowLeft />
-            <span className={styles.no}>{nowCode(previous)}</span>
-            {previous.label}
-          </AnchorLink>
-        )}
       </header>
-      <p className={styles.lede}>
-        What I'm doing right now, this month.
-      </p>
+      <div className={styles.ledeRow}>
+        <p className={styles.lede}>What I&apos;m doing right now, this month.</p>
+        <p className={`eyebrow ${styles.tag}`}>
+          <span className={styles.tagNo}>{nowCode(NOW)}</span> {NOW.label}
+        </p>
+      </div>
 
       <NowEntryView entry={NOW} />
 
       <nav className={styles.foot} data-reveal data-anchor="foot">
         {previous ? (
           <AnchorLink
-            className={`${styles.footPrev} ${styles.prev} panel`}
+            className={`${styles.prev} panel`}
             data-snap-w
             href={`/then/${previous.period}`}
           >

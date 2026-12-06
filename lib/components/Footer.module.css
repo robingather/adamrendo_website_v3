@@ -75,6 +75,49 @@
   color: var(--ink);
 }
 
+/* the Connect cell: a row of icon links, each in a ruled square like the
+   fact squares on /about. The row keeps the value's text nudge, so each
+   square centres on the caps of the Sheet value beside it. */
+.connect {
+  display: flex;
+  height: 24px;
+  gap: 8px;
+}
+
+.connect a {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .connect a:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.connect a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connect a {
+    transition: none;
+  }
+}
+
+.icon {
+  width: 12px;
+  height: 12px;
+}
+
 .value strong {
   font-weight: 500;
   color: var(--accent);

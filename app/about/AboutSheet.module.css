@@ -1,5 +1,7 @@
-/* DRAFT /about as a drawing sheet: an annotated portrait, the history as a
-   dimension line, and "how I work" as general notes. */
+/* /about as a drawing sheet: the studio's title block, ruled registers
+   under ink-ruled headings, the portrait with its fact squares, the history
+   as a line over two rows. About.module.css still holds the page frame
+   (wrap, title, lede). */
 
 .head {
   margin-bottom: 24px;
@@ -47,11 +49,11 @@
   grid-column: 2;
   grid-row: 1;
   display: grid;
-  grid-template-columns: repeat(2, 40px);
+  grid-template-columns: repeat(2, 36px);
   grid-auto-flow: column;
-  /* six squares down, spread over the portrait's 288px height */
-  grid-template-rows: repeat(6, 40px);
-  row-gap: calc((288px - 6 * 40px) / 5);
+  /* seven squares down, spread over the portrait's 288px height */
+  grid-template-rows: repeat(7, 36px);
+  row-gap: calc((288px - 7 * 36px) / 6);
   column-gap: 8px;
   align-content: start;
 }
@@ -63,8 +65,8 @@
 .spotButton {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -111,9 +113,9 @@
   box-sizing: border-box;
   width: max-content;
   max-width: var(--panel-max);
-  min-height: 40px;
+  min-height: 36px;
   margin: 0;
-  padding: 9px 16px 9px 14px;
+  padding: 7px 16px 7px 14px;
   background: var(--paper);
   box-shadow:
     inset 0 0 0 1px var(--ink),
@@ -490,7 +492,7 @@
     width: 240px;
   }
 
-  /* the squares in one row of five (two rows for ten) under the portrait;
+  /* the squares in rows of five (three rows for fourteen) under the portrait;
      a fact opens under the squares, full width */
   .hotspots {
     position: relative;
@@ -498,7 +500,7 @@
     grid-row: auto;
     justify-self: stretch;
     grid-auto-flow: row;
-    grid-template-columns: repeat(5, 40px);
+    grid-template-columns: repeat(5, 36px);
     grid-template-rows: none;
     justify-content: center;
   }
