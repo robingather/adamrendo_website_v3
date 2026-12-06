@@ -27,7 +27,8 @@
 .ledeRow {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  /* not baseline: see .ledeRow in Now.module.css */
+  align-items: flex-start;
   gap: 24px;
   margin: 0 0 24px;
 }

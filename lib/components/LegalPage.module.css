@@ -1,5 +1,5 @@
 .wrap {
-  width: var(--col-mid);
+  width: var(--col-doc);
   margin: 0 auto;
   padding-top: 72px;
 }
@@ -33,25 +33,25 @@
   margin-top: 0;
 }
 
+/* the measure comes from the column: --col-doc less the two-cell padding
+   leaves 576px, about 70 to 75 characters at 16px, centred in the panel */
+
 .body > :last-child {
   margin-bottom: 0;
 }
 
-/* section title on a rule: two cells, a blank cell above */
+/* section title: inside the document panel it stays quiet, with no rule
+   under it, but a step above the text (16px) so it still reads as a
+   heading. One cell, the text straight under it; with the paragraph's own
+   cell below, two blank cells above it. */
 .body h2 {
-  --lh: 48px;
-  font-size: 22px;
-  margin: 48px 0 24px;
-}
-
-.body h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(48px - var(--nudge));
-  height: 1px;
-  background: var(--line);
+  --lh: 24px;
+  margin: 24px 0 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .body h3 {
@@ -72,6 +72,13 @@
 
 .body li {
   margin: 0;
+}
+
+/* a list of titled items (a bold title, a line break, then the text) gets a
+   blank cell between items, or they run together into one block. Short
+   one-line lists stay tight. */
+.body ul:has(> li > br) > li + li {
+  margin-top: 24px;
 }
 
 .body a {

@@ -75,6 +75,19 @@
   z-index: 1;
 }
 
+/* the magnifier says a click zooms (DrawingWaft); zoomed, it says a click
+   sends it home. DrawingWaft does nothing under reduced motion, so neither
+   does the cursor. */
+@media (prefers-reduced-motion: no-preference) {
+  .frame {
+    cursor: zoom-in;
+  }
+
+  .frame[data-zoomed] {
+    cursor: zoom-out;
+  }
+}
+
 /*
  * Only the tiles that have a work-in-progress side turn over.
  *
@@ -375,9 +388,12 @@
   rotate: 43deg;
 }
 
-/* a sheet turned over to its work-in-progress side has come off its tape */
+/* a sheet turned over to its work-in-progress side has come off its tape,
+   and so has one held up close (zoomed) */
 .wall .frame:has([data-flipped])::before,
-.wall .frame:has([data-flipped])::after {
+.wall .frame:has([data-flipped])::after,
+.wall .frame[data-zoomed]::before,
+.wall .frame[data-zoomed]::after {
   opacity: 0;
 }
 

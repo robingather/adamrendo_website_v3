@@ -14,6 +14,14 @@ function syncMeta(dark: boolean) {
   if (meta) meta.setAttribute('content', dark ? PAPER_DARK : PAPER_LIGHT);
 }
 
+type ViewTransitionDoc = Document & {
+  startViewTransition?: (update: () => void) => unknown;
+};
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+}
+
 /**
  * Sun / moon button in the nav pill, immediately right of the brand.
  *
@@ -36,10 +44,20 @@ export default function ThemeToggle() {
 
   const toggle = () => {
     const next = !isDark;
-    const root = document.documentElement;
-    if (next) root.dataset.theme = 'dark';
-    else delete root.dataset.theme;
-    syncMeta(next);
+    const apply = () => {
+      const root = document.documentElement;
+      if (next) root.dataset.theme = 'dark';
+      else delete root.dataset.theme;
+      syncMeta(next);
+    };
+    /* the wipe (theme-wipe in globals.css) where View Transitions exist and
+       motion is welcome; otherwise the theme switches at once */
+    const doc = document as ViewTransitionDoc;
+    if (typeof doc.startViewTransition === 'function' && !prefersReducedMotion()) {
+      doc.startViewTransition(apply);
+    } else {
+      apply();
+    }
     setIsDark(next);
   };
 

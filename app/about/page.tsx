@@ -10,6 +10,8 @@ import { sheetFor } from '@/lib/sheets';
 import base from './About.module.css';
 import styles from './AboutSheet.module.css';
 import { PROJECTS } from '@/content/projects';
+import JsonLd from '@/lib/components/JsonLd';
+import { aboutGraph } from '@/lib/seo';
 
 export const dynamic = 'error';
 
@@ -18,36 +20,44 @@ export const dynamic = 'error';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Studio Adam Rendo: a one-person studio in Europe that makes software and drawings, and the person behind it.',
+    'Studio Adam Rendo: a one-person studio in Europe that designs software, and the person behind it.',
   alternates: { canonical: '/about/' },
 };
 
-/* "A short history" as a ruled line in two rows of three: the first row's
-   line turns down at its right end and comes back to start the second */
+/* "A short history" as the sheet's revision table: one lettered revision
+   per stage, oldest first, like the revisions block on a drawing */
 const HISTORY = [
   {
-    when: 'Age 11',
-    what: 'A friend shows me Scratch. I click blocks of code together into about thirty little programs.',
+    when: '2011',
+    what: 'A friend on the playground shows me Scratch by MIT. I click blocks of code together into about thirty little programs.',
   },
   {
-    when: 'Middle school',
-    what: 'GameMaker, and my first real language. My biggest game had a server that told friends when a new version was out.',
+    when: '2014',
+    what: 'I start making games in GameMaker. My biggest game, made at 15, has a server that tells friends when a new version is out.',
   },
   {
-    when: 'High school',
-    what: 'Java in Eclipse: little games, simulations, and AI tools from before the LLMs.',
+    when: '2016',
+    what: 'I\'m coding straight Java in Eclipse to make a symbolic tic-tac-toe opponent, and later a Snake player powered by genetic algorithms.',
   },
   {
-    when: 'University',
-    what: 'A game in pure Java and OpenGL, documented on YouTube. Fun, until it became too much and I let it go.',
+    when: '2018',
+    what: 'I start a BSc in Artificial Intelligence. On the side: a game engine in pure Java and OpenGL, documented on YouTube, with worlds generated from Perlin noise.',
   },
   {
     when: '2019',
-    what: 'I start a writing tracker. Like most of my projects then, it goes into the archive.',
+    what: 'I write my first novel draft during NaNoWriMo and start a writing tracker to keep count. Like most of my projects then, it goes into the archive.',
+  },
+  {
+    when: '2020',
+    what: 'My first app in the Play Store: a sleeping aid for Android. It reaches 1,000+ downloads and a 4.8 star rating.',
+  },
+  {
+    when: '2023',
+    what: 'After freelancing as a data analytics consultant, I start working professionally as a software engineer, and finish an MSc in Data Science and Entrepreneurship the next year.',
   },
   {
     when: '2025',
-    what: 'Several things end at once, so I finish what I started: the old game, an Android app, a studio, and Authorlytica.',
+    what: 'Everywhere I look, AI slop pours out and the world grows uglier. I want to make beautiful things, by a person and for people, so I start studying design and found the studio.',
   },
 ];
 
@@ -66,15 +76,31 @@ const STUDIO = [
   { label: 'Apps shipped', value: String(PROJECTS.length) },
 ];
 
+/* what the studio has reached, as a register like the works: the
+   milestone, then the app and the month it was crossed on the right. One
+   row per milestone, oldest first; a new round number (1,000 writers,
+   10,000,000 words) is a new row at the bottom. */
+const ACHIEVEMENTS = [
+  { text: 'The first 10 writers', app: 'Authorlytica', date: 'Nov 2025' },
+  { text: '100 writers', app: 'Authorlytica', date: 'Jan 2026' },
+  { text: '1,000,000 words tracked', app: 'Authorlytica', date: 'Feb 2026' },
+  /* month from memory: confirm in the Authorlytica data before launch */
+  { text: '100 writing projects completed', app: 'Authorlytica', date: 'Nov 2026' },
+];
+
 /* what the studio has made, as a register of works */
 const WORKS = [
-  { name: 'Authorlytica', kind: 'Writing tracker, web app', href: 'https://authorlytica.com' },
-  { name: 'Museum timer', kind: 'Focus timer, web app', href: 'https://timer.adamrendo.com' },
+  /* oldest first, like the achievements. released: the month the studio
+     put it out (Authorlytica's first public
+     beta; Celestial Sounds' relaunch, its first Play Store release was 2020) */
   {
     name: 'Celestial Sounds',
     kind: 'Sleeping aid, Android app',
+    released: 'Aug 2025',
     href: 'https://play.google.com/store/apps/details?id=com.rgather.celestialsounds.free',
   },
+  { name: 'Authorlytica', kind: 'Writing tracker, web app', released: 'Sep 2025', href: 'https://authorlytica.com' },
+  { name: 'Museum timer', kind: 'Focus timer, web app', released: 'Nov 2026', href: 'https://timer.adamrendo.com' },
 ];
 
 /* the studio's tenets (its design principles), T-01.., set out like the
@@ -115,12 +141,13 @@ export default function AboutPage() {
   return (
     <article className={base.wrap}>
       <RevealController />
+      <JsonLd data={aboutGraph()} />
 
       {/* part 1: the studio, an entity of its own */}
       <header className={styles.head} data-reveal data-snap>
         <h1 className={base.title}>Studio Adam Rendo</h1>
         <p className={base.lede}>
-          A studio in Europe that makes software. Solid tools with a human design, and details that delight.
+          A studio in Europe that designs software. Solid tools with a human design, and details that delight.
         </p>
       </header>
 
@@ -139,7 +166,7 @@ export default function AboutPage() {
 
       {/* what the studio has made */}
       <section className={styles.block} data-reveal data-snap>
-        <h2 className={styles.blockTitle}>Register of works</h2>
+        <h2 className={styles.blockTitle}>Works</h2>
         <ol className={styles.works}>
           {WORKS.map((w, i) => {
             const external = w.href.startsWith('http');
@@ -155,16 +182,34 @@ export default function AboutPage() {
                     {w.name}
                   </Link>
                 )}
-                <span className={styles.workKind}>{w.kind}</span>
+                <span className={styles.workKind}>
+                  {w.kind} · {w.released}
+                </span>
               </li>
             );
           })}
         </ol>
       </section>
 
+      {/* what the studio has reached, ruled like the works */}
+      <section className={styles.block} data-reveal data-snap>
+        <h2 className={styles.blockTitle}>Studio Achievements</h2>
+        <ol className={styles.works}>
+          {ACHIEVEMENTS.map((a, i) => (
+            <li key={a.text} data-snap>
+              <span className={styles.workNo}>A-{String(i + 1).padStart(2, '0')}</span>
+              <span className={styles.workName}>{a.text}</span>
+              <span className={styles.workKind}>
+                {a.app}, {a.date}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       {/* why the studio exists, straight on the sheet */}
       <section className={styles.block} data-reveal data-snap>
-        <h2 className={styles.blockTitle}>A thing of beauty</h2>
+        <h2 className={styles.blockTitle}>A Thing of Beauty is a Joy Forever</h2>
         <div className={styles.prose}>
           <p>
             Keats wrote that line in 1818 as the beginning of his epic poem
@@ -172,17 +217,16 @@ export default function AboutPage() {
             underworld in pursuit of an ideal beauty.
           </p>
           <p>
-            I adopted Keats&apos; line for my studio, because just like Keats I
-            think that with all the terribleness in the world, we are healed
-            through exposure to beauty, and great meaning is to be found in its
-            pursuit.
+            This line became the Studio&apos;s motto. Like Keats, it holds that
+            in a world with so much that is terrible, beauty heals the people
+            who meet it, and that the pursuit of beauty gives great meaning.
           </p>
           <p>
-            Most software is built as a tool. It serves its purpose, remaining as
-            neutral as possible. It has no character, no story beyond LinkedIn,
-            and no color except for corporate white-blue. I try to make things
-            with character, with stories, and with color: a solid functional
-            tool, with a human design, and details that delight.
+            Most software is built as a tool. It serves its purpose and stays
+            as neutral as possible: no character, no story beyond LinkedIn,
+            and little color. Studio Adam Rendo makes things with character,
+            with stories, and with flair: solid, functional tools with a human
+            design and details that delight.
           </p>
         </div>
       </section>
@@ -203,10 +247,10 @@ export default function AboutPage() {
 
       {/* part 2: the person behind it */}
       <header className={styles.partHead} data-reveal data-snap>
-        <h2 className={styles.blockTitle}>The person behind it</h2>
+        <h2 className={styles.blockTitle}>The Person</h2>
         <div className={styles.prose}>
           <p>
-            I&apos;m Adam, a European software developer. My favorite thing to
+            I&apos;m Adam, a European software designer. My favorite thing to
             do is to take something from nothing to finished, whether it&apos;s
             an app or a drawing. Click on the items if you&apos;d like to know something in particular.
           </p>
@@ -231,25 +275,27 @@ export default function AboutPage() {
         <PortraitHotspots main={currentMain()} />
       </figure>
 
-      {/* a short history, ruled as one line over two rows */}
+      {/* a short history, as the drawing's revision table */}
       <section className={styles.block} data-reveal data-snap>
-        <h2 className={styles.blockTitle}>A short personal history</h2>
-        <div className={styles.history}>
-          {[HISTORY.slice(0, 3), HISTORY.slice(3)].map((row, r) => (
-            <ol
-              key={r}
-              start={r * 3 + 1}
-              className={`${styles.timeline} ${r === 0 ? styles.rowFirst : styles.rowLast}`}
-            >
-              {row.map((h) => (
-                <li key={h.when}>
-                  <span className={styles.when}>{h.when}</span>
-                  <span className={styles.what}>{h.what}</span>
-                </li>
-              ))}
-            </ol>
-          ))}
-        </div>
+        <h2 className={styles.blockTitle}>A Short Personal History</h2>
+        <table className={styles.revisions}>
+          <thead>
+            <tr>
+              <th scope="col">Rev</th>
+              <th scope="col">Year</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {HISTORY.map((h, i) => (
+              <tr key={h.when} data-snap>
+                <td className={styles.rev}>{String.fromCharCode(65 + i)}</td>
+                <td className={styles.when}>{h.when}</td>
+                <td className={styles.what}>{h.what}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       {/* the way on: the full story, or a message */}
@@ -257,21 +303,20 @@ export default function AboutPage() {
         <h2 className={styles.blockTitle}>What&apos;s Next?</h2>
         <div className={styles.prose}>
           <p>
-            You&apos;ve met the studio and the person behind it. To see how it
-            all came together, follow the journey from the first sketch. And if
-            something here struck a chord, a city, a game, a record, tell me
-            about it.
+            You&apos;ve met the studio and the person behind it. To follow the
+            work as it happens, read the notes: releases, redesigns, and what's
+            worth reading and watching. And if something here struck a chord and you want to reach out, don&rsquo;t hesitate to get in touch.
           </p>
         </div>
         {/* a strip like the header's: ruled cells, each with its sheet no. */}
         <nav className={styles.nextActions} aria-label="What next">
-          <Link href="/journey" className={styles.nextLink} data-snap-w>
-            <span className={styles.nextNo}>{sheetFor('/journey').no}</span>
-            See the journey <ArrowRight />
+          <Link href="/notes" className={styles.nextLink} data-snap-w>
+            <span className={styles.nextNo}>{sheetFor('/notes').no}</span>
+            Read the notes <ArrowRight />
           </Link>
           <Link href="/contact" className={styles.nextLink} data-snap-w>
             <span className={styles.nextNo}>{sheetFor('/contact').no}</span>
-            Contact me <ArrowRight />
+            Get in contact <ArrowRight />
           </Link>
         </nav>
       </section>

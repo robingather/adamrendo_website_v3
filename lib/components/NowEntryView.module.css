@@ -4,7 +4,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line);
+  /* rules as shadows, never borders: a border adds a pixel per row and the
+     rows drift off the grid. The top rule is inset (the pixel just under the
+     list's top edge) and each row's rule outset (just under its bottom
+     edge), so every rule lies on a graph-paper line, two cells apart. */
+  box-shadow: inset 0 1px 0 var(--line);
 }
 
 .items li {
@@ -14,7 +18,9 @@
   gap: 16px;
   box-sizing: border-box;
   min-height: 48px;
-  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 var(--line);
+  /* a layout row: no text nudge, or the rules drop 4px off the lines */
+  top: 0;
 }
 
 .no {

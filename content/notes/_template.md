@@ -12,6 +12,8 @@ skipped, so this template never shows on the site.
 Frontmatter: `title` and `date` (YYYY-MM-DD) are required. `topic` is optional
 free text shown above the title (Film, Book, Music, Process, anything).
 `draft: true` shows the note in `npm run dev` but leaves it out of the build.
+`updated: 2027-01-10` (YYYY-MM-DD) marks a later revision: the note page shows
+it, and search engines and the feed read it as the date it last changed.
 `image: /notes/x.webp` and `image_alt: ...` tape a picture to the board next to
 the note's post-it (a book cover, a still, a screenshot).
 

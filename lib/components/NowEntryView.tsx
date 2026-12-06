@@ -18,6 +18,23 @@ function Segments({ item }: { item: NowEntry['items'][number] }) {
   );
 }
 
+/* A month's items as numbered ruled lines. Also used by the home page's
+   Now section, so both read the same. */
+export function NowItems({ items }: { items: NowEntry['items'] }) {
+  return (
+    <ol className={styles.items}>
+      {items.map((item, n) => (
+        <li key={n} data-snap>
+          <span className={styles.no}>{String(n + 1).padStart(2, '0')}</span>
+          <span className={styles.text}>
+            <Segments item={item} />
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /* One Now month, straight on the sheet: the items as numbered ruled lines,
    then the still on its diagonal hatching with a mono caption under it. */
 export default function NowEntryView({
@@ -31,16 +48,7 @@ export default function NowEntryView({
   const { figure } = entry;
   return (
     <div {...(reveal ? { 'data-reveal': '' } : {})} data-snap>
-      <ol className={styles.items}>
-        {entry.items.map((item, n) => (
-          <li key={n} data-snap>
-            <span className={styles.no}>{String(n + 1).padStart(2, '0')}</span>
-            <span className={styles.text}>
-              <Segments item={item} />
-            </span>
-          </li>
-        ))}
-      </ol>
+      <NowItems items={entry.items} />
 
       {figure && (
         <figure className={styles.figure}>

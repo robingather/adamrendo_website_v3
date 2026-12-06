@@ -1,0 +1,10 @@
+/* TEAM */
+Studio, design, code and drawings: Adam Rendo
+Site: https://adamrendo.com
+From: Europe
+
+/* SITE */
+Standards: HTML5, CSS3, TypeScript
+Components: Next.js, React, Tegaki
+Fonts: Archivo, IBM Plex Sans, IBM Plex Mono, Caveat
+Analytics: Umami (cookieless)

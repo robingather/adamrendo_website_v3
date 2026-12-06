@@ -93,6 +93,12 @@
   white-space: nowrap;
 }
 
+/* the section-head links carry no hand underline: the hover swipe alone
+   marks them */
+.moreLink::after {
+  display: none;
+}
+
 /* ---------- hero ---------- */
 .headline {
   --lh: 72px;
@@ -364,7 +370,7 @@
   gap: 24px;
 }
 
-/* ---------- now + latest drawing ----------
+/* ---------- now + this month's still ----------
    two equal columns with a two-cell gap: (W - 48) / 2 is whole cells for any
    column W of even cells */
 .twoUp {
@@ -374,111 +380,71 @@
   align-items: stretch;
 }
 
-.nowCard {
+.nowList {
   display: flex;
   flex-direction: column;
-  padding: 24px 48px;
 }
 
-.nowCardHead {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.nowMini {
-  margin: 24px 0 0;
-  padding: 0 0 0 24px;
-  font-size: 18px;
-  color: var(--ink-deep);
-  list-style: square;
-}
-
-.nowMini li + li {
-  margin-top: 24px;
-}
-
-.nowMini li::marker {
-  color: var(--accent);
-}
-
-/* pinned to the bottom of the card; the card height is whole cells (GridSnap)
-   so the auto margin is too */
-.nowLink {
-  /* the swipe covers the words, not the padding above them */
-  --mk-top: 23px;
-  display: block;
-  /* only as wide as its words, so the underline fits them */
-  align-self: flex-start;
+/* the month and the link to /now share the still's caption line: pushed to
+   the column's foot, which the grid stretches to the figure's height, and
+   set in the caption's face */
+.nowFoot {
   margin-top: auto;
-  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   line-height: 24px;
+  color: var(--ink-deep);
   position: relative;
   top: var(--nudge);
 }
 
-/* no frame: the drawing sits straight on the paper, pointed out by a
-   handwritten "latest drawing" and a pen arrow */
-.latestDrawing {
-  position: relative;
-  min-height: 336px;
+/* no hand underline: the hover swipe alone marks it */
+.nowLink {
+  color: var(--accent);
 }
 
-.latestImg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 26%;
-  display: block;
-  filter: var(--art-filter);
-}
-
-.latestTint {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--art-tint);
-  mix-blend-mode: var(--art-blend);
-}
-
-/* corner tag: right edge on the frame, width rounded to cells by GridSnap,
-   so its left and bottom rules land on grid lines */
-/* the note sits at the bottom right; the arrow rises from it up and to the
-   left, stopping short of the drawing */
-.latestNote {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  --note-size: 30px;
-  transform: rotate(-3deg);
-  transform-origin: right bottom;
-}
-
-.latestArrow {
-  position: absolute;
-  right: 132px;
-  bottom: 36px;
-  z-index: 1;
-  width: 96px;
-  height: 72px;
-  /* HandArrow points down-right; turned, it points up-left */
-  transform: rotate(180deg);
-}
-
-/* a paperless drawing sits straight on the sheet: no tint, and the whole
-   piece shown (contain) rather than cropped */
-.latestBare .latestImg {
-  object-fit: contain;
-}
-
-.latestBare .latestTint {
+.nowLink::after {
   display: none;
+}
+
+/* this month's film still from the Now entry, as on /now: a hairline ink
+   frame round the gray cut-out on diagonal hatching, a mono "Fig." caption */
+.still {
+  margin: 0;
+  align-self: start;
+}
+
+/* GridSnap rounds the image height up to whole cells; cover crops the few
+   extra pixels instead of stretching */
+.stillImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.stillCut {
+  background: repeating-linear-gradient(-45deg,
+      color-mix(in srgb, var(--ink) 45%, transparent) 0 1px,
+      transparent 1px 5px);
+}
+
+.stillCaption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-deep);
+}
+
+.stillNo {
+  color: var(--accent);
 }
 
 /* ---------- drawings: a ruled table of plates ----------
@@ -593,6 +559,7 @@
   box-shadow: 0 1px 2px rgba(var(--note-shadow-rgb), 0.15);
   backdrop-filter: blur(1px);
   pointer-events: none;
+  transition: opacity 0.3s ease;
 }
 
 .wall .drawingThumb::before {
@@ -603,6 +570,33 @@
 .wall .drawingThumb::after {
   right: -16px;
   rotate: 43deg;
+}
+
+/* a sheet held up close (zoomed) has come off its tape, as on /drawings */
+.wall .drawingThumb[data-zoomed]::before,
+.wall .drawingThumb[data-zoomed]::after {
+  opacity: 0;
+}
+
+/* the zoomed piece comes in front of everything. Each section is a stacking
+   context (z-index 1), so DrawingWaft's z-index on the tile's parent cannot
+   reach past later sections or the nav: the section itself is lifted while
+   it holds the zoomed piece. */
+.section:has([data-zoomed]) {
+  z-index: 400;
+}
+
+/* the magnifier says a click zooms (DrawingWaft); zoomed, it says a click
+   sends it home. DrawingWaft does nothing under reduced motion, so neither
+   does the cursor. */
+@media (prefers-reduced-motion: no-preference) {
+  .drawingThumb {
+    cursor: zoom-in;
+  }
+
+  .drawingThumb[data-zoomed] {
+    cursor: zoom-out;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -664,7 +658,4 @@
     gap: 24px;
   }
 
-  .nowCard {
-    padding: 24px;
-  }
 }

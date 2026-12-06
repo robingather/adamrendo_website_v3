@@ -46,7 +46,7 @@ export default function ThenReader({ initialPeriod }: { initialPeriod: string })
 
   // Keep the tab title current across in-place steps.
   useEffect(() => {
-    document.title = `Then: ${entry.label} | Adam Rendo`;
+    document.title = `Then: ${entry.label} | Studio Adam Rendo`;
   }, [entry.label]);
 
   // Follow browser back/forward between visited months.

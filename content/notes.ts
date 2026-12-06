@@ -105,6 +105,12 @@ function load(file: string): Note {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date ?? '')) {
     throw new Error(`Note "${slug}": date must be YYYY-MM-DD`);
   }
+  if (data.updated && !/^\d{4}-\d{2}-\d{2}$/.test(data.updated)) {
+    throw new Error(`Note "${slug}": updated must be YYYY-MM-DD`);
+  }
+  if (data.updated && data.updated < data.date) {
+    throw new Error(`Note "${slug}": updated (${data.updated}) is before date (${data.date})`);
+  }
   const blocks = body
     .trim()
     .split(/\r?\n\s*\r?\n/)
@@ -115,6 +121,7 @@ function load(file: string): Note {
     slug,
     title: data.title ?? slug,
     date: data.date,
+    updated: data.updated || undefined,
     topic: data.topic || undefined,
     image: frontImage(data, slug),
     short: isShort(blocks),

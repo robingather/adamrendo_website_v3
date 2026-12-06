@@ -36,7 +36,10 @@
 .ledeRow {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  /* not baseline: that shifts the nudged lines off their cells and the row
+     grows two px, pushing everything under it off the grid. The nudge
+     already sets each baseline just above the same grid line. */
+  align-items: flex-start;
   gap: 24px;
   margin: 0 0 24px;
 }

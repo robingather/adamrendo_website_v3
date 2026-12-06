@@ -50,9 +50,7 @@ export default function CookiesPage() {
         <li>Browser type</li>
         <li>Country (based on anonymized geolocation)</li>
       </ul>
-      <p>
-        <strong>What Umami does NOT collect:</strong>
-      </p>
+      <p>It does <strong>not</strong> collect:</p>
       <ul>
         <li>Personal identifiable information (PII)</li>
         <li>IP addresses</li>
@@ -62,7 +60,7 @@ export default function CookiesPage() {
 
       <h2>Third-Party Cookies</h2>
       <p>
-        adamrendo.com does <strong>not</strong> use any third-party advertising
+        adamrendo.com does not use any third-party advertising
         or tracking cookies, and embeds no third-party scripts that would set
         them.
       </p>

@@ -37,9 +37,9 @@ const STROKES = [
 
 const SRC = '/identity/signature_black_thick.webp';
 /** pen speed, viewBox units per second */
-const PEN = 2600;
+const PEN = 3400;
 /** pause while the pen lifts between strokes, s */
-const LIFT = 0.07;
+const LIFT = 0.05;
 
 export default function Signature({ className }: { className?: string }) {
   const mask = `sig${useId().replace(/:/g, '')}`;

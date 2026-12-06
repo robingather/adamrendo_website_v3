@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import RevealController from '@/lib/components/RevealController';
 import DrawingWaft from '@/lib/components/DrawingWaft';
+import JsonLd from '@/lib/components/JsonLd';
+import { drawingsGraph } from '@/lib/seo';
 import DrawingTile from './DrawingTile';
 import { DRAWINGS_PAGE, DRAWINGS_PAGE_STYLE } from '@/content/drawings';
 import styles from './Drawings.module.css';
@@ -19,6 +21,7 @@ export default function DrawingsPage() {
     <div className={styles.wrap}>
       <RevealController />
       <DrawingWaft />
+      <JsonLd data={drawingsGraph()} />
 
       <header className={styles.head} data-reveal>
         <h1 className={styles.title}>Drawings</h1>

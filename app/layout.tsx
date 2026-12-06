@@ -6,6 +6,8 @@ import SheetFrame from '@/lib/components/SheetFrame';
 import GridSnap from '@/lib/components/GridSnap';
 import Nav from '@/lib/components/Nav';
 import Footer from '@/lib/components/Footer';
+import JsonLd from '@/lib/components/JsonLd';
+import { siteGraph, SITE_NAME } from '@/lib/seo';
 
 /* Display face: a plain technical grotesk, the lettering of a drawing set.
    Italic is kept for the one emphasised phrase in the hero. */
@@ -46,20 +48,11 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Adam Rendo',
-    template: '%s | Adam Rendo',
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
-    'The official home of Adam Rendo — creator of beautiful and fun apps and digital art.',
-  keywords: [
-    'Adam Rendo',
-    'Celestial Sounds',
-    'Authorlytica',
-    'indie games',
-    'melancholic art',
-    'sound design',
-    'charcoal drawing',
-  ],
+    'Studio Adam Rendo: a studio in Europe that designs software. Solid tools with a human design, and details that delight.',
   authors: [{ name: 'Adam Rendo', url: 'https://adamrendo.com' }],
   creator: 'Adam Rendo',
   publisher: 'Adam Rendo',
@@ -69,7 +62,7 @@ export const metadata: Metadata = {
      them. Left off, Next derives og:title and og:description from each page's
      own title and description. */
   openGraph: {
-    siteName: 'Adam Rendo',
+    siteName: SITE_NAME,
     images: [
       {
         url: '/identity/banner_mini.webp',
@@ -84,7 +77,7 @@ export const metadata: Metadata = {
   /* No title/description here on purpose: Next replaces the whole `twitter`
      object rather than merging it, so anything set here would show on every
      page. Left off, X falls back to each page's own og:title / og:description.
-     Canonicals live on the pages too — a canonical here inherits everywhere
+     Canonicals live on the pages too: a canonical here inherits everywhere
      and would point all 12 routes at the homepage. */
   twitter: {
     card: 'summary_large_image',
@@ -116,28 +109,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@graph': [
-                {
-                  '@type': 'WebSite',
-                  name: 'Adam Rendo',
-                  url: 'https://adamrendo.com',
-                },
-                {
-                  '@type': 'Person',
-                  name: 'Adam Rendo',
-                  url: 'https://adamrendo.com',
-                  jobTitle: 'Software Artist',
-                  description: 'European software artist and indie developer.',
-                },
-              ],
-            }),
-          }}
+        {/* the notes feed, announced on every page. A <link> and not
+            metadata.alternates.types: each page sets its own `alternates`
+            (canonical), and Next replaces that object rather than merging it.
+            React hoists this into <head>. */}
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="Notes by Adam Rendo"
+          href="/notes/feed.xml"
         />
+        <JsonLd data={siteGraph()} />
         <SheetFrame />
         <Nav />
         <main>{children}</main>

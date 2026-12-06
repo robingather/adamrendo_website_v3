@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next';
-import { ARCHIVE } from '@/content/now';
-import { notePages } from '@/content/notes';
-
-const BASE = 'https://adamrendo.com';
+import { ARCHIVE, NOW } from '@/content/now';
+import { allNotes, notePages } from '@/content/notes';
+import { SITE } from '@/lib/seo';
 
 export const dynamic = 'error';
 
@@ -13,47 +12,44 @@ function periodToDate(period: string): Date {
   return new Date(Date.UTC(year, month - 1, 1));
 }
 
+function day(date: string): Date {
+  return new Date(`${date}T00:00:00Z`);
+}
+
+/* lastModified is set only where the content carries a real date. Google
+   ignores lastmod on a site where it is always "now", so a page with no known
+   date (About, Contact, Drawings, the legal pages) leaves it out rather than
+   reporting the build time. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  // static export: this is the build date, which is what "last changed" means
-  // for a site with no CMS behind it
-  const built = new Date();
+  const notes = allNotes();
+  const nowDate = periodToDate(NOW.period);
+  const noteDates = notes.map((n) => n.updated ?? n.date).sort();
+  const newestNote = noteDates.length ? day(noteDates[noteDates.length - 1]) : undefined;
+  const homeDate =
+    newestNote && newestNote > nowDate ? newestNote : nowDate;
+
+  const page = (path: string, lastModified?: Date) => ({
+    url: `${SITE}${path}/`,
+    ...(lastModified ? { lastModified } : {}),
+  });
 
   const staticRoutes = [
-    '',
-    '/now',
-    '/about',
-    '/contact',
-    '/then',
-    '/notes',
-    '/drawings',
-    '/journey',
-  ].map(
-    (path) => ({
-      url: `${BASE}${path}/`,
-      lastModified: built,
-      changeFrequency: 'monthly' as const,
-    })
-  );
-
-  const legalRoutes = ['/imprint', '/privacy', '/cookies'].map((path) => ({
-    url: `${BASE}${path}/`,
-    lastModified: built,
-    changeFrequency: 'yearly' as const,
-  }));
+    page('', homeDate),
+    page('/now', nowDate),
+    page('/then', nowDate),
+    page('/notes', newestNote),
+    page('/drawings'),
+    page('/about'),
+    page('/contact'),
+    page('/imprint'),
+    page('/privacy'),
+    page('/cookies'),
+  ];
 
   // an archived month is frozen once it is written, so it dates from its month
-  // rather than from whenever the site was last rebuilt
-  const thenRoutes = ARCHIVE.map((e) => ({
-    url: `${BASE}/then/${e.period}/`,
-    lastModified: periodToDate(e.period),
-    changeFrequency: 'yearly' as const,
-  }));
+  const thenRoutes = ARCHIVE.map((e) => page(`/then/${e.period}`, periodToDate(e.period)));
 
-  const noteRoutes = notePages().map((n) => ({
-    url: `${BASE}/notes/${n.slug}/`,
-    lastModified: new Date(`${n.date}T00:00:00Z`),
-    changeFrequency: 'yearly' as const,
-  }));
+  const noteRoutes = notePages().map((n) => page(`/notes/${n.slug}`, day(n.updated ?? n.date)));
 
-  return [...staticRoutes, ...legalRoutes, ...thenRoutes, ...noteRoutes];
+  return [...staticRoutes, ...thenRoutes, ...noteRoutes];
 }

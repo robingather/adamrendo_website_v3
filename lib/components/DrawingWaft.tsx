@@ -13,6 +13,11 @@ import { useEffect } from 'react';
  */
 const ZOOM_MARGIN = 0.86; // fraction of the shorter viewport axis the zoomed piece fills
 const ZOOM_MAX = 900; // px cap on the zoomed size
+/* while zoomed, the sheet tilts a little in 3D under the mouse: the side
+   the pointer is on leans away, up to TILT degrees at the viewport's edge,
+   seen from PERSPECTIVE px away, as if held in the hand */
+const TILT = 4;
+const PERSPECTIVE = 1600;
 
 export default function DrawingWaft() {
   useEffect(() => {
@@ -28,6 +33,11 @@ export default function DrawingWaft() {
     const root = document.documentElement;
     /** the pending end of a flight home, per tile: cancelled if it reopens */
     const landing = new Map<number, () => void>();
+    /** the zoomed tile's place and size, the tilt goes between them */
+    let zoomMove = '';
+    let zoomScale = '';
+    const zoomTransform = (rx = 0, ry = 0) =>
+      `${zoomMove} perspective(${PERSPECTIVE}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) ${zoomScale}`;
 
     const restingRect = (el: HTMLElement) => {
       const prevT = el.style.transform;
@@ -56,6 +66,7 @@ export default function DrawingWaft() {
       landing.get(i)?.();
       focused = i;
       armed = false;
+      zoomMove = '';
       // lets CSS back a paperless (`bare`) drawing with a sheet while it is up
       el.dataset.zoomed = '';
 
@@ -109,9 +120,9 @@ export default function DrawingWaft() {
       // let the browser commit the starting state before animating
       requestAnimationFrame(() => {
         if (focused !== i) return;
-        el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(
-          1
-        )}px) scale(${scale.toFixed(4)})`;
+        zoomMove = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)`;
+        zoomScale = `scale(${scale.toFixed(4)})`;
+        el.style.transform = zoomTransform();
       });
     };
 
@@ -122,6 +133,7 @@ export default function DrawingWaft() {
       const mat = el.parentElement;
       focused = null;
       armed = false;
+      zoomMove = '';
 
       el.style.transform = '';
       el.style.boxShadow = '';
@@ -178,11 +190,24 @@ export default function DrawingWaft() {
     window.addEventListener('keydown', onKey);
     document.addEventListener('click', onDocClick);
 
+    /* the slight tilt: the pointer's offset from the viewport centre, -1..1
+       on each axis. Pointer right: the right side leans away (rotateY +);
+       pointer up: the top leans away (rotateX +). Waits for the flight's
+       target, set in focusTile's animation frame. */
+    const tilt = (el: HTMLElement, x: number, y: number) => {
+      if (!zoomMove) return;
+      const nx = (x / window.innerWidth) * 2 - 1;
+      const ny = (y / window.innerHeight) * 2 - 1;
+      el.style.transform = zoomTransform(-ny * TILT, nx * TILT);
+    };
+
     // once armed, leaving the zoomed piece sends it home
     const onMove = (ev: PointerEvent) => {
       const pointerX = ev.clientX;
       const pointerY = ev.clientY;
-      if (focused === null || !armed) return;
+      if (focused === null) return;
+      if (ev.pointerType === 'mouse') tilt(tiles[focused], pointerX, pointerY);
+      if (!armed) return;
       const r = tiles[focused].getBoundingClientRect();
       if (
         pointerX < r.left ||

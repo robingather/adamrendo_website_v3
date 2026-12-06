@@ -99,61 +99,6 @@ export interface Project {
   links: { label: string; href: string }[];
 }
 
-/** A screenshot or photo attached to a journey node. */
-export interface JourneyMedia {
-  src: string;
-  alt: string;
-  caption?: string;
-  /** intrinsic pixels — next/image needs them under the custom loader */
-  width: number;
-  height: number;
-}
-
-/**
- * One beat in the /journey roadmap, read oldest-first, top to bottom.
- * `id` is a stable kebab slug: it is the React key and the element `id`, so
- * every node is deep-linkable (`/journey/#beta-launch`).
- */
-export type JourneyNode =
-  /** the default beat: date, title, prose, optionally a picture */
-  | {
-      kind: 'milestone';
-      id: string;
-      /** short display date, e.g. "April 2023"; omit on an undated closer */
-      date?: string;
-      /** machine date for <time datetime>, YYYY-MM or YYYY-MM-DD */
-      iso?: string;
-      title: string;
-      body: string[];
-      media?: JourneyMedia;
-    }
-  /** same as a milestone, plus a mono version chip */
-  | {
-      kind: 'release';
-      id: string;
-      date: string;
-      iso: string;
-      /** e.g. "0.18" — the view adds the "Beta" prefix */
-      version: string;
-      title: string;
-      body: string[];
-      media?: JourneyMedia;
-    }
-  /** a number-forward beat: one big figure, one line under it */
-  | {
-      kind: 'stat';
-      id: string;
-      date?: string;
-      iso?: string;
-      /** e.g. "4M" */
-      value: string;
-      /** e.g. "words tracked" */
-      unit: string;
-      body: string[];
-    }
-  /** a full-width band that breaks the spine between chapters */
-  | { kind: 'era'; id: string; label: string; note?: string };
-
 export type StoryBlock = { type: 'p'; text: string } | { type: 'hr' };
 
 export interface Story {
@@ -184,6 +129,8 @@ export interface Note {
   title: string;
   /** "YYYY-MM-DD" */
   date: string;
+  /** "YYYY-MM-DD", set when the note was revised after `date` */
+  updated?: string;
   /** what it is about, free text: "Film", "Book", "Process", ... */
   topic?: string;
   /** a photo taped onto the post-it (and shown at the top of the note page) */

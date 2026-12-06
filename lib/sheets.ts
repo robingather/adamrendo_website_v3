@@ -13,12 +13,12 @@ export interface Sheet {
 const SHEETS: Record<string, Sheet> = {
   '/': { no: 'P-00', title: 'Studio' },
   '/now': { no: 'P-01', title: 'Now' },
-  '/then': { no: 'P-02', title: 'Then' },
-  '/notes': { no: 'P-03', title: 'Notes' },
-  '/drawings': { no: 'P-04', title: 'Drawings' },
-  '/journey': { no: 'P-05', title: 'Journey' },
-  '/about': { no: 'P-06', title: 'About' },
-  '/contact': { no: 'P-07', title: 'Contact' },
+  /* the Now archive shares the Now sheet, so the nav runs without a gap */
+  '/then': { no: 'P-01', title: 'Then' },
+  '/notes': { no: 'P-02', title: 'Notes' },
+  '/drawings': { no: 'P-03', title: 'Drawings' },
+  '/about': { no: 'P-04', title: 'About' },
+  '/contact': { no: 'P-05', title: 'Contact' },
   '/imprint': { no: 'L-01', title: 'Imprint' },
   '/privacy': { no: 'L-02', title: 'Privacy' },
   '/cookies': { no: 'L-03', title: 'Cookies' },

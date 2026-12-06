@@ -42,12 +42,10 @@ run** — v1 still serves production.
 app/
   layout.tsx          fonts, metadata, JSON-LD, Umami script, <SheetFrame/> <Nav/> <Footer/>
   globals.css         design tokens (:root), grid sheet, .panel, .dim, reset
-  page.tsx            home: hero, work, now+latest-drawing, drawings grid (section callouts)
+  page.tsx            home: hero, work, now+the month's film still, drawings grid (section callouts)
   now/                live Now entry (ENTRIES[0])
   then/ , then/[period]/   Now archive (ENTRIES[1..])
   drawings/           masonry gallery, has DrawingWaft
-  journey/            /journey timeline spine, has JourneyZoom. No cards: entries on the paper,
-                      era heads on a 2px ink rule, title/lede/buttons from the About modules
   about/              own layout (About.module.css), long-form
   contact/            drawing sheet like /about (reuses About + AboutSheet modules)
   imprint/ , privacy/ , cookies/   also via LegalPage
@@ -78,8 +76,9 @@ through a token.
   `<SheetFrame/>` (`lib/components/SheetFrame.tsx`) is the sheet border with
   zone letters/numbers and corner registration marks.
 - **Sheet numbers**: `lib/sheets.ts` maps each route to a sheet (`/` P-00,
-  `/now` P-01, `/then` P-02, `/notes` P-03, `/drawings` P-04, `/journey` P-05, `/about` P-06,
-  `/contact` P-07, legal L-01..03). The nav, the footer title block and page
+  `/now` P-01, `/then` P-01 (the Now archive shares its sheet, so the nav has
+  no gap), `/notes` P-02, `/drawings` P-03, `/about` P-04,
+  `/contact` P-05, legal L-01..03). The nav, the footer title block and page
   home section callouts read from it.
 - **`.panel`** (global class, replaced v2's `.glass`): `--panel` fill (half
   translucent, like vellum, so the grid shows through and text reads as
@@ -95,16 +94,17 @@ through a token.
   YouTube, Instagram; one with an empty `href` is left out). Brand icons come
   from `@fortawesome/free-brands-svg-icons`, drawn as raw SVG like the About
   fact squares.
-- **Drawings in blueprint**: `--art-filter` inverts the charcoal to white line
-  and the `.tint` span screen-blends `--art-tint` blue over it, so each drawing
-  prints as a blueprint. On vellum both are neutral. `.vignette` no longer
-  masks; it only isolates that blend.
+- **Drawings in blueprint**: the drawings look the same in both themes
+  (photos of paper taped to the sheet): `--art-filter`, `--art-tint` and
+  `--art-blend` hold the vellum values in dark too. Only the hero flower
+  turns to white chalk, by its own invert in Home.module.css. `.vignette`
+  only isolates the (now neutral) tint blend.
 - **eyebrow**: `.eyebrow` = mono 11px, `0.2em` tracking, uppercase, `--eyebrow`.
   Page titles carry no eyebrow above or beside them (removed Dec 2026), except
   `/now`'s "Updated <month>".
 - Buttons and small links are mono, uppercase, `0.12em` tracking, square.
 - Never a card inside a card. Pages are text on the paper (About, Contact,
-  Now, Journey); a framed thing inside them (screenshot, still) gets a
+  Now); a framed thing inside them (screenshot, still) gets a
   hairline ink frame, not a `.panel`.
 - Motion respects `@media (prefers-reduced-motion: reduce)` everywhere.
 - No em dashes in UI copy. No emoji.
@@ -115,13 +115,17 @@ One cell = 24px (`--u`). The grid paper is on `<body>` (width rounded to
 even px), centred: a grid line runs through the page centre, lines start at
 the page top. Rules that keep boxes on it:
 
-- **Columns**: `width: var(--col-wide | --col-journey | --col-mid | --col-text
-  | --col-narrow)` + `margin-inline: auto`. Each is `round(down, 100% - 2 *
-  gutter, 48px)` capped at 1200/1056/864/768/624, so both edges land on lines. 1200 puts the
+- **Columns**: `width: var(--col-wide | --col-mid | --col-text
+  | --col-doc | --col-narrow)` + `margin-inline: auto`. Each is `round(down, 100% - 2 *
+  gutter, 48px)` capped at 1200/864/768/672/624, so both edges land on lines. 1200 puts the
   wide column's edges on the heavy 120px lines (center +-600). Top-level
-  text pages (Now, Then, Journey, About, Contact, legal) all use `--col-mid`
+  text pages (Now, Then, About, Contact) all use `--col-mid`
   and the same three-cell title (`--lh: 72px`, `clamp(2.75rem, 7vw, 3.75rem)`),
   with no back link above it. `/notes` uses `--col-wide` for the board.
+  Documents (the legal pages via LegalPage, a note's own page) use
+  `--col-doc` (672): a panel with two-cell padding round a 576px measure,
+  about 70 to 75 characters, so the text sits centred. Use it for any new
+  rendered-markdown page.
   Inner tracks use whole cells (`round(down, 25%, 24px)`, fixed px in 24s, or
   `1fr` next to whole-cell tracks). A third needs `100% / 3 + 0.05px` or it
   rounds a cell short.
@@ -166,9 +170,9 @@ the page top. Rules that keep boxes on it:
   placed (no width of its own), so `HandNote` renders an invisible sizer copy
   in the same face and lays Tegaki's root over it. Without the sizer the
   canvas stays blank, with no error.
-  Used on the home page: "latest drawing" beside the latest drawing
-  (`.latestNote`)
-  with a pen arrow (`HandArrow`, an SVG stroke drawn in, accent ink). No notes
+  Not used on any page at the moment (the home page's "latest drawing" note
+  went with the latest drawing); `HandArrow` is its pen arrow (an SVG stroke
+  drawn in, accent ink). No notes
   on section headings: the owner asked for none. A note or arrow inside a
   `[data-reveal]` block waits until that block has inked in
   (`lib/hooks/useWhenShown.ts`). Size a note with `--note-size`, never
@@ -235,7 +239,8 @@ mono caps with the global `.ink-link` (globals.css): a hand underline (an
 SVG mask) and, on hover, a highlighter swipe behind the words instead of a
 redraw. Per context it takes `--link-marker/--link-marker-ink/--link-ul/
 --ul-bottom/--mk-y`; the swipe is blue (`--link-marker`, on the sheets `--sheet-link-marker`). The home
-page's "Dig up the past", "All of them" and "Read the whole page" use it too. The sheet arrives folded like a booklet
+page's "What happened before" and "View them all" use it too, without the
+hand underline (only the swipe). The sheet arrives folded like a booklet
 (`lib/components/SheetFold.tsx`): centred in the column (translateX -25%),
 right half showing, the left half (`.flap`) folded over it with two
 `backface-visibility: hidden` sides in a `preserve-3d` flap: `.flapCover`
@@ -291,7 +296,9 @@ drawing, each inside a positioned parent it sets `z-index` on).
   at ~86% of the shorter axis (cap 900px); page scroll is frozen so it returns
   to the exact same spot. Closes on: click it again, cursor leaves its box
   (hit-tested in the pointermove handler, armed once the enter transition
-  ends), click outside, or Escape.
+  ends), click outside, or Escape. While zoomed, the sheet tilts slightly in
+  3D under the mouse (`TILT` degrees at the viewport edge, `PERSPECTIVE`
+  px), the tilt written into the same `transform` as the flight.
 
 Tunables are the `const`s at the top of the file.
 
@@ -409,8 +416,9 @@ while the flip is plainly working. Do not debug this from computed styles.
 - **Drawings**: titles/alts are best-guess — safe to rename. Each entry has a
   `year: ''` slot; a non-empty year renders right-aligned in the `/drawings`
   caption row, empty renders nothing. An optional `wip` (src/alt/width/height)
-  adds the flip button on `/drawings`. `LATEST_DRAWING` on the home page is the
-  first drawing that is not the hero, and the home grid skips both.
+  adds the flip button on `/drawings`. Beside the home Now card sits the live
+  entry's film still (`NOW.figure`, framed and captioned as on /now); the
+  home grid shows the first four drawings that are not the hero.
 - **Hero WIP portal** (`app/HeroDrawing.tsx`): over the flower's ink a
   132px circle follows the mouse and shows the `wip` shot in place (both
   images stacked, inverse radial masks at `--px/--py`, radius `@property
@@ -431,13 +439,16 @@ while the flip is plainly working. Do not debug this from computed styles.
 - **`/about`** is a drawing sheet (`app/about/page.tsx` +
   `AboutSheet.module.css`; `About.module.css` keeps only the frame: wrap,
   title, lede, portraitImg). Top to bottom: studio header, title block (`dl`
-  with the logo cell), Register of works (W-01..), A thing of beauty (prose on
+  with the logo cell), Register of works (W-01..), Studio Achievements (A-01.., same ruled rows:
+  figure, then what and when; `ACHIEVEMENTS`, updated by hand), A thing of beauty (prose on
   the paper), Design Tenets (T-01..07, in priority order), The person behind
   it, the portrait with `PortraitHotspots` (14 fact squares in two columns of
   seven; hover opens on mouse, tap/Enter on touch and keyboard; the panel takes
   no pointer events so the next square stays reachable), A short personal
-  history (a line over two rows), What's Next? (two header-style buttons to
-  /journey and /contact). Section headings are `.blockTitle`: an h2 with a 2px
+  history (a revision table), What's Next? (two header-style buttons to
+  /notes and /contact). There is no /journey page any more (removed Dec
+  2026): the personal story is the history table, releases and redesigns
+  are Process notes, achievements are the About register. Section headings are `.blockTitle`: an h2 with a 2px
   ink rule that lands on a grid line.
 - **Now / Then entries** (`NowEntryView`): no card. Items are numbered ruled
   rows (48px), the still sits on the paper in a hairline frame with a mono
@@ -457,10 +468,13 @@ while the flip is plainly working. Do not debug this from computed styles.
   plus `mark.ico`, `public/favicon.ico` and `apple-touch-icon.png` rendered
   from it. On the site it is `lib/components/Logo.tsx` (inline, currentColor),
   24px in the footer title block before "Studio Adam Rendo" (not in the nav).
-- **Nav** (`lib/components/Nav.tsx`): sticky (`.wrap` `top: -24px`, so the strip rides one
-  cell below the window top; near-solid paper + blur so it reads over the
-  sheets). a ruled strip. Links are Now / Notes /
-  Drawings / Journey / About / Contact, each prefixed with its sheet number.
+- **Nav** (`lib/components/Nav.tsx`): sticky (`.wrap` `top: -24px`, so the strip stops one cell below the window
+  top by design; near-solid paper + blur so it reads over the sheets).
+  `.wrap::before` paints clean graph paper in that gap so scrolled content
+  disappears under it: the body's paper layers are shared `--paper-*` tokens
+  (`.paper-layers, body` in globals.css) and Nav.tsx keeps `--paper-y` at
+  minus the strip's page offset, so the band's lines meet the page grid. a ruled strip. Links are Now / Notes /
+  Drawings / About / Contact, each prefixed with its sheet number.
   No CTA cell: the home page is the work, so nothing needs a "start here".
 
 ## Not ported from v1 (do before this replaces v1 on S3)

@@ -24,7 +24,7 @@ export default function Footer() {
             Studio Adam Rendo
           </Link>
           <p className={styles.blurb}>
-            European indie developer making pretty things for the world to enjoy; focused, playful apps that accomplish their job in style.
+            A studio in Europe that designs software. Solid tools with a human design, and details that delight.
           </p>
         </div>
 
@@ -33,7 +33,6 @@ export default function Footer() {
           <Link href="/now">Now</Link>
           <Link href="/notes">Notes</Link>
           <Link href="/drawings">Drawings</Link>
-          <Link href="/journey">Journey</Link>
         </nav>
 
         <div className={`${styles.cell} ${styles.sheetCell}`}>

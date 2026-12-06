@@ -9,7 +9,7 @@ export const dynamic = 'error';
 
 export const metadata: Metadata = {
   title: 'Then',
-  description: 'The Now archive — what Adam was doing, month by month.',
+  description: 'The Now archive: what Adam was doing, month by month.',
   alternates: { canonical: '/then/' },
 };
 
@@ -22,7 +22,7 @@ export default function ThenIndexPage() {
         <h1 className={styles.title}>Then</h1>
       </header>
       <p className={styles.lede}>
-        An archive of monthly updates; what I've done over the years.
+        An archive of monthly updates; what I&rsquo;ve done over the years.
       </p>
 
       <ul className={styles.list}>

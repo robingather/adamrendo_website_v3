@@ -102,7 +102,24 @@ aws s3 sync "$BUILD_FOLDER" "$S3_BUCKET" \
 aws s3 sync "$BUILD_FOLDER" "$S3_BUCKET" \
   --exact-timestamps \
   --exclude "*" \
-  --include "*.html" --include "*.xml" --include "*.txt" \
+  --include "*.html" \
+  --cache-control "public,max-age=0,must-revalidate"
+
+# .xml and .txt each on their own pass with an explicit charset: S3 guesses a
+# type with none, and the feed and llms.txt hold non-ASCII text (ō, …) that a
+# client could then misread.
+aws s3 sync "$BUILD_FOLDER" "$S3_BUCKET" \
+  --exact-timestamps \
+  --exclude "*" \
+  --include "*.xml" \
+  --content-type "application/xml; charset=utf-8" \
+  --cache-control "public,max-age=0,must-revalidate"
+
+aws s3 sync "$BUILD_FOLDER" "$S3_BUCKET" \
+  --exact-timestamps \
+  --exclude "*" \
+  --include "*.txt" \
+  --content-type "text/plain; charset=utf-8" \
   --cache-control "public,max-age=0,must-revalidate"
 
 if [ $? -eq 0 ]; then

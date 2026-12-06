@@ -106,10 +106,12 @@
   /* column widths: whole even cells, capped. Fallback without round(): the
      cap or the viewport less gutters (centred, edges may miss the lines) */
   --col-wide: min(1200px, calc(100% - 2 * var(--gutter)));
-  --col-journey: min(1056px, calc(100% - 2 * var(--gutter)));
   --col-mid: min(864px, calc(100% - 2 * var(--gutter)));
   --col-text: min(768px, calc(100% - 2 * var(--gutter)));
   --col-narrow: min(624px, calc(100% - 2 * var(--gutter)));
+  /* a document (legal pages, note pages): a 576px measure, about 70 to 75
+     characters, plus the panel's two-cell padding each side */
+  --col-doc: min(672px, calc(100% - 2 * var(--gutter)));
 
   /* drawn edges. A 1px rule covers top+left from inside and right+bottom from
      outside, so all four lie on the grid lines the box spans. */
@@ -150,10 +152,10 @@
 @supports (width: round(down, 100px, 48px)) {
   :root {
     --col-wide: min(1200px, round(down, 100% - 2 * var(--gutter), 48px));
-    --col-journey: min(1056px, round(down, 100% - 2 * var(--gutter), 48px));
     --col-mid: min(864px, round(down, 100% - 2 * var(--gutter), 48px));
     --col-text: min(768px, round(down, 100% - 2 * var(--gutter), 48px));
     --col-narrow: min(624px, round(down, 100% - 2 * var(--gutter), 48px));
+    --col-doc: min(672px, round(down, 100% - 2 * var(--gutter), 48px));
   }
 }
 
@@ -222,11 +224,12 @@
   --sheet-wash: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(120, 170, 230, 0.22), rgba(120, 170, 230, 0));
   --tooth-blend: soft-light;
 
-  /* a charcoal drawing, printed as a blueprint: invert to white line on
-     black, then a screen-blended blue lifts the black to the print colour */
-  --art-filter: grayscale(1) contrast(1.35) brightness(1.08) invert(1);
-  --art-tint: #15406f;
-  --art-blend: screen;
+  /* the drawings look the same as on vellum: a sheet of paper taped to the
+     blueprint, not reprinted as one. Only the hero flower turns to white
+     chalk (its own invert in Home.module.css). */
+  --art-filter: grayscale(0.15) contrast(1.04);
+  --art-tint: transparent;
+  --art-blend: normal;
   --portrait-filter: grayscale(1) contrast(1.1) brightness(1.05);
 
   /* post-its under the blueprint's dim light: the same papers, a step darker */
@@ -250,6 +253,32 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* the graph paper's layers, shared by <body> and the band above the sticky
+   Nav strip (Nav.module.css), which repaints the paper in line with the page
+   so nothing shows above the strip. Positions take a y offset (--paper-y,
+   0 on body); an element that sets its own --paper-y needs the
+   .paper-layers class, so the layers resolve against its value. */
+.paper-layers,
+body {
+  --paper-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E"),
+    var(--sheet-wash),
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  --paper-size: 140px 140px, 100% 900px, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  --paper-repeat: repeat, no-repeat, repeat, repeat, repeat, repeat;
+  --paper-y: 0px;
+  --paper-position:
+    0 var(--paper-y),
+    0 var(--paper-y),
+    calc(50% + 60px) var(--paper-y),
+    calc(50% + 60px) var(--paper-y),
+    calc(50% + 12px) var(--paper-y),
+    calc(50% + 12px) var(--paper-y);
+}
+
 /* The sheet lives on <body>, whose width is rounded to whole pixels pairs so
    its centre (the grid origin) is never on a half pixel. Grid lines run
    through the centre: the 24px tile is offset half a tile so its line, drawn
@@ -271,22 +300,10 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   background-color: var(--paper);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E"),
-    var(--sheet-wash),
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
-  background-size: 140px 140px, 100% 900px, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  background-repeat: repeat, no-repeat, repeat, repeat, repeat, repeat;
-  background-position:
-    0 0,
-    0 0,
-    calc(50% + 60px) 0,
-    calc(50% + 60px) 0,
-    calc(50% + 12px) 0,
-    calc(50% + 12px) 0;
+  background-image: var(--paper-image);
+  background-size: var(--paper-size);
+  background-repeat: var(--paper-repeat);
+  background-position: var(--paper-position);
   background-blend-mode: var(--tooth-blend), normal, normal, normal, normal, normal;
 }
 
@@ -586,5 +603,36 @@ img {
   .ink-link,
   .ink-link::before {
     transition: none;
+  }
+}
+
+/* Theme change: a left-to-right wipe, the same as the Authorlytica site.
+   ThemeToggle runs the switch inside document.startViewTransition; the old
+   theme stays put while the new one is uncovered over it by a growing clip.
+   Browsers without View Transitions, and reduced motion, switch at once. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-wipe 0.8s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes theme-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

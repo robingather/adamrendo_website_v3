@@ -394,6 +394,12 @@
 }
 
 /* ---------- a single note ---------- */
+/* a note's own page is a document like the legal pages: --col-doc, so the
+   576px text sits centred in its panel */
+.doc {
+  width: var(--col-doc);
+}
+
 .noteHead {
   margin-bottom: 48px;
 }
@@ -423,7 +429,6 @@
 
 .body p {
   margin: 0 0 24px;
-  max-width: 64ch;
 }
 
 .body h2 {

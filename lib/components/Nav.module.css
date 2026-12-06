@@ -13,6 +13,26 @@
   align-items: center;
 }
 
+/* the padding above the strip, repainted with the graph paper in line with
+   the page grid (Nav.tsx keeps --paper-y at minus the wrap's page offset), so
+   once the strip is stuck the cell above it is clean paper and the page
+   scrolls away under it */
+.wrap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 48px;
+  z-index: -1;
+  background-color: var(--paper);
+  background-image: var(--paper-image);
+  background-size: var(--paper-size);
+  background-repeat: var(--paper-repeat);
+  background-position: var(--paper-position);
+  background-blend-mode: var(--tooth-blend), normal, normal, normal, normal, normal;
+}
+
 /* a ruled strip across the top of the sheet. Every cell in it is 48px tall
    and a whole number of cells wide (GridSnap rounds the label widths), so the
    dividers fall on grid lines. :global(.panel) lifts specificity over the
@@ -195,6 +215,10 @@
 @media (max-width: 720px) {
   .wrap {
     padding-top: 24px;
+  }
+
+  .wrap::before {
+    height: 24px;
   }
 
   .brandName {

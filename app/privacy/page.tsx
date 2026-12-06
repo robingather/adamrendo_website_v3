@@ -15,8 +15,8 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy" updated="September 1, 2026">
       <h2>Introduction</h2>
       <p>
-        Studio Adam Rendo respects your privacy. This umbrella policy applies to all apps and services that Studio Adam Rendo publishes which don't have their own privacy policy (e.g. Celestial Sounds and the adamrendo.com website).
-        Authorlytica does <strong>not</strong> fall under this privacy policy, but under it's own:           <a
+        Studio Adam Rendo respects your privacy. This umbrella policy applies to all apps and services that Studio Adam Rendo publishes which don&rsquo;t have their own privacy policy (e.g. Celestial Sounds and the adamrendo.com website).
+        Authorlytica does not fall under this privacy policy, but under its own:           <a
           href="https://authorlytica.com/privacy-policy"
           target="_blank"
           rel="noopener noreferrer"
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
             Umami
           </a>{' '}
           to collect anonymous usage statistics. This includes page views,
-          referrers, device type, and country, but does <strong>not</strong>{' '}
+          referrers, device type, and country, but does not{' '}
           track individual users, store IP addresses, or use cookies for
           tracking. Data is not shared with third parties. See Umami&rsquo;s
           Privacy Policy:{' '}
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
         <li>
           <strong>No Commercial Use of Data</strong>
           <br />
-          Studio Adam Rendo does <strong>not</strong> sell, rent, or otherwise disclose
+          Studio Adam Rendo does not sell, rent, or otherwise disclose
           your personal data to any third party, advertiser, or marketing
           partner.
         </li>
@@ -70,11 +70,15 @@ export default function PrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>Request logs:</strong> IP address, timestamp, user-agent,
+          <strong>Request Logs</strong>
+          <br />
+          IP address, timestamp, user-agent,
           referrer
         </li>
         <li>
-          <strong>Performance metrics:</strong> availability, latency
+          <strong>Performance Metrics</strong>
+          <br />
+          Availability, latency
           (CloudWatch)
         </li>
       </ul>
