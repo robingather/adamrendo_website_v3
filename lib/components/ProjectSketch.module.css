@@ -1,4 +1,4 @@
-/* A pen-and-ink study on a blueprint sheet: everything in the sheet's ink */
+/* The art on a project's blueprint sheet: everything in the sheet's ink */
 .sketch {
   display: block;
   width: 100%;
@@ -7,84 +7,122 @@
   color: var(--sheet-ink);
 }
 
+/* a project's mark: its traced icon (--mark, a PNG) as a mask over the
+   sheet ink */
 .icon {
   display: block;
   width: 48px;
   height: 48px;
   flex: none;
-  overflow: visible;
-  color: var(--sheet-ink);
+  background: var(--sheet-ink);
+  mask: var(--mark) center / contain no-repeat;
 }
 
-:is(.sketch, .icon) :is(path, line, circle, ellipse) {
+.sketch :is(path, line, circle, ellipse) {
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* construction lines: thin, faint, ruled long */
-.c {
-  stroke-width: 0.6;
-  opacity: 0.4;
+/* ---------- the sheets ---------- */
+
+/* Authorlytica's trend chart: the base line, the weekly bars, and the fast,
+   medium and slow averages (the slow one is the long-term trend) */
+.axis {
+  stroke-width: 2;
 }
 
-/* contours */
-.m {
+.bar {
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.fast {
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+
+.medium {
+  stroke-width: 1.8;
+}
+
+.slow {
+  stroke-width: 3;
+}
+
+/* Celestial Sounds: the orbits and the sound card */
+.orbit {
+  stroke-width: 1.2;
+  stroke-dasharray: 2 7;
+  stroke-opacity: 0.7;
+}
+
+.card {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.cardText {
+  font-family: var(--font-body);
+  fill: currentColor;
+  text-anchor: end;
+}
+
+/* Museum timer: the candelabra's outline and the painting's frame, the
+   hatch, and the solid pixels as strokes one pixel (5 units) thick */
+.sketch .mtLine {
   stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 
-/* fine detail, dimension lines */
-.f {
-  stroke-width: 0.9;
-  opacity: 0.85;
+.sketch .mtHatch {
+  stroke-width: 1;
+  stroke-linecap: butt;
 }
 
-/* hatching */
-.h {
-  stroke-width: 0.7;
-  opacity: 0.7;
+.sketch .mtSolid {
+  stroke-width: 5;
+  stroke-linecap: butt;
 }
 
-/* the second, looser pass over every line */
-.second {
-  opacity: 0.45;
-}
-
-.note text {
-  font-family: var(--font-hand), cursive;
-  font-size: 21px;
+.sketch .mtDot {
   fill: currentColor;
   stroke: none;
 }
 
-.leader {
-  stroke-width: 0.8;
-  opacity: 0.8;
+/* inside a mask: the pen that sweeps round an orbit or a planet and
+   reveals it as it goes */
+.sketch .sweep {
+  stroke: #fff;
+  stroke-linecap: butt;
 }
 
 /* ---------- drawing in ----------
-   Only once JS has dashed every stroke at its measured length and timed the
-   notes (.armed, inline styles); without it the sketch is simply shown.
-   Strokes follow each other in DOM order: construction, contours, hatching
-   (--i * 22ms, 0.45s each). When the last is down, each note's leader line
-   is ruled and its text written left to right, line by line (--at). */
-.armed .note text {
-  clip-path: inset(-20% 100% -20% 0);
+   Only once JS has dashed every stroke at its measured length (.armed,
+   inline styles); without it the art is simply shown. Strokes follow each
+   other in DOM order (--i * --gap, at most 22ms apart; 0.45s each); the rest (.ink: planet art,
+   the hatched sprites, the card's words, dashed lines) inks in once they
+   are down. .ink must not set its own opacity: the fade ends at 1. */
+.armed .ink {
+  opacity: 0;
 }
 
-.drawn .pass :is(path, line, circle, ellipse) {
+.drawn :is(.sweep, .axis, .bar, .medium, .slow, .card, .mtLine, .mtHatch, .mtSolid) {
   animation: stroke 0.45s cubic-bezier(0.5, 0, 0.3, 1)
-    calc(var(--start) + var(--i, 0) * 22ms) forwards;
+    calc(var(--start) + var(--i, 0) * var(--gap, 22ms)) forwards;
 }
 
-.drawn .note .leader {
-  animation: stroke 0.25s ease-out calc(var(--start) + var(--at)) forwards;
+.drawn .ink {
+  animation: ink 0.8s ease-out calc(var(--start) + var(--ink-at, 0s)) forwards;
 }
 
-.drawn .note text {
-  animation: write var(--dur) cubic-bezier(0.3, 0.1, 0.6, 1)
-    calc(var(--start) + var(--at)) forwards;
+/* the round trips take longer than a line (after the shorthand above) */
+.drawn .sweep {
+  animation-duration: 1.2s;
 }
 
 @keyframes stroke {
@@ -93,14 +131,8 @@
   }
 }
 
-@keyframes write {
+@keyframes ink {
   to {
-    clip-path: inset(-20% -2% -20% 0);
+    opacity: 1;
   }
-}
-
-/* a contour inside a scaled group (the Authorlytica logo icon) keeps its
-   pen width */
-.ns {
-  vector-effect: non-scaling-stroke;
 }

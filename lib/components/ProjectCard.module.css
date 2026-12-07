@@ -2,8 +2,8 @@
    Each project is a sheet of blueprint paper unfolded onto the vellum: its
    own 24px grid (lined up with the page's, since the sheet sits on page
    lines), a cross fold with lit and shaded facets, a rough-cut edge and a
-   soft shadow. Everything on it is white ink; the art is a pen sketch in
-   the same ink (ProjectSketch). In the dark theme the page is the blueprint, so the
+   soft shadow. Everything on it is white ink; the art (ProjectSketch) is in
+   the same ink. In the dark theme the page is the blueprint, so the
    sheets turn to vellum with dark ink. */
 .card {
   position: relative;
@@ -233,16 +233,10 @@
   }
 }
 
-/* the cover's mark, drawn large: every line keeps a pen width in screen
-   pixels, so the hand matches across icons (the nib's logo is scaled) */
-.coverIcon :global(svg) {
+/* the cover's mark, drawn large (the traced marks are 4x this size) */
+.coverIcon > * {
   width: 144px;
   height: 144px;
-}
-
-.coverIcon :is(path, line, circle, ellipse) {
-  vector-effect: non-scaling-stroke;
-  stroke-width: 2.6px;
 }
 
 .coverName {
@@ -290,7 +284,7 @@
   mix-blend-mode: var(--sheet-art-blend);
 }
 
-/* the pen sketch (ProjectSketch) fills the right half of the fold */
+/* the sheet art (ProjectSketch) fills the right half of the fold */
 .sketch {
   width: 100%;
 }

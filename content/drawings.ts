@@ -31,7 +31,7 @@ export const DRAWINGS: Drawing[] = [
   {
     src: '/drawings/kneel-bare.webp',
     title: 'Marble',
-    year: '',
+    year: '2026',
     alt: 'A kneeling nude, arms raised over her head, her face out of frame.',
     width: 2000,
     height: 2000,
@@ -40,7 +40,7 @@ export const DRAWINGS: Drawing[] = [
   {
     src: '/drawings/moon-bare.webp',
     title: 'Luna',
-    year: '',
+    year: '2026',
     alt: 'The full moon, its seas and rayed craters shaded in pencil.',
     width: 2000,
     height: 2000,

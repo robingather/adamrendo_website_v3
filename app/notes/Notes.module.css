@@ -158,6 +158,8 @@
   --link-marker: var(--note-accent);
   --eyebrow: var(--note-ink-soft);
   position: relative;
+  display: flex;
+  flex-direction: column;
   aspect-ratio: 1;
   /* hard backstop for the length rule in content/notes.ts: text that still
      runs long is cut at the square's edge, never grows the post-it */
@@ -200,12 +202,31 @@
 }
 
 .postitTitle {
-  margin: 4px 0 8px;
+  margin: 0 0 8px;
   font-family: var(--font-hand), cursive;
   font-weight: 400;
   font-size: 34px;
   line-height: 36px;
+  /* a thin outline in the same ink thickens the pen line */
+  -webkit-text-stroke: 0.6px currentColor;
   letter-spacing: 0;
+}
+
+/* the post-it's last line: date on the left, "Read the note" on the right,
+   pushed to the bottom edge so the text above gets the room */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-top: auto;
+  line-height: 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
 }
 
 /* on hover the title's underline fades in */
@@ -295,7 +316,7 @@
   rotate: 40deg;
 }
 
-.postit > .text:last-child {
+.postit > .text:nth-last-child(2) {
   margin-bottom: 0;
 }
 
@@ -327,8 +348,8 @@
 .excerpt {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-  line-clamp: 5;
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
   overflow: hidden;
 }
 

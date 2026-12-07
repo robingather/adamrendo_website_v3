@@ -54,32 +54,33 @@ export default function PostIt({
       data-reveal-delay={(index % 3) * 110}
     >
       <div className={`${styles.postit} ${styles[noteTone(note.topic)]}`}>
-      <div className={styles.meta}>
-        <time dateTime={note.date}>{formatNoteDate(note.date)}</time>
-      </div>
-      <Heading className={styles.postitTitle}>
-        {note.short ? note.title : <Link href={href}>{note.title}</Link>}
-      </Heading>
-      {note.short
-        ? note.blocks.map(
-            (b, i) =>
-              b.type === 'p' && (
-                <p key={i} className={styles.text}>
-                  <NoteText text={b.text} />
-                </p>
-              )
-          )
-        : first?.type === 'p' && (
-            <>
+        <Heading className={styles.postitTitle}>
+          {note.short ? note.title : <Link href={href}>{note.title}</Link>}
+        </Heading>
+        {note.short
+          ? note.blocks.map(
+              (b, i) =>
+                b.type === 'p' && (
+                  <p key={i} className={styles.text}>
+                    <NoteText text={b.text} />
+                  </p>
+                )
+            )
+          : first?.type === 'p' && (
               <p className={`${styles.text} ${styles.excerpt}`}>
                 <NoteText text={first.text} />
               </p>
-              <Link href={href} className={styles.more}>
-                Read the note
-                <ArrowRight />
-              </Link>
-            </>
+            )}
+        {/* date bottom left, the link to a long note bottom right */}
+        <div className={styles.foot}>
+          <time dateTime={note.date}>{formatNoteDate(note.date)}</time>
+          {!note.short && (
+            <Link href={href} className={styles.more}>
+              Read the note
+              <ArrowRight />
+            </Link>
           )}
+        </div>
       </div>
       {image && (
         <span className={styles.photo}>

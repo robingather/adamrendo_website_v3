@@ -77,7 +77,7 @@ export interface ProjectComposition {
   layers: CompositionLayer[];
 }
 
-/** the pen sketches ProjectSketch can draw */
+/** the sheet art ProjectSketch can draw (each project's own graphics) */
 export type SketchKind = 'nib' | 'candelabra' | 'orbits';
 
 export interface Project {
@@ -93,7 +93,7 @@ export interface Project {
   image: { src: string; alt: string };
   /** overlapping-image media block; falls back to `image` when absent */
   composition?: ProjectComposition;
-  /** the pen sketch drawn on the project's blueprint sheet (ProjectSketch);
+  /** the art drawn on the project's blueprint sheet (ProjectSketch);
       takes the place of `composition` */
   sketch?: SketchKind;
   links: { label: string; href: string }[];
