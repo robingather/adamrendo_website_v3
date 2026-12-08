@@ -307,7 +307,8 @@
 
 /* full ink, a size up, and a halo of sheet blue round each letter so the
    grid lines break around the words instead of running through them */
-.tagline {
+.tagline,
+.bodyText {
   margin: 24px 0 0;
   font-size: 17px;
   color: var(--sheet-ink);

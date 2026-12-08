@@ -66,7 +66,12 @@ function frontImage(data: Record<string, string>, slug: string): Note['image'] {
   if (!src.startsWith('/') || !src.endsWith('.webp')) {
     throw new Error(`Note "${slug}": image must be a .webp under public/, got ${src}`);
   }
-  return { src, alt: data.image_alt ?? '', ...webpSize(path.join(PUBLIC, src)) };
+  return {
+    src,
+    alt: data.image_alt ?? '',
+    caption: data.image_caption || undefined,
+    ...webpSize(path.join(PUBLIC, src)),
+  };
 }
 
 /** `![alt](/notes/x.webp "caption")` on a line of its own */

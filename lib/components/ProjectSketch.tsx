@@ -180,7 +180,6 @@ const PLANETS: [string, number, number, number][] = [
 ];
 /* the card: centred, 320 x 100, turned 4 degrees; the play tab on the right */
 const CARD = { w: 320, h: 100, tab: 62 };
-
 function SoundCard({ id }: { id: string }) {
   const { w, h, tab } = CARD;
   const clip = `${id}-card`;
@@ -201,14 +200,9 @@ function SoundCard({ id }: { id: string }) {
       <path className={styles.card} d={`M${w / 2 - tab} ${-h / 2}V${h / 2}`} />
       <path className={styles.card} d="M121.6 -16L141.4 0L121.6 16Z" />
       <g className={`${styles.ink} ${styles.cardText}`}>
-        <text x={86.6} y={-8} fontSize={18}>
+        {/* baseline at ~0.35em below the middle, so the capitals centre */}
+        <text x={86.6} y={8} fontSize={22}>
           Saturn
-        </text>
-        <text x={86.6} y={17} fontSize={11} opacity={0.85}>
-          <tspan x={86.6}>{'\u201CEverything you can'}</tspan>
-          <tspan x={86.6} dy={14}>
-            {'imagine is real.\u201D'}
-          </tspan>
         </text>
       </g>
     </g>

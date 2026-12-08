@@ -122,10 +122,22 @@ the page top. Rules that keep boxes on it:
   text pages (Now, Then, About, Contact) all use `--col-mid`
   and the same three-cell title (`--lh: 72px`, `clamp(2.75rem, 7vw, 3.75rem)`),
   with no back link above it. `/notes` uses `--col-wide` for the board.
-  Documents (the legal pages via LegalPage, a note's own page) use
+  Documents (the legal pages via LegalPage) use
   `--col-doc` (672): a panel with two-cell padding round a 576px measure,
   about 70 to 75 characters, so the text sits centred. Use it for any new
-  rendered-markdown page.
+  rendered-markdown page. A note's own page is a drawing sheet on
+  `--col-mid`: breadcrumb above a panel that opens with a ruled title
+  block (Note `N-NN` counted from the oldest note, topic swatch,
+  Written date, reading time), then title, lede (the first paragraph), and body.
+  Images span the panel's 768px at most, with no frame, `object-fit:
+  contain` (GridSnap rounds their height; cover would crop a wide logo);
+  text keeps 576px. Frontmatter `image_caption` captions the top image.
+  Captioned figures are
+  numbered "Fig. n" by a CSS counter. Every note image is an `ImageZoom`
+  (`lib/components/ImageZoom.tsx`): click opens the original file in a
+  full-window `<dialog>`; wheel, +/- or double click zoom (1x to 5x), drag
+  pans, Esc / Close / a click on the empty paper closes. No eyebrows or kickers on note
+  headings (the owner banned them): an `##` heading renders as a plain h2.
   Inner tracks use whole cells (`round(down, 25%, 24px)`, fixed px in 24s, or
   `1fr` next to whole-cell tracks). A third needs `100% / 3 + 0.05px` or it
   rounds a cell short.
@@ -243,7 +255,7 @@ on the art: the owner asked for none.
   grayscale and a cyanotype were tried and rejected; so was a top-to-bottom
   wipe: the owner wants it drawn in like the other sheets.
 - `orbits` (Celestial Sounds): the app's Saturn sound card in outline (play
-  tab, real quote) on two orbits; the sun and nebula large on the inner
+  tab, no quote) on two orbits; the sun and nebula large on the inner
   orbit above and below the card, Europa, Titan, Callisto and Pluto smaller
   on the outer one. Icons are the app's own line art
   (`Celestial Sounds 2.0/images/planet art`), in `public/projects/cs/planets/`.

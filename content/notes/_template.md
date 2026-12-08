@@ -16,6 +16,8 @@ free text shown above the title (Film, Book, Music, Process, anything).
 it, and search engines and the feed read it as the date it last changed.
 `image: /notes/x.webp` and `image_alt: ...` tape a picture to the board next to
 the note's post-it (a book cover, a still, a screenshot).
+`image_caption: ...` is an optional caption under that picture at the top of
+the note's own page.
 
 A blank line starts a new paragraph. Inline: *italic*, **bold**, and
 [a link](https://example.com).

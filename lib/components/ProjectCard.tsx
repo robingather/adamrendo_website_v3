@@ -9,7 +9,7 @@ import styles from './ProjectCard.module.css';
    full card width, which is wider. */
 const MEDIA_SIZES = '(max-width: 780px) calc(100vw - 6rem), 504px';
 
-/** the text half of the sheet: mark, name, kicker, tagline, links */
+/** the text half of the sheet: mark, name, kicker, tagline, body, links */
 function Body({ project }: { project: Project }) {
   return (
     <div className={styles.body}>
@@ -35,6 +35,12 @@ function Body({ project }: { project: Project }) {
       </div>
 
       <p className={styles.tagline}>{project.tagline}</p>
+
+      {project.body.map((para) => (
+        <p key={para} className={styles.bodyText}>
+          {para}
+        </p>
+      ))}
 
       <div className={styles.links}>
         {project.links.map((l) => (

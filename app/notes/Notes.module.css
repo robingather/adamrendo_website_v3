@@ -415,22 +415,98 @@
 }
 
 /* ---------- a single note ---------- */
-/* a note's own page is a document like the legal pages: --col-doc, so the
-   576px text sits centred in its panel */
+/* a note's own page is one drawing sheet: the breadcrumb above it, then a
+   panel that opens with a ruled title block (sheet, topic, date, reading
+   time), the title and lede, and the body. The panel fill keeps long text
+   readable over the grid. Images span the panel's inner 768px; text keeps a
+   576px measure. */
 .doc {
-  width: var(--col-doc);
+  width: var(--col-mid);
+}
+
+.sheet {
+  margin-top: 24px;
+  counter-reset: figure;
+}
+
+/* four cells of 72px: a small label over its value, a rule between cells
+   and under the row (inset, so the row keeps its height) */
+.titleBlock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.titleBlock > div {
+  padding: 12px 24px;
+  box-shadow: inset -1px 0 0 var(--hairline-strong);
+}
+
+.titleBlock > div:last-child {
+  box-shadow: none;
+}
+
+.titleBlock dt,
+.titleBlock dd {
+  margin: 0;
+  line-height: 24px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.titleBlock dt {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--muted-2);
+}
+
+.titleBlock dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+
+.titleBlock .code {
+  color: var(--accent);
+}
+
+/* the topic's post-it colour, as on the board */
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--paper-tone);
+  box-shadow: 0 0 0 1px var(--hairline-strong);
 }
 
 .noteHead {
-  margin-bottom: 48px;
+  padding: 48px 48px 0;
 }
 
 .noteTitle {
-  --lh: 72px;
+  --lh: 48px;
   margin: 0;
+  max-width: 672px;
   font-weight: 500;
-  font-size: clamp(2.2rem, 6vw, 3.25rem);
+  font-size: clamp(2rem, 5vw, 2.75rem);
   letter-spacing: -0.03em;
+}
+
+.lede {
+  --k: 0.335;
+  margin: 24px 0 0;
+  max-width: 672px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
 }
 
 .body {
@@ -449,11 +525,13 @@
 }
 
 .body p {
+  max-width: 576px;
   margin: 0 0 24px;
 }
 
 .body h2 {
   --lh: 48px;
+  max-width: 576px;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 24px;
@@ -462,6 +540,7 @@
 }
 
 .body hr {
+  max-width: 576px;
   height: 1px;
   margin: 47px 0 48px;
   border: 0;
@@ -469,30 +548,58 @@
 }
 
 .figure {
-  margin: 48px 0;
+  margin: 48px 0 24px;
 }
 
-/* an image is shown at its own size, up to the text column: a screenshot
-   fills the column, a small icon stays small */
+/* an image is shown at its own size, up to the panel's inner width: a
+   screenshot fills it, a small icon stays small. No frame. */
 .figure img {
   display: block;
   width: auto;
   max-width: 100%;
   height: auto;
+  /* GridSnap rounds the height to the grid: contain, so a wide logo is not
+     cut at the sides (cover would crop it) */
+  object-fit: contain;
+  object-position: left center;
 }
 
 .figure figcaption {
-  position: relative;
-  top: var(--nudge);
-  margin-top: 12px;
-  line-height: 24px;
-  font-size: 14px;
+  --lh: 48px;
+  margin-top: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
+}
+
+.figure figcaption::before {
+  counter-increment: figure;
+  content: "Fig. " counter(figure);
+  margin-right: 24px;
+  color: var(--accent);
 }
 
 @media (max-width: 720px) {
   .wrap {
     padding-top: 48px;
+  }
+
+  .titleBlock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .titleBlock > div {
+    box-shadow: inset -1px -1px 0 var(--hairline-strong);
+  }
+
+  .titleBlock > div:nth-child(2n) {
+    box-shadow: inset 0 -1px 0 var(--hairline-strong);
+  }
+
+  .noteHead {
+    padding: 24px 24px 0;
   }
 
   .body {

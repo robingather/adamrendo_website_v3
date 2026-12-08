@@ -134,7 +134,7 @@ export interface Note {
   /** what it is about, free text: "Film", "Book", "Process", ... */
   topic?: string;
   /** a photo taped onto the post-it (and shown at the top of the note page) */
-  image?: { src: string; alt: string; width: number; height: number };
+  image?: { src: string; alt: string; caption?: string; width: number; height: number };
   /** shown whole on its post-it, with no page of its own; a long note shows
       an excerpt and links to its page */
   short: boolean;

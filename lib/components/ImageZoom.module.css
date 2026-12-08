@@ -1,0 +1,116 @@
+/* the image in the note: a plain block button, so a click opens the viewer */
+/* full width of the column: a button sized to its content would let a wide
+   image's max-width: 100% resolve against itself and overflow */
+.trigger {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* the viewer: the whole window, paper over the page */
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.viewer::backdrop {
+  background: transparent;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.stage .full {
+  max-width: calc(100vw - 96px);
+  max-height: calc(100dvh - 168px);
+  width: auto;
+  height: auto;
+  cursor: zoom-in;
+  user-select: none;
+  transition: transform 0.2s ease-out;
+}
+
+.full[data-zoomed] {
+  cursor: grab;
+}
+
+.full[data-dragging] {
+  cursor: grabbing;
+  transition: none;
+}
+
+/* the toolbar: a ruled strip of square mono buttons at the foot */
+.tools {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  display: flex;
+  translate: -50% 0;
+  background: var(--paper);
+  box-shadow: var(--edge-ink);
+}
+
+.tools button {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.tools button + button {
+  box-shadow: inset 1px 0 0 var(--line);
+}
+
+.tools button:hover:not(:disabled) {
+  background: var(--hairline);
+}
+
+.tools button:disabled {
+  color: var(--muted-3);
+  cursor: default;
+}
+
+.tools button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.tools .level {
+  min-width: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .full {
+    transition: none;
+  }
+}

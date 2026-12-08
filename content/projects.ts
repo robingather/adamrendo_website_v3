@@ -2,7 +2,7 @@ import type { Project } from '@/lib/types';
 
 /**
  * `tagline` is the design's voice (artboard 1a). `body` keeps v1's longer copy
- * from app/HomePageClient.tsx for future use. Hrefs are v1's real ones.
+ * from app/HomePageClient.tsx, shown under the tagline. Hrefs are v1's real ones.
  */
 export const PROJECTS: Project[] = [
   {
@@ -14,10 +14,7 @@ export const PROJECTS: Project[] = [
     tagline:
       "Authorlytica is a writing tracker that turns daily word counts into streaks, graphs, and more analytics. See what kind of writer you are, cheer on friends, and find the motivation to finish your book. So far over 700 writers have tracked more than 8 million words.",
     body: [
-      'A writing companion app turns your daily effort into visible momentum.',
-      'Track writing sessions, streaks, and progress through clean graphs, beating personal bests, and achieving milestones. No installs. No setup. Works everywhere.',
-      'Most writing progress goes unnoticed, or is only tracked with a single wordcount. Authorlytica makes the momentum of your effort visible and makes finishing inevitable.',
-      "I'm a writer myself. When the app is out of beta, I'll finish my own book using Authorlytica.",
+      'This app was made out of a love for another writing event that no longer exists. Authorlytica captures that dynamism of people from all over the world writing their novels word by word, encouraging everyone on the app to just keep writing.',
     ],
     image: {
       src: '/projects/al/al_laptop_new.webp',
@@ -49,8 +46,7 @@ export const PROJECTS: Project[] = [
       ],
     },
     links: [
-      { label: 'Open Authorlytica', href: 'https://app.authorlytica.com' },
-      { label: 'Learn more', href: 'https://authorlytica.com' },
+      { label: 'Go to Authorlytica', href: 'https://app.authorlytica.com' },
     ],
   },
   {
@@ -60,11 +56,9 @@ export const PROJECTS: Project[] = [
     logoFit: 'cover',
     kicker: 'focus timer - web app',
     tagline:
-      'A pixel-art focus timer set in a museum gallery at night. Pick a length, light the candles, and watch the room fill with light as you work. The sky follows the sun where you are, and every candle you burn unlocks new looks for the room.',
+      'A pixel-art focus timer set in a museum. The candles represent the amount of time you want to focus for, and burn up over time.',
     body: [
-      'A focus timer set in a museum gallery at night.',
-      'Set a length, light the candles, and work while they burn down. Longer sessions grow the room with sconces, candelabras, and a chandelier.',
-      'Candles you burn unlock new wallpaper, metals, floors, and cloth. The window shows the real sky for your location.',
+      'It\'s a cozy alternative to a normal pomodoro timer, and features fun weather effects, scenes, and decorations you can obtain as you burn through more and more candlewax.',
     ],
     image: {
       src: '/projects/mt/mt_room.webp',
@@ -94,7 +88,7 @@ export const PROJECTS: Project[] = [
         },
       ],
     },
-    links: [{ label: 'Open Museum timer', href: 'https://timer.adamrendo.com' }],
+    links: [{ label: 'Visit the Museum', href: 'https://timer.adamrendo.com' }],
   },
   {
     slug: 'celestial-sounds',
@@ -103,11 +97,9 @@ export const PROJECTS: Project[] = [
     logoFit: 'cover',
     kicker: 'sleeping aid - Android app',
     tagline:
-      'Soothing hand-made soundscapes for falling asleep, featuring a minimal space-themed design. This free app is available on Google Play and has more than 1,000 downloads, boasting 4.5 stars.',
+      'Soothing hand-made soundscapes for falling asleep, featuring a minimal space-themed design. This free app is available on Google Play and has more than 1,000 downloads, boasting 4.8 stars.',
     body: [
-      'A minimal collection of space-themed sounds to fall asleep to.',
-      'Celestial Sounds is a mobile app designed to be a soothing sleeping aid, with hand-crafted shifting soundscapes that mimic the gentle hum of space.',
-      'The app features a simple, intuitive interface with no ads or freemium features. Just open it, choose a soundscape, and let the calming sounds help you drift off to sleep.',
+      'Each soundscape is inspired by a planet. Explore all the sounds that space has to offer ans sleep among the stars.'
     ],
     image: {
       src: '/projects/cs/cs_card_phone.webp',
@@ -144,7 +136,7 @@ export const PROJECTS: Project[] = [
     },
     links: [
       {
-        label: 'Play Store',
+        label: 'Explore the Sounds',
         href: 'https://play.google.com/store/apps/details?id=com.rgather.celestialsounds.free',
       },
     ],
