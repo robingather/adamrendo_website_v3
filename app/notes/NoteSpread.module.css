@@ -1,0 +1,528 @@
+/* ---------- a note's overview board (NoteSpread) ----------
+   A full-window dialog of paper over the page, like the image viewer. Its
+   post-it sits in the middle; the pieces round it are laid out in three
+   columns, each a little crooked (--turn), and ink in one after another
+   (--i) once the post-it has landed. */
+.spread {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
+  color: var(--note-ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.spread::backdrop {
+  background: transparent;
+}
+
+.spread[data-state="open"] {
+  animation: paper-in 0.3s ease-out both;
+}
+
+/* closing: the paper and the Close button go at once, the post-it flies
+   home over the board */
+.spread[data-state="closing"] {
+  animation: paper-out 0.15s ease-out both;
+}
+
+.spread[data-state="closing"] .close {
+  visibility: hidden;
+}
+
+@keyframes paper-in {
+  from {
+    background-color: color-mix(in srgb, var(--paper) 0%, transparent);
+  }
+}
+
+@keyframes paper-out {
+  to {
+    background-color: color-mix(in srgb, var(--paper) 0%, transparent);
+  }
+}
+
+/* Close: a square mono button, top right, like the viewer's toolbar */
+.close {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  height: 48px;
+  padding: 0 24px;
+  border: 0;
+  background: var(--paper);
+  box-shadow: var(--edge-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-deep);
+  cursor: pointer;
+}
+
+/* the nav links' hover (Nav.module.css .link): the ink deepens to full and
+   a weak veil washes over the paper */
+.close:hover {
+  color: var(--ink);
+  background: linear-gradient(var(--veil-weak), var(--veil-weak)), var(--paper);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* three columns round the post-it, centred in the window */
+.board {
+  display: grid;
+  grid-template-columns: 360px 336px 360px;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  min-height: 100%;
+  padding: 96px 48px;
+  box-sizing: border-box;
+}
+
+.left,
+.center,
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+/* every piece but the post-it: crooked, and inks in after the flight */
+.note,
+.highlight,
+.stamp,
+.photo,
+.category {
+  position: relative;
+  rotate: var(--turn, 0deg);
+}
+
+.spread[data-state="open"] :is(.note, .highlight, .stamp, .photo, .category) {
+  animation: piece-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(0.45s + var(--i, 0) * 60ms) both;
+}
+
+.spread[data-state="closing"] :is(.note, .highlight, .stamp, .photo, .category) {
+  animation: piece-out 0.12s ease-out both;
+}
+
+
+@keyframes piece-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes piece-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* a small slip of paper naming a piece, half over its top edge */
+.tag {
+  display: inline-block;
+  padding: 0 12px;
+  background: var(--note-photo);
+  box-shadow: 0 1px 2px rgba(var(--note-shadow-rgb), 0.25);
+  line-height: 24px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--note-ink-soft);
+  white-space: nowrap;
+}
+
+/* the post-it colour per topic, shared with the board */
+.note,
+.card {
+  background: var(--paper-tone);
+  box-shadow:
+    0 1px 1px rgba(var(--note-shadow-rgb), 0.12),
+    0 10px 18px -10px rgba(var(--note-shadow-rgb), 0.45),
+    8px 14px 12px -12px rgba(var(--note-shadow-rgb), 0.5);
+}
+
+/* the left-hand note: why read it, or the note itself */
+/* a real post-it: square, the same padding on every side. Laid out like
+   the card: a mono label at the top where the card has its date, then the
+   text in the card's face and size, plain (no links), centred top to
+   bottom in the room left, left aligned, cut with an ellipsis to fit. */
+.note {
+  display: flex;
+  flex-direction: column;
+  /* smaller than the card in the middle, which is the star */
+  width: 288px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  padding: 24px;
+}
+
+/* as tall as the label, under the text, so the text sits in the true
+   middle of the square */
+.note::after {
+  content: "";
+  flex-shrink: 0;
+  height: 36px;
+}
+
+.label {
+  display: block;
+  flex-shrink: 0;
+  margin: 0 0 12px;
+  line-height: 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--note-ink-soft);
+}
+
+.noteText {
+  --lh: 24px;
+  --k: 0.335;
+  margin: auto 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
+  overflow: hidden;
+}
+
+
+/* a line from the note, run through with the highlighter */
+.highlight {
+  width: 100%;
+  margin: 0;
+}
+
+.highlight blockquote {
+  margin: 0;
+}
+
+.highlight p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+}
+
+.highlight mark {
+  padding: 2px 8px;
+  background: var(--marker);
+  color: var(--marker-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.highlight figcaption {
+  margin-top: 12px;
+  text-align: right;
+}
+
+/* ---------- the post-it in the middle ---------- */
+/* the same post-it as on the board: its width (one board column less a
+   cell), its 5:4 floor, its padding and type, so the sentence looks the
+   same in both places. --board is the board's width (Notes.module.css
+   .wide, --col-wide), worked out from the window as the dialog spans it. */
+.card {
+  --board: min(1200px, calc(100vw - 2 * var(--gutter)));
+  --postit: calc((var(--board) - 96px) / 3 - 48px);
+  width: var(--postit);
+  max-width: 100%;
+  min-height: calc(var(--postit) * 0.8);
+  display: flex;
+  color: var(--note-ink);
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 24px 32px;
+}
+
+/* the date, top left, in mono like the foot */
+.date {
+  display: block;
+  margin: 0 0 12px;
+  line-height: 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--note-ink-soft);
+}
+
+/* the post-it's sentence, as on the board */
+.hook {
+  --lh: 28px;
+  --k: 0.335;
+  /* centred between the date and the foot, as on the board */
+  margin: auto 0;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 21px;
+  letter-spacing: -0.015em;
+  /* the same 4-line cut as the board's post-it, so the card is the same */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  box-shadow: inset 0 1px 0 rgba(var(--note-shadow-rgb), 0.18);
+  line-height: 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--note-ink-soft);
+}
+
+/* the way in: an ink button on the post-it */
+.read {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  background: var(--note-ink);
+  color: var(--note-photo);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cardFoot > span {
+  white-space: nowrap;
+}
+
+/* hover: the ink lifts a shade toward the paper; no blue, no underline */
+.read:hover {
+  background: color-mix(in srgb, var(--note-ink) 82%, var(--paper-tone));
+  color: var(--note-photo);
+  text-decoration: none;
+}
+
+.read:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ---------- the stamp: the note's mark, above the post-it ----------
+   A rubber stamp in the page's accent ink: a heavy rule with a thin one
+   inside, mono caps, pressed a little unevenly (grain mask). */
+.center {
+  position: relative;
+}
+
+/* out of the flow, so the post-it alone sits in the middle of the window */
+.stampRow {
+  position: absolute;
+  bottom: calc(100% + 48px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px currentColor;
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  /* pressed on at a slant, a little different per note */
+  rotate: calc(var(--turn, 0deg) * 0.3 - 3deg);
+  /* uneven ink: fine noise knocks small holes in the print */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.75'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.75'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.stampStudio {
+  line-height: 16px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.stampCode {
+  line-height: 32px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.stampDate {
+  line-height: 16px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+/* ---------- the right: the note's pictures ---------- */
+/* the picture itself taped up, no white border; a transparent picture
+   (a logo) is backed with off-white paper */
+.photo {
+  margin: 0;
+  background: var(--note-photo);
+  box-shadow: 0 1px 2px rgba(var(--note-shadow-rgb), 0.25),
+    0 6px 12px -6px rgba(var(--note-shadow-rgb), 0.35);
+}
+
+.photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 288px;
+  max-height: 216px;
+}
+
+/* a strip of tape across the top */
+.photo::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  z-index: 1;
+  width: 72px;
+  height: 20px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: var(--note-tape);
+  box-shadow: 0 1px 2px rgba(var(--note-shadow-rgb), 0.15);
+}
+
+/* the note's category: an off-white index card, its colour a dot beside
+   its name, the label and count in mono like the card's date */
+.category {
+  width: 288px;
+  max-width: 100%;
+  padding: 24px;
+  /* always a little turned, a touch different per note */
+  rotate: calc(var(--turn, 0deg) * 0.5 + 2deg);
+  background: var(--note-photo);
+  box-shadow: 0 1px 2px rgba(var(--note-shadow-rgb), 0.25),
+    0 10px 18px -10px rgba(var(--note-shadow-rgb), 0.45);
+  color: var(--note-ink);
+}
+
+.categoryName {
+  --lh: 24px;
+  --k: 0.335;
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.categoryName {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* a square of the category's colour, the same as the key on the board */
+.categoryDot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--paper-tone);
+}
+
+/* the same face as the quote note's text */
+.categoryAbout {
+  --lh: 24px;
+  --k: 0.335;
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.category > .label:last-child {
+  margin: 0;
+}
+
+/* ---------- narrow windows: one column, the post-it first ---------- */
+@media (max-width: 1140px) {
+  .board {
+    grid-template-columns: minmax(0, 432px);
+    align-content: start;
+    gap: 48px;
+    padding: 96px 24px 48px;
+  }
+
+  .center {
+    order: -1;
+  }
+
+  .card {
+    --postit: calc((var(--board) - 48px) / 2 - 48px);
+  }
+
+  .photo img {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .card {
+    --postit: calc(var(--board) - 96px);
+  }
+}
+
+@media (max-width: 520px) {
+  .read {
+    padding: 0 12px;
+  }
+
+  .cardFoot {
+    flex-wrap: wrap;
+  }
+}
+
+/* no flight, no ink-in: the board is simply there */
+@media (prefers-reduced-motion: reduce) {
+  .spread[data-state],
+  .spread[data-state] :is(.note, .highlight, .stamp, .photo, .category, .cardInner) {
+    animation: none;
+  }
+}

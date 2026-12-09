@@ -218,7 +218,7 @@ export default function HomePage() {
           </div>
           <ol className={notesStyles.board}>
             {notes.map((note, i) => (
-              <PostIt key={note.slug} note={note} index={i} photo={false} heading="h3" />
+              <PostIt key={note.slug} note={note} index={i} heading="h3" />
             ))}
           </ol>
         </section>

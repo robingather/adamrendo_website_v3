@@ -23,16 +23,6 @@ function noteNumber(note: Note): number {
   return all.length - all.findIndex((x) => x.slug === note.slug);
 }
 
-/** reading time at about 230 words a minute, never less than one */
-function readingMinutes(note: Note): number {
-  const words = note.blocks
-    .map((b) => (b.type === 'p' || b.type === 'h' ? b.text : ''))
-    .join(' ')
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(1, Math.round(words / 230));
-}
-
 export function generateStaticParams() {
   // static export rejects an empty list, so a placeholder keeps the build
   // green until the first note exists (it 404s through notFound below)
@@ -156,7 +146,7 @@ export default async function NotePage({
   const [first, ...rest] = note.blocks;
   const lede = first?.type === 'p' ? first : undefined;
   const blocks = lede ? rest : note.blocks;
-  const minutes = readingMinutes(note);
+  const { minutes } = note;
 
   return (
     <article className={`${styles.wrap} ${styles.doc}`}>

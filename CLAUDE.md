@@ -388,25 +388,54 @@ while the flip is plainly working. Do not debug this from computed styles.
   `content/notes/*.md`, loaded by `content/notes.ts`. Format is documented in
   `content/notes/_template.md` (files starting with `_` are skipped). Frontmatter
   `title`, `date` (YYYY-MM-DD, required), optional `topic` and `draft: true`
-  (drafts show in `npm run dev`, or in a build with `NOTES_DRAFTS=1`; never deploy with it). Body: paragraphs, `## heading`, `---`,
+  (drafts show in `npm run dev`, or in a build with `NOTES_DRAFTS=1`; never deploy with it). Under `npm run dev`, /notes has a
+  "Drafts shown/hidden" button bottom right (`DraftToggle.tsx`, remembered in
+  localStorage) that hides post-its with `data-draft`. Body: paragraphs, `## heading`, `---`,
   `![alt](/notes/x.webp "caption")` (WebP under `public/`; size read from the
-  file header), inline `[link](url)`, `*em*`, `**bold**`. A note of at most two
-  paragraphs, 480 chars, no images or headings is shown whole in the list;
-  longer ones show a clamped first paragraph. `/notes` is a board of post-its
-  (grid, `align-items: start`), each tilted and dropped a little by a hash of
-  its slug (`noteJitter`). Paper colour by topic via `noteTone`/`TONES` in
+  file header), inline `[link](url)`, `*em*`, `**bold**`. Optional `why`, `quote`
+  (the Quote note's text), `highlight` feed the board and overview (see below).
+  `/notes` is a board of post-its (Medium "Year in Stories" style). Each
+  post-it (`app/notes/PostIt.tsx`) looks like the overview's card: no
+  topic, no eyebrows (the owner asked for none), the date (mono, top), the
+  title (a hook sentence was tried and replaced by the title) in Archivo 21px, centred between date and foot, clamped to 4 lines (Caveat was tried: not
+  readable), and "Adam Rendo · N min" on a rule; at least 5:4, taller if
+  the title needs it; one cell narrower than its column (`.card`), so the
+  fanned-out pictures clear the next post-it;
+  up to two of the note's pictures (`previews`: cover `image`, then body
+  images) peek out behind it, or a ruled index card when it has none. It is a
+  Link to `/notes/#slug`. Cursor `zoom-in`, no hover underline. A click opens the note's overview board
+  (`NoteSpread.tsx`, one `<dialog>` per note, driven by `NoteSpreads.tsx`):
+  the post-it flies to the centre (FLIP via WAAPI) as the same post-it
+  (board width, 5:4 floor, 21px title; `--postit` in NoteSpread.module.css
+  mirrors the board's columns), author, reading time and a small "Read" button (long notes only); round it
+  ink in: the left note, square with 24px padding all round, laid out like
+  the card: mono label at the top ("Quote", or "Why read this"), then plain
+  text (links stripped, paragraphs joined) in Archivo 16px, centred in the
+  square, left aligned, clamped to 7 lines; the note is 288px (Caveat, Architects Daughter and centred lines were tried
+  and rejected) (`why`, else
+  the whole short note, else the first paragraph with no label), an optional `highlight` in the marker, a rubber stamp centred above the card, turned about -3deg (accent
+  ink, double rule, grain mask: STUDIO ADAM RENDO / N-xx / date; round icon
+  stickers were rejected as off-style), and one picture (the cover, `previews[0]`) taped up with no white
+  border. The
+  flight matches the post-it's real size and tilt (layout box + transform
+  matrix, not its bounding rect). The card is the post-it exactly (same
+  size, same 4-line title clamp), so it flies with its words showing (no
+  fade out or in). The owner wants it identical, never
+  grown to fit the full sentence. Close: paper and button go at once, card flies home. No "About the writer" (one writer, the owner); instead a category
+  card (off-white, a dot of the topic colour before its name, `TONES[].about` copy, the
+  count of notes in it). Columns 360/336/360; the side pieces are smaller (note and category
+  288px wide, picture up to 288x216, 16-17px type) so the card is the star. Close, Escape or a click on the empty paper flies it
+  back. The open slug is the URL hash (replaceState), so the home page's
+  post-its open it too. The post-it is tilted and dropped a little by a hash
+  of its slug (`noteJitter`).
+  Paper colour by topic via `noteTone`/`TONES` in
   `content/notes.ts` (Books yellow, Film and TV pink, Games green, Music blue,
   Process orange, anything else lavender); tokens `--note-*` in `globals.css`,
   a step darker in Blueprint. A key above the board lists only the colours in
-  use. Optional frontmatter `image` (WebP under `public/`) + `image_alt`: a
-  photo taped to the board BESIDE its post-it (never on it). Notes with images in the body or over 4 paragraphs / 900 chars get
-  their own page (`notePages()`; `allNotes()` re-reads `content/notes/` per call so `npm run dev` picks up new files without a restart); the rest live only on their post-it.
-  Upright photo at most one post-it wide, landscape at most two, and never
-  taller than one post-it (`--col`, from `100cqw` of the board, a size
-  container). The board is a centred `flex-wrap` row, so partial rows sit in
-  the middle: 3 post-its a row, 2 below 1140px, 1 below 760px (photo stacks
-  under its post-it). One strip of tape on an upright photo, two across the
-  top corners of a landscape one. Reveal on `/notes` is the site's ink-in
+  use. Notes with images or headings in the body, or over about 300 chars,
+  get their own page (`notePages()`; `allNotes()` re-reads `content/notes/` per call so `npm run dev` picks up new files without a restart).
+  The board is a centred `flex-wrap` row, so partial rows sit in
+  the middle: 3 post-its a row, 2 below 1140px, 1 below 760px. Reveal on `/notes` is the site's ink-in
   fade, like the drawings; stagger 110ms per column via `data-reveal-delay`.
   Loose tape strips (`LOOSE_TAPE` in `app/notes/page.tsx`, CSS-only, the same
   `--note-tape` as on the photos) sit in the side margins like the home
@@ -440,8 +469,8 @@ while the flip is plainly working. Do not debug this from computed styles.
 - **Home "And the drawings"** follows `DRAWINGS_PAGE_STYLE`: in 'paper' the
   four thumbs are the originals as taped sheets (`.wall` in Home.module.css,
   `drawingTilt()` shared with /drawings). **Home "And the notes"** (callout 4):
-  the newest three notes as post-its without photos (`app/notes/PostIt.tsx`,
-  shared with /notes, `photo={false}`); the section is omitted when there are
+  the newest three notes as post-its (`app/notes/PostIt.tsx`, shared with
+  /notes); each links to `/notes/#slug`, which opens its overview; the section is omitted when there are
   no published notes, so a production build without notes shows nothing.
 - **Drawings page style**: `DRAWINGS_PAGE_STYLE` in `content/drawings.ts`,
   `'paper'` (now) or `'bare'`. Paper maps every `-bare.webp` to its original

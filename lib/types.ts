@@ -133,10 +133,22 @@ export interface Note {
   updated?: string;
   /** what it is about, free text: "Film", "Book", "Process", ... */
   topic?: string;
-  /** a photo taped onto the post-it (and shown at the top of the note page) */
+  /** the cover photo: first of the previews, and at the top of the note page */
   image?: { src: string; alt: string; caption?: string; width: number; height: number };
-  /** shown whole on its post-it, with no page of its own; a long note shows
-      an excerpt and links to its page */
+  /** "Why read this": a short note beside it on its overview board */
+  why?: string;
+  /** the "Quote" note on its overview board (frontmatter `quote`); left
+      out, the whole of a short note or the first paragraph of a long one */
+  quote?: string;
+  /** a line from the note, shown highlighted on its overview board */
+  highlight?: string;
+  /** reading time in minutes, never less than one */
+  minutes: number;
+  /** up to two pictures from the note (the cover photo first, then the body's
+      images): they peek out behind the post-it and hang on its overview */
+  previews: { src: string; alt: string; width: number; height: number }[];
+  /** short enough to show whole on its overview board, with no page of its
+      own; a long note links to its page */
   short: boolean;
   draft: boolean;
   blocks: NoteBlock[];

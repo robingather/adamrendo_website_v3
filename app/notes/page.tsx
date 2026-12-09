@@ -3,6 +3,9 @@ import type { Metadata } from 'next';
 import RevealController from '@/lib/components/RevealController';
 import { allNotes, TONES, noteTone } from '@/content/notes';
 import PostIt from './PostIt';
+import NoteSpread from './NoteSpread';
+import NoteSpreads from './NoteSpreads';
+import DraftToggle from './DraftToggle';
 import styles from './Notes.module.css';
 
 export const dynamic = 'error';
@@ -81,6 +84,17 @@ export default function NotesPage() {
               <PostIt key={note.slug} note={note} index={i} />
             ))}
           </ol>
+          {NOTES.map((note, i) => (
+            <NoteSpread
+              key={note.slug}
+              note={note}
+              number={NOTES.length - i}
+              inCategory={NOTES.filter((n) => noteTone(n.topic) === noteTone(note.topic)).length}
+            />
+          ))}
+          <NoteSpreads />
+          {/* local dev only: drafts never reach a production build */}
+          {process.env.NODE_ENV === 'development' && <DraftToggle />}
         </>
       )}
     </div>

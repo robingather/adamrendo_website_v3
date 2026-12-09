@@ -10,12 +10,13 @@ import type { Note, NoteBlock } from '@/lib/types';
 const DIR = path.join(process.cwd(), 'content', 'notes');
 const PUBLIC = path.join(process.cwd(), 'public');
 
-/* A note that fits on its square post-it is shown whole there and gets no page
-   of its own: no images or headings, and at most SHORT_CHARS of visible text,
-   where each paragraph after the first costs PARAGRAPH_COST more (its blank
-   line and its short last line). Measured on the 368px desktop post-it with a
-   two-line title. Anything longer gets a page, and its post-it shows an
-   excerpt and "Read the note". */
+/* A note that fits on a square post-it is shown whole on its overview board
+   and gets no page of its own: no images or headings, and at most SHORT_CHARS
+   of visible text, where each paragraph after the first costs PARAGRAPH_COST
+   more (its blank line and its short last line). First measured on the
+   368px post-it; the overview's 312px note column takes it too, growing
+   taller. Anything longer gets a page, and its
+   overview links to it with "Read the note". */
 const SHORT_CHARS = 300;
 const PARAGRAPH_COST = 45;
 const SHORT_PARAGRAPHS = 3;
@@ -34,7 +35,9 @@ function parseFrontmatter(raw: string): {
   const data: Record<string, string> = {};
   for (const line of m[1].split(/\r?\n/)) {
     const kv = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(line);
-    if (kv) data[kv[1]] = kv[2].replace(/^["']|["']$/g, '').trim();
+    // strip a matched pair of quotes only, so a quotation inside a value
+    // (`highlight: "Less," he said.`) keeps its own marks
+    if (kv) data[kv[1]] = kv[2].trim().replace(/^(["'])(.*)\1$/, '$2').trim();
   }
   return { data, body: m[2] };
 }
@@ -104,6 +107,38 @@ function isShort(blocks: NoteBlock[]): boolean {
   );
 }
 
+/** the text a reader sees, for counting words and picking a sentence */
+function plain(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
+    .replace(/\*/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** reading time at about 230 words a minute, never less than one */
+function readingMinutes(blocks: NoteBlock[]): number {
+  const words = blocks
+    .map((b) => (b.type === 'p' || b.type === 'h' ? plain(b.text) : ''))
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.round(words / 230));
+}
+
+/** the cover photo, then the body's images, at most two, no repeats */
+function previewsOf(image: Note['image'], blocks: NoteBlock[]): Note['previews'] {
+  const all = [
+    ...(image ? [image] : []),
+    ...blocks.flatMap((b) => (b.type === 'img' ? [b] : [])),
+  ];
+  const seen = new Set<string>();
+  return all
+    .filter((p) => !seen.has(p.src) && seen.add(p.src))
+    .slice(0, 2)
+    .map(({ src, alt, width, height }) => ({ src, alt, width, height }));
+}
+
 function load(file: string): Note {
   const slug = file.replace(/\.md$/, '');
   const { data, body } = parseFrontmatter(fs.readFileSync(path.join(DIR, file), 'utf8'));
@@ -122,13 +157,19 @@ function load(file: string): Note {
     .map((c) => c.trim())
     .filter(Boolean)
     .map((c) => toBlock(c, slug));
+  const image = frontImage(data, slug);
   return {
     slug,
     title: data.title ?? slug,
     date: data.date,
     updated: data.updated || undefined,
     topic: data.topic || undefined,
-    image: frontImage(data, slug),
+    image,
+    why: data.why || undefined,
+    quote: data.quote || undefined,
+    highlight: data.highlight || undefined,
+    minutes: readingMinutes(blocks),
+    previews: previewsOf(image, blocks),
     short: isShort(blocks),
     draft: data.draft === 'true',
     blocks,
@@ -169,6 +210,9 @@ const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
+/** the author of every note, named on the post-its and the overview */
+export const AUTHOR = 'Adam Rendo';
+
 /** "2026-12-05" -> "5 December 2026" */
 export function formatNoteDate(date: string): string {
   const [y, m, d] = date.split('-').map(Number);
@@ -179,14 +223,44 @@ export function formatNoteDate(date: string): string {
 export type NoteTone = 'book' | 'film' | 'game' | 'music' | 'process' | 'other';
 
 /* the key shown above the notes, in this order; "other" catches any topic not
-   listed here */
-export const TONES: { tone: NoteTone; label: string; topics: string[] }[] = [
-  { tone: 'book', label: 'Books', topics: ['book', 'books', 'essay', 'reading'] },
-  { tone: 'film', label: 'Film and TV', topics: ['film', 'movie', 'tv', 'series', 'show'] },
-  { tone: 'game', label: 'Games', topics: ['game', 'games'] },
-  { tone: 'music', label: 'Music', topics: ['music', 'album', 'song'] },
-  { tone: 'process', label: 'Process', topics: ['process', 'design', 'making'] },
-  { tone: 'other', label: 'Anything else', topics: [] },
+   listed here. `about` is the category card on a note's overview board. */
+export const TONES: { tone: NoteTone; label: string; topics: string[]; about: string }[] = [
+  {
+    tone: 'book',
+    label: 'Books',
+    topics: ['book', 'books', 'essay', 'reading'],
+    about: 'Books and essays I read, and the ideas that stayed with me.',
+  },
+  {
+    tone: 'film',
+    label: 'Film and TV',
+    topics: ['film', 'movie', 'tv', 'series', 'show'],
+    about: 'Films and series I watched, and what they did well.',
+  },
+  {
+    tone: 'game',
+    label: 'Games',
+    topics: ['game', 'games'],
+    about: 'Games I played, and what I took from their design.',
+  },
+  {
+    tone: 'music',
+    label: 'Music',
+    topics: ['music', 'album', 'song'],
+    about: 'Albums and songs I have on repeat.',
+  },
+  {
+    tone: 'process',
+    label: 'Process',
+    topics: ['process', 'design', 'making'],
+    about: 'How I make things: releases, redesigns, and what I learned on the way.',
+  },
+  {
+    tone: 'other',
+    label: 'Anything else',
+    topics: [],
+    about: 'Whatever else is on my mind.',
+  },
 ];
 
 export function noteTone(topic: string | undefined): NoteTone {
