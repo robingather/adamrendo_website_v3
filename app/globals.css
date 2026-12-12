@@ -134,12 +134,12 @@
 
   /* Notes: a post-it per note, one paper colour per topic. The ink on them is
      fixed, since the paper stays light in both themes. */
-  --note-book: #f6e27a;
+  --note-book: #edacd2;
   --note-film: #f4b6c2;
   --note-game: #bfe2a8;
   --note-music: #abd5f2;
   --note-process: #f7c08a;
-  --note-resource: #edacd2;
+  --note-resource: #f6e27a;
   --note-other: #d6c8ef;
   --note-ink: #1f242c;
   --note-ink-soft: rgba(31, 36, 44, 0.62);
@@ -234,12 +234,12 @@
   --portrait-filter: grayscale(1) contrast(1.1) brightness(1.05);
 
   /* post-its under the blueprint's dim light: the same papers, a step darker */
-  --note-book: #dcc865;
+  --note-book: #d091b5;
   --note-film: #d99dab;
   --note-game: #a3c78e;
   --note-music: #8fbcdc;
   --note-process: #dca673;
-  --note-resource: #d091b5;
+  --note-resource: #dcc865;
   --note-other: #b9acd6;
   --note-shadow-rgb: 0, 6, 18;
 }

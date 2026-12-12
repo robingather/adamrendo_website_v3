@@ -429,8 +429,8 @@ while the flip is plainly working. Do not debug this from computed styles.
   post-its open it too. The post-it is tilted and dropped a little by a hash
   of its slug (`noteJitter`).
   Paper colour by topic via `noteTone`/`TONES` in
-  `content/notes.ts` (Books yellow, Film and TV pink, Games green, Music blue,
-  Process orange, Resources magenta pink, anything else lavender); tokens `--note-*` in `globals.css`,
+  `content/notes.ts` (Books pink, Film and TV pink, Games green, Music blue,
+  Process orange, Resources yellow, anything else lavender); tokens `--note-*` in `globals.css`,
   a step darker in Blueprint. A key above the board lists only the colours in
   use. Notes with images or headings in the body, or over about 300 chars,
   get their own page (`notePages()`; `allNotes()` re-reads `content/notes/` per call so `npm run dev` picks up new files without a restart).
