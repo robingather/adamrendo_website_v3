@@ -220,7 +220,7 @@ export function formatNoteDate(date: string): string {
 }
 
 /** a note's paper colour, picked by its topic */
-export type NoteTone = 'book' | 'film' | 'game' | 'music' | 'process' | 'other';
+export type NoteTone = 'book' | 'film' | 'game' | 'music' | 'process' | 'resource' | 'other';
 
 /* the key shown above the notes, in this order; "other" catches any topic not
    listed here. `about` is the category card on a note's overview board. */
@@ -229,31 +229,25 @@ export const TONES: { tone: NoteTone; label: string; topics: string[]; about: st
     tone: 'book',
     label: 'Books',
     topics: ['book', 'books', 'essay', 'reading'],
-    about: 'Books and essays I read, and the ideas that stayed with me.',
-  },
-  {
-    tone: 'film',
-    label: 'Film and TV',
-    topics: ['film', 'movie', 'tv', 'series', 'show'],
-    about: 'Films and series I watched, and what they did well.',
+    about: 'Books and essays with great ideas.',
   },
   {
     tone: 'game',
-    label: 'Games',
-    topics: ['game', 'games'],
-    about: 'Games I played, and what I took from their design.',
-  },
-  {
-    tone: 'music',
-    label: 'Music',
-    topics: ['music', 'album', 'song'],
-    about: 'Albums and songs I have on repeat.',
+    label: 'Games, Films, and Music',
+    topics: ['game', 'games', 'film', 'movie', 'tv', 'series', 'show', 'music', 'album', 'song'],
+    about: 'Audiovisual media that influences taste.',
   },
   {
     tone: 'process',
     label: 'Process',
     topics: ['process', 'design', 'making'],
-    about: 'How I make things: releases, redesigns, and what I learned on the way.',
+    about: 'Posts about products that are made by the Studio; how they came to be and why decisions were made.',
+  },
+  {
+    tone: 'resource',
+    label: 'Resources',
+    topics: ['resource', 'resources', 'reference', 'link', 'links'],
+    about: 'Talks, pages and tools worth keeping, with a line on why.',
   },
   {
     tone: 'other',

@@ -139,6 +139,7 @@
   --note-game: #bfe2a8;
   --note-music: #abd5f2;
   --note-process: #f7c08a;
+  --note-resource: #edacd2;
   --note-other: #d6c8ef;
   --note-ink: #1f242c;
   --note-ink-soft: rgba(31, 36, 44, 0.62);
@@ -238,6 +239,7 @@
   --note-game: #a3c78e;
   --note-music: #8fbcdc;
   --note-process: #dca673;
+  --note-resource: #d091b5;
   --note-other: #b9acd6;
   --note-shadow-rgb: 0, 6, 18;
 }

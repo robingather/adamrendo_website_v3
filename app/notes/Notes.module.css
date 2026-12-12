@@ -138,6 +138,7 @@
 .game { --paper-tone: var(--note-game); }
 .music { --paper-tone: var(--note-music); }
 .process { --paper-tone: var(--note-process); }
+.resource { --paper-tone: var(--note-resource); }
 .other { --paper-tone: var(--note-other); }
 
 /* the whole post-it is the link to the note's overview board */
